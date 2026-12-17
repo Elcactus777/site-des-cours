@@ -1,1817 +1,1952 @@
 window.QUESTIONS = [
   {
     "id": "r308-001",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Quel principe caractérise la programmation événementielle ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Une classe représente quoi ?",
     "options": [
-      "Réagir à des événements reçus",
-      "Exécuter uniquement une boucle de calcul fixe",
-      "Programmer sans objets",
-      "Interdire les interactions utilisateur"
+      "Un modèle d’état et de comportement",
+      "Une instance unique obligatoire",
+      "Un package compilé",
+      "Une adresse mémoire"
     ],
     "correct": 0,
-    "explanation": "Le programme déclenche des traitements en réponse aux événements.",
+    "explanation": "Une classe définit les attributs et méthodes de ses instances.",
     "courseSection": "ch1",
-    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau)."
+    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
   },
   {
     "id": "r308-002",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Qu’est-ce qu’un gestionnaire d’événement ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Deux objets de même classe ont-ils forcément les mêmes valeurs d’attributs ?",
     "options": [
-      "Du code exécuté lorsqu’un événement correspondant est distribué",
-      "Un fichier CSS",
-      "Un type de matériel",
-      "Un Thread obligatoire par clic"
+      "Non, chacun a son état d’instance",
+      "Oui, toujours",
+      "Oui, sauf si static",
+      "Non, ils ont des méthodes différentes"
     ],
     "correct": 0,
-    "explanation": "Le handler définit l’action à effectuer.",
+    "explanation": "Les attributs d’instance appartiennent à chaque objet.",
     "courseSection": "ch1",
-    "detail": "Le système distribue les événements aux gestionnaires enregistrés."
+    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
   },
   {
     "id": "r308-003",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Que signifie AWT ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Quel objectif est favorisé par l’encapsulation ?",
     "options": [
-      "Abstract Window Toolkit",
-      "Application Widget Task",
-      "Advanced Web Thread",
-      "Automatic Window Timer"
+      "Protéger l’état interne et la maintenance",
+      "Partager obligatoirement tous les attributs",
+      "Supprimer tous les constructeurs",
+      "Interdire la composition"
     ],
     "correct": 0,
-    "explanation": "AWT est une bibliothèque graphique historique de Java.",
+    "explanation": "L’interface publique contrôle les accès.",
     "courseSection": "ch1",
-    "detail": "AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme."
+    "detail": "Les objectifs sont la maintenance, la réutilisation et l'évolution. L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
   },
   {
     "id": "r308-004",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Quelle bibliothèque graphique a succédé historiquement à AWT pour des composants dessinés essentiellement en Java ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Dans un parc, quel lien entre Parc et Materiel est adapté ?",
     "options": [
-      "Swing",
-      "JDBC",
-      "JSON",
-      "SQLite"
+      "Composition ou agrégation",
+      "Héritage de Parc vers Materiel",
+      "Polymorphisme statique uniquement",
+      "Singleton imposé"
     ],
     "correct": 0,
-    "explanation": "Swing offre des composants graphiques Java.",
+    "explanation": "Le parc contient des matériels, il n’en est pas un.",
     "courseSection": "ch1",
-    "detail": "AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme. Swing introduit des composants majoritairement dessinés par Java."
+    "detail": "Un parc contient des matériels mais n'est pas lui-même un matériel. Il faut une collection. Le switch est une spécialisation de matériel et peut hériter de Materiel."
   },
   {
     "id": "r308-005",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Quelle technologie offre un graphe de scène, CSS et FXML ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Quelle relation justifie le mieux un héritage ?",
     "options": [
-      "JavaFX",
-      "JDBC",
-      "AWT uniquement",
-      "ObjectOutputStream"
+      "Switch est un Materiel",
+      "Parc possède un Materiel",
+      "Une méthode appelle une autre",
+      "Un fichier contient du texte"
     ],
     "correct": 0,
-    "explanation": "JavaFX est la technologie étudiée.",
+    "explanation": "L’héritage exprime une spécialisation de type.",
     "courseSection": "ch1",
-    "detail": "JavaFX offre un graphe de scène, des contrôles, CSS, FXML, animation et multimédia."
+    "detail": "Une relation « est un » peut justifier l’héritage, alors qu'une relation « possède un » correspond plutôt à une composition."
   },
   {
     "id": "r308-006",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Quel outil permet de construire visuellement un FXML ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Quel est le produit habituel de javac ?",
     "options": [
-      "Scene Builder",
-      "javac",
-      "GitHub Pages",
-      "Docker Swarm"
+      "Du bytecode .class",
+      "Un fichier FXML",
+      "Une image Docker",
+      "Un fichier Python"
     ],
     "correct": 0,
-    "explanation": "Scene Builder est un éditeur d’interfaces FXML.",
+    "explanation": "Le bytecode est exécuté par une JVM.",
     "courseSection": "ch1",
-    "detail": "Les interfaces peuvent être écrites en Java ou décrites en FXML, notamment via Scene Builder."
+    "detail": "Le compilateur produit du bytecode exécuté par la JVM."
   },
   {
     "id": "r308-007",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Dans une interface, où placer une opération déclenchée par un bouton ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Quel rôle joue la JVM ?",
     "options": [
-      "Dans le gestionnaire d’action",
-      "Dans une boucle d’attente active dans main",
-      "Dans la feuille CSS",
-      "Dans le constructeur de String"
+      "Exécuter le bytecode Java",
+      "Écrire les fichiers .java",
+      "Remplacer les attributs par des packages",
+      "Fournir le type statique d’une variable Python"
     ],
     "correct": 0,
-    "explanation": "Le moteur d’événements appelle le gestionnaire.",
+    "explanation": "Le runtime exécute le bytecode compilé.",
     "courseSection": "ch1",
-    "detail": "Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic."
+    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM."
   },
   {
     "id": "r308-008",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Pourquoi éviter une attente active dans l’interface ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Que signifie le typage statique ?",
     "options": [
-      "Elle gaspille du temps CPU et peut bloquer le traitement des événements",
-      "Elle impose des classes abstraites",
-      "Elle efface le FXML",
-      "Elle crée un Stage supplémentaire"
+      "Le type d’une variable est connu à la compilation",
+      "Toutes les variables sont static",
+      "Les objets ne peuvent jamais changer d’état",
+      "Les méthodes sont forcément abstraites"
     ],
     "correct": 0,
-    "explanation": "La boucle JavaFX doit rester libre de traiter les événements.",
+    "explanation": "Le compilateur vérifie les usages selon les types déclarés.",
     "courseSection": "ch1",
-    "detail": "Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic. La boucle d’événements JavaFX gère elle-même l’attente."
+    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM. Cela diffère de Python, où les noms ne possèdent pas de type statique fixé de la même façon."
   },
   {
     "id": "r308-009",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Qu’est-ce qu’un événement de sélection ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Avant d’implémenter les TD, quelle étape est la plus utile ?",
     "options": [
-      "Une notification qu’un élément sélectionné change",
-      "Une réinstallation du runtime",
-      "Un nouveau package Java",
-      "Une conversion automatique de String en int"
+      "Définir classes, responsabilités et signatures",
+      "Déclarer toutes les variables public",
+      "Écrire uniquement main",
+      "Créer une classe par instruction"
     ],
     "correct": 0,
-    "explanation": "L’interface peut réagir au changement de sélection.",
+    "explanation": "La conception réduit les incohérences lors de l’implémentation.",
     "courseSection": "ch1",
-    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau)."
+    "detail": "Avant de coder, identifier les entités, les responsabilités, les attributs et signatures des méthodes."
   },
   {
     "id": "r308-010",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Le gestionnaire doit-il être invoqué lui-même en permanence pour écouter les clics ?",
+    "chapter": "Paradigmes et conception orientée objet",
+    "question": "Quel principe permet de traiter plusieurs types de matériels via Materiel ?",
     "options": [
-      "Non, le runtime distribue les événements",
-      "Oui, via un while(true)",
-      "Oui, via Thread.sleep",
-      "Oui, depuis CSS"
+      "Polymorphisme",
+      "Concaténation",
+      "Sérialisation",
+      "Compilation native"
     ],
     "correct": 0,
-    "explanation": "On enregistre le handler, puis le runtime le déclenche.",
+    "explanation": "Les implémentations spécialisées partagent un contrat commun.",
     "courseSection": "ch1",
-    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau). Le système distribue les événements aux gestionnaires enregistrés."
+    "detail": "L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
   },
   {
     "id": "r308-011",
-    "chapter": "Programmation événementielle et IHM",
-    "question": "Quel exemple n’est pas à lui seul un événement utilisateur ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quelle déclaration permet de placer une classe dans le package parc ?",
     "options": [
-      "La déclaration private int compteur;",
-      "Un clic sur Button",
-      "Une touche du clavier",
-      "Une modification de sélection"
+      "package parc;",
+      "import parc;",
+      "class package parc;",
+      "namespace parc;"
     ],
     "correct": 0,
-    "explanation": "La déclaration ne décrit pas une interaction.",
-    "courseSection": "ch1",
-    "detail": "Déclarer un attribut crée une variable dans le programme, sans interaction utilisateur. Un clic, un changement de sélection ou une frappe sont en revanche des événements transmis aux gestionnaires."
+    "explanation": "package déclare le package de la classe.",
+    "courseSection": "ch2",
+    "detail": "La déclaration package précède les imports. Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
   },
   {
     "id": "r308-012",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quelle classe étendre pour une application JavaFX classique ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Dans quel fichier mettre public class Materiel ?",
     "options": [
-      "Application",
-      "Stage",
-      "Scene",
-      "Node"
+      "Materiel.java",
+      "materiel.class",
+      "Parc.java",
+      "Materiel.fxml"
     ],
     "correct": 0,
-    "explanation": "Application fournit le cycle de vie.",
+    "explanation": "Le nom du fichier source doit correspondre à la classe publique.",
     "courseSection": "ch2",
-    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
+    "detail": "Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
   },
   {
     "id": "r308-013",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quelle méthode reçoit le Stage principal ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quel modificateur rend un champ accessible uniquement dans sa classe ?",
     "options": [
-      "start(Stage)",
-      "main(Stage)",
-      "run(Scene)",
-      "initialize(Stage)"
+      "private",
+      "protected",
+      "public",
+      "static"
     ],
     "correct": 0,
-    "explanation": "start est appelée par le runtime.",
+    "explanation": "private restreint l’accès au contexte de la classe.",
     "courseSection": "ch2",
-    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
+    "detail": "private interdit l'accès direct au champ depuis les autres classes ; l'objet expose éventuellement des méthodes publiques qui contrôlent les modifications. Sans modificateur, le champ serait accessible dans le package."
   },
   {
     "id": "r308-014",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quelle méthode démarre le runtime dans main ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Sans modificateur, un membre est accessible où ?",
     "options": [
-      "launch(args)",
-      "show(args)",
-      "run(args)",
-      "start(args) directement"
+      "Dans son package",
+      "Uniquement dans une sous-classe",
+      "Partout",
+      "Uniquement dans main"
     ],
     "correct": 0,
-    "explanation": "Application.launch lance JavaFX.",
+    "explanation": "La visibilité package-private s’applique au package.",
     "courseSection": "ch2",
-    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
+    "detail": "Un package regroupe les classes et évite les collisions de noms. Il correspond normalement à une arborescence."
   },
   {
     "id": "r308-015",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Que représente un Stage ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quel modificateur permet notamment l’accès depuis une sous-classe hors package dans les conditions Java ?",
     "options": [
-      "Une fenêtre",
-      "Un bouton",
-      "Une image",
-      "Un fichier FXML"
+      "protected",
+      "private",
+      "final",
+      "abstract"
     ],
     "correct": 0,
-    "explanation": "Le Stage est le conteneur de fenêtre.",
+    "explanation": "protected autorise l’accès aux sous-classes et au package.",
     "courseSection": "ch2",
-    "detail": "Un nouveau Stage sert à ouvrir une fenêtre distincte."
+    "detail": "protected → Même package et accès autorisé depuis les sous-classes"
   },
   {
     "id": "r308-016",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Que représente une Scene ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Que signifie void dans une signature ?",
     "options": [
-      "Le contenu d’une fenêtre sous forme de graphe",
-      "Une fenêtre indépendante obligatoirement",
-      "Un thread de fond",
-      "Un package"
+      "Aucune valeur renvoyée",
+      "Aucune instruction autorisée",
+      "Paramètres nécessairement vides",
+      "Méthode privée"
     ],
     "correct": 0,
-    "explanation": "La Scene comporte un nœud racine.",
+    "explanation": "Une méthode void peut effectuer des actions sans valeur de retour.",
     "courseSection": "ch2",
-    "detail": "Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout. Les Node représentent contrôles, formes, images, conteneurs."
+    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
   },
   {
     "id": "r308-017",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quel objet est typiquement la racine d’une scène ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quelle signature est le point d’entrée conventionnel ?",
     "options": [
-      "Un Parent tel que VBox",
-      "Un ActionEvent",
-      "Un Thread",
-      "Un ResultSet"
+      "public static void main(String[] args)",
+      "private void main()",
+      "public int main(String args)",
+      "static class main()"
     ],
     "correct": 0,
-    "explanation": "Le Parent peut contenir des enfants.",
+    "explanation": "La JVM reconnaît cette forme de main.",
     "courseSection": "ch2",
-    "detail": "Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout."
+    "detail": "La méthode public static void main(String[] args) est le point d'entrée conventionnel d’un programme ; le tableau args contient les arguments de lancement."
   },
   {
     "id": "r308-018",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quel appel associe une Scene au Stage ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quel est l’intérêt d’un getter ?",
     "options": [
-      "stage.setScene(scene)",
-      "scene.addStage(stage)",
-      "stage.setRoot(scene)",
-      "stage.launch(scene)"
+      "Donner accès en lecture à un attribut selon un contrat",
+      "Créer automatiquement une nouvelle instance",
+      "Autoriser toutes les écritures",
+      "Supprimer le champ privé"
     ],
     "correct": 0,
-    "explanation": "setScene définit le contenu visible de la fenêtre.",
+    "explanation": "Le getter contrôle l’interface de consultation.",
     "courseSection": "ch2",
-    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible. La taille souhaitée peut être définie lors de la création de la scène, et les layouts adaptent leur contenu à l’espace disponible."
+    "detail": "Les attributs sont généralement privés ; un getter expose une lecture, et un setter valide une modification."
   },
   {
     "id": "r308-019",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Quel appel affiche le Stage ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "À quoi sert un setter validant une marque ?",
     "options": [
-      "show()",
-      "start()",
-      "getChildren()",
-      "setText()"
+      "Éviter d’assigner une valeur non conforme",
+      "Rendre l’attribut static",
+      "Transformer la classe en interface",
+      "Remplacer equals"
     ],
     "correct": 0,
-    "explanation": "show rend la fenêtre visible.",
+    "explanation": "Le setter centralise les invariants.",
     "courseSection": "ch2",
-    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible."
+    "detail": "Un setter centralise les contrôles et permet de modifier l’implémentation sans changer ses clients."
   },
   {
     "id": "r308-020",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Un Node peut-il appartenir simultanément à deux parents ?",
+    "chapter": "Classes, packages, méthodes et visibilité",
+    "question": "Quel nom suit la convention Java pour une méthode ?",
     "options": [
-      "Non",
-      "Oui toujours",
-      "Seulement s’il est Label",
-      "Seulement avec deux CSS"
+      "getNumeroSerie",
+      "GetNumeroSerie",
+      "GET_NUMERO_SERIE",
+      "numero-serie"
     ],
     "correct": 0,
-    "explanation": "Le graphe de scène impose un parent unique.",
+    "explanation": "Le nom de méthode utilise camelCase.",
     "courseSection": "ch2",
-    "detail": "Les Node représentent contrôles, formes, images, conteneurs. Une scène active présente une structure arborescente : un nœud ne peut pas appartenir simultanément à deux parents."
+    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
   },
   {
     "id": "r308-021",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Comment changer le contenu sans nouvelle fenêtre ?",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Lequel est un type primitif ?",
     "options": [
-      "Remplacer la scène ou sa racine",
-      "Créer obligatoirement un Stage",
-      "Créer un Thread",
-      "Redémarrer la JVM"
+      "boolean",
+      "String",
+      "Integer",
+      "ArrayList"
     ],
     "correct": 0,
-    "explanation": "Une même fenêtre peut changer d’écran.",
-    "courseSection": "ch2",
-    "detail": "Garder le Stage et remplacer sa Scene ou la racine de la Scene existante avec setRoot. Un nouveau Stage sert à ouvrir une fenêtre distincte."
+    "explanation": "boolean est l’un des huit types primitifs Java.",
+    "courseSection": "ch3",
+    "detail": "Java distingue huit types primitifs (byte, short, int, long, float, double, char, boolean) et les types références (classes, interfaces, tableaux)."
   },
   {
     "id": "r308-022",
-    "chapter": "Application, Stage, Scene et graphe de scène",
-    "question": "Sur quel thread modifier les nœuds du graphe visible ?",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Que vaut new int[3][0] conceptuellement pour les éléments d’une première dimension, si on considère plutôt int[] a=new int[3] ?",
     "options": [
-      "JavaFX Application Thread",
-      "Tout thread sans précaution",
-      "Thread de compilation",
-      "N’importe quel executor uniquement"
+      "Les éléments de a valent 0",
+      "Les éléments de a valent null",
+      "Le tableau a est de taille 0",
+      "Les valeurs sont aléatoires"
     ],
     "correct": 0,
-    "explanation": "Le graphe visible est manipulé sur le thread JavaFX.",
-    "courseSection": "ch2",
-    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible."
+    "explanation": "Les composants int sont initialisés à zéro.",
+    "courseSection": "ch3",
+    "detail": "Les éléments d’un tableau d’objets sont initialement null ; ceux d’un tableau d’int sont initialement 0."
   },
   {
     "id": "r308-023",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel layout place ses enfants verticalement ?",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Quel est le dernier indice valide d’un tableau t non vide ?",
     "options": [
-      "VBox",
-      "HBox",
-      "Stage",
-      "StackTrace"
-    ],
-    "correct": 0,
-    "explanation": "VBox organise une colonne.",
-    "courseSection": "ch3",
-    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-024",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel layout place ses enfants horizontalement ?",
-    "options": [
-      "HBox",
-      "VBox",
-      "BorderPane uniquement",
-      "Scene"
-    ],
-    "correct": 0,
-    "explanation": "HBox organise une ligne.",
-    "courseSection": "ch3",
-    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-025",
-    "chapter": "Layouts et contrôles",
-    "question": "Quelle classe convient pour des lignes et colonnes ?",
-    "options": [
-      "GridPane",
-      "ImageView",
-      "Label",
-      "Alert"
-    ],
-    "correct": 0,
-    "explanation": "GridPane organise une grille.",
-    "courseSection": "ch3",
-    "detail": "GridPane : labels colonne 0, champs colonne 1. Chaque ligne conserve un alignement naturel, la fenêtre peut être redimensionnée sans calculer des coordonnées en pixels."
-  },
-  {
-    "id": "r308-026",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel layout possède les zones top, bottom, left, right, center ?",
-    "options": [
-      "BorderPane",
-      "VBox",
-      "GridPane uniquement",
-      "FlowPane"
-    ],
-    "correct": 0,
-    "explanation": "BorderPane organise cinq régions.",
-    "courseSection": "ch3",
-    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-027",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel layout superpose ses enfants ?",
-    "options": [
-      "StackPane",
-      "HBox",
-      "TextArea",
-      "ListView"
-    ],
-    "correct": 0,
-    "explanation": "StackPane place les enfants empilés.",
-    "courseSection": "ch3",
-    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-028",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel paramètre règle l’espace entre les enfants d’une VBox ?",
-    "options": [
-      "spacing",
-      "title",
-      "fx:id",
-      "fitWidth"
-    ],
-    "correct": 0,
-    "explanation": "spacing ajoute un intervalle entre les enfants.",
-    "courseSection": "ch3",
-    "detail": "VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-029",
-    "chapter": "Layouts et contrôles",
-    "question": "Que règle padding dans un layout ?",
-    "options": [
-      "La marge intérieure du conteneur",
-      "La taille d’un fichier image",
-      "La méthode appelée au clic",
-      "Le nombre de threads"
-    ],
-    "correct": 0,
-    "explanation": "Le padding sépare les enfants de la bordure.",
-    "courseSection": "ch3",
-    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
-  },
-  {
-    "id": "r308-030",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel contrôle permet une saisie sur plusieurs lignes ?",
-    "options": [
-      "TextArea",
-      "TextField",
-      "Label",
-      "MenuItem"
-    ],
-    "correct": 0,
-    "explanation": "TextArea est conçu pour du texte multilignes.",
-    "courseSection": "ch3",
-    "detail": "TextArea autorise des retours à la ligne et convient à des commentaires longs. TextField est prévu pour une seule ligne et PasswordField masque la saisie."
-  },
-  {
-    "id": "r308-031",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel contrôle affiche un texte non éditable par défaut ?",
-    "options": [
-      "Label",
-      "TextField",
-      "PasswordField",
-      "TextArea"
-    ],
-    "correct": 0,
-    "explanation": "Label présente du texte.",
-    "courseSection": "ch3",
-    "detail": "Label affiche une information telle qu'un titre ou un nom de champ, sans zone de saisie modifiable. TextField et TextArea sont conçus pour saisir du texte."
-  },
-  {
-    "id": "r308-032",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel objet permet des RadioButton mutuellement exclusifs ?",
-    "options": [
-      "ToggleGroup",
-      "Scene",
-      "GridPane",
-      "Timeline"
-    ],
-    "correct": 0,
-    "explanation": "Le ToggleGroup gère un choix exclusif.",
-    "courseSection": "ch3",
-    "detail": "CheckBox, RadioButton → Choix booléen ou exclusif avec ToggleGroup"
-  },
-  {
-    "id": "r308-033",
-    "chapter": "Layouts et contrôles",
-    "question": "Quel appel lit le texte saisi dans TextField ?",
-    "options": [
-      "getText()",
-      "getValue() obligatoirement",
-      "getSelectionModel()",
-      "isSelected()"
-    ],
-    "correct": 0,
-    "explanation": "getText renvoie le texte du champ.",
-    "courseSection": "ch3",
-    "detail": "Pour lire une entrée, utiliser getText(), pour la modifier setText()."
-  },
-  {
-    "id": "r308-034",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Que représente FXML ?",
-    "options": [
-      "Une description XML d’une interface JavaFX",
-      "Du bytecode Java",
-      "Un format de base SQL",
-      "Une image binaire"
-    ],
-    "correct": 0,
-    "explanation": "FXML décrit les objets de la scène.",
-    "courseSection": "ch4",
-    "detail": "FXML est une description XML des objets JavaFX. Le fichier contient les imports, l’arbre de composants et les propriétés."
-  },
-  {
-    "id": "r308-035",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quel objet charge un fichier FXML ?",
-    "options": [
-      "FXMLLoader",
-      "BufferedReader uniquement",
-      "SceneBuilder en exécution obligatoire",
-      "Task"
-    ],
-    "correct": 0,
-    "explanation": "FXMLLoader construit le graphe et le contrôleur.",
-    "courseSection": "ch4",
-    "detail": "FXMLLoader charge le FXML et construit le graphe ainsi que le contrôleur indiqué par fx:controller."
-  },
-  {
-    "id": "r308-036",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quelle propriété FXML relie le document à sa classe de contrôleur ?",
-    "options": [
-      "fx:controller",
-      "fx:id",
-      "onAction",
-      "styleClass"
-    ],
-    "correct": 0,
-    "explanation": "fx:controller désigne la classe de contrôleur.",
-    "courseSection": "ch4",
-    "detail": "Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur)."
-  },
-  {
-    "id": "r308-037",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quel attribut identifie un nœud pour permettre l’injection d’un champ FXML ?",
-    "options": [
-      "fx:id",
-      "onAction",
-      "spacing",
-      "font-size"
-    ],
-    "correct": 0,
-    "explanation": "fx:id correspond au nom de champ.",
-    "courseSection": "ch4",
-    "detail": "L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public. L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
-  },
-  {
-    "id": "r308-038",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quel annotation précède souvent un champ privé injecté ?",
-    "options": [
-      "@FXML",
-      "@Override",
-      "@Deprecated",
-      "@Serializable"
-    ],
-    "correct": 0,
-    "explanation": "FXMLLoader est autorisé à accéder au membre annoté.",
-    "courseSection": "ch4",
-    "detail": "Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur)."
-  },
-  {
-    "id": "r308-039",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Si FXML contient fx:id=\"titre\", quel champ doit correspondre pour un TextField ?",
-    "options": [
-      "@FXML private TextField titre;",
-      "private String id;",
-      "static int titre;",
-      "private Label autre;"
-    ],
-    "correct": 0,
-    "explanation": "Le nom et le type doivent correspondre.",
-    "courseSection": "ch4",
-    "detail": "L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public."
-  },
-  {
-    "id": "r308-040",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quand initialize() est-elle appelée dans un contrôleur chargé ?",
-    "options": [
-      "Après chargement et injection des champs FXML",
-      "Avant le constructeur",
-      "Avant création des composants",
-      "À chaque clic sur tout bouton"
-    ],
-    "correct": 0,
-    "explanation": "L’initialisation peut utiliser les nœuds injectés.",
-    "courseSection": "ch4",
-    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
-  },
-  {
-    "id": "r308-041",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Pourquoi un champ @FXML peut être null dans le constructeur ?",
-    "options": [
-      "Il n’a pas encore été injecté",
-      "Il est toujours impossible d’injecter un champ",
-      "FXML interdit les champs privés",
-      "JavaFX utilise uniquement static"
-    ],
-    "correct": 0,
-    "explanation": "L’injection intervient lors du chargement après construction.",
-    "courseSection": "ch4",
-    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
-  },
-  {
-    "id": "r308-042",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Quel appel récupère le contrôleur créé par FXMLLoader ?",
-    "options": [
-      "getController()",
-      "getRootNode()",
-      "getStage()",
-      "getSource()"
-    ],
-    "correct": 0,
-    "explanation": "Après load, getController retourne le contrôleur associé.",
-    "courseSection": "ch4",
-    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt. Pour transmettre l’objet App, charger, récupérer loader.getController(), puis appeler une méthode init(App)."
-  },
-  {
-    "id": "r308-043",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Pourquoi enlever static de scene et setRoot dans le TD ?",
-    "options": [
-      "Conserver l’état de l’instance App au lieu d’un état global",
-      "Empêcher l’application de démarrer",
-      "Changer le JavaFX Application Thread",
-      "Interdire les FXML"
-    ],
-    "correct": 0,
-    "explanation": "Les contrôleurs peuvent recevoir une référence App.",
-    "courseSection": "ch4",
-    "detail": "Le TD demande de supprimer des static superflus sur scene et les méthodes d’App : chaque instance dispose de son état. Les contrôleurs reçoivent une référence vers l’instance au lieu de passer par des variables globales."
-  },
-  {
-    "id": "r308-044",
-    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
-    "question": "Où placer les fichiers FXML dans un projet Maven standard ?",
-    "options": [
-      "src/main/resources",
-      "src/main/java uniquement",
-      "bin/class uniquement",
-      ".git"
-    ],
-    "correct": 0,
-    "explanation": "Les ressources sont empaquetées sur le classpath.",
-    "courseSection": "ch4",
-    "detail": "Dans un projet Maven, les fichiers Java sont sous src/main/java ; FXML, images et CSS sous src/main/resources."
-  },
-  {
-    "id": "r308-045",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quel gestionnaire est le mieux adapté à l'activation d'un Button ?",
-    "options": [
-      "setOnAction",
-      "setCellFactory",
-      "setOnSucceeded",
-      "setOnScroll uniquement"
-    ],
-    "correct": 0,
-    "explanation": "OnAction répond à l’activation logique.",
-    "courseSection": "ch5",
-    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
-  },
-  {
-    "id": "r308-046",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle méthode écoute spécifiquement un clic de souris sur un Node ?",
-    "options": [
-      "setOnMouseClicked",
-      "setOnAction uniquement",
-      "setOnKeyPressed",
-      "setOnSucceeded"
-    ],
-    "correct": 0,
-    "explanation": "Elle reçoit un MouseEvent.",
-    "courseSection": "ch5",
-    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
-  },
-  {
-    "id": "r308-047",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle expression est une lambda utilisable comme handler ?",
-    "options": [
-      "event -> { System.out.println(\"clic\"); }",
-      "event :: { clic; }",
-      "function(event) { clic; }",
-      "handler(event) = clic"
-    ],
-    "correct": 0,
-    "explanation": "La syntaxe Java d’une lambda utilise ->.",
-    "courseSection": "ch5",
-    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible. Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation."
-  },
-  {
-    "id": "r308-048",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quel type d’événement reçoit setOnAction ?",
-    "options": [
-      "ActionEvent",
-      "ResultSet",
-      "Task",
-      "Scene"
-    ],
-    "correct": 0,
-    "explanation": "ActionEvent contient le contexte d’action.",
-    "courseSection": "ch5",
-    "detail": "Un événement représente une action du système ou de l’utilisateur. Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
-  },
-  {
-    "id": "r308-049",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quel type reçoit setOnMouseClicked ?",
-    "options": [
-      "MouseEvent",
-      "ActionEvent forcément",
-      "IOException",
-      "Node uniquement"
-    ],
-    "correct": 0,
-    "explanation": "MouseEvent correspond à une action de souris.",
-    "courseSection": "ch5",
-    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris."
-  },
-  {
-    "id": "r308-050",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle méthode donne le nombre de clics dans un MouseEvent ?",
-    "options": [
-      "getClickCount()",
-      "getClicksCount()",
-      "getSelectedIndex()",
-      "getCount()"
-    ],
-    "correct": 0,
-    "explanation": "getClickCount permet de distinguer simple et double clic.",
-    "courseSection": "ch5",
-    "detail": "getClickCount() appartient à MouseEvent et permet par exemple de distinguer un clic d'un double-clic. Il ne renvoie ni la position du pointeur ni l'objet source."
-  },
-  {
-    "id": "r308-051",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle méthode permet d’identifier la source d’un événement ?",
-    "options": [
-      "getSource()",
-      "getSceneRoot()",
-      "getIdOnly()",
-      "getText() obligatoirement"
-    ],
-    "correct": 0,
-    "explanation": "getSource retourne la source de l’événement.",
-    "courseSection": "ch5",
-    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible."
-  },
-  {
-    "id": "r308-052",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle méthode permet de tester un CheckMenuItem ?",
-    "options": [
-      "isSelected()",
-      "isEmpty()",
-      "getClickCount()",
-      "getItems()"
-    ],
-    "correct": 0,
-    "explanation": "isSelected représente l’état coché.",
-    "courseSection": "ch5",
-    "detail": "Un CheckMenuItem indique son état via isSelected()."
-  },
-  {
-    "id": "r308-053",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Que se passe-t-il si on rappelle setOnAction avec un nouveau gestionnaire sur le même bouton ?",
-    "options": [
-      "Le gestionnaire de cette propriété est remplacé",
-      "Les deux sont toujours ajoutés",
-      "Le bouton disparaît",
-      "Le nouveau est ignoré"
-    ],
-    "correct": 0,
-    "explanation": "Une méthode set définit une seule valeur de propriété.",
-    "courseSection": "ch5",
-    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible."
-  },
-  {
-    "id": "r308-054",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Pourquoi préférer setOnAction à setOnMouseClicked pour une action de bouton ordinaire ?",
-    "options": [
-      "Il prend aussi en charge une activation au clavier",
-      "Il exige forcément une souris",
-      "Il ne traite jamais les événements clavier",
-      "Il est réservé à ListView"
-    ],
-    "correct": 0,
-    "explanation": "L’action logique est accessible par différents moyens.",
-    "courseSection": "ch5",
-    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris."
-  },
-  {
-    "id": "r308-055",
-    "chapter": "Événements, lambdas, menus et propagation",
-    "question": "Quelle méthode peut interrompre la propagation d’un événement ?",
-    "options": [
-      "consume()",
-      "close()",
-      "stop()",
-      "remove()"
-    ],
-    "correct": 0,
-    "explanation": "consume marque l’événement comme consommé.",
-    "courseSection": "ch5",
-    "detail": "Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation."
-  },
-  {
-    "id": "r308-056",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Comment ouvrir une seconde fenêtre indépendante ?",
-    "options": [
-      "Créer un autre Stage",
-      "Ajouter une Scene directement dans VBox",
-      "Créer un deuxième Label",
-      "Appeler FXMLLoader sans Stage"
-    ],
-    "correct": 0,
-    "explanation": "Un Stage correspond à une fenêtre.",
-    "courseSection": "ch6",
-    "detail": "Un Stage secondaire crée une fenêtre distincte. On peut lui définir un propriétaire et une modalité. La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs."
-  },
-  {
-    "id": "r308-057",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quel type d’alerte convient pour une erreur ?",
-    "options": [
-      "AlertType.ERROR",
-      "AlertType.CONFIRMATION",
-      "AlertType.NONE uniquement",
-      "AlertType.OK"
-    ],
-    "correct": 0,
-    "explanation": "ERROR signale un problème.",
-    "courseSection": "ch6",
-    "detail": "ERROR adapte le dialogue à une situation d'échec, par exemple une valeur impossible à interpréter. WARNING signale un avertissement et CONFIRMATION demande une décision."
-  },
-  {
-    "id": "r308-058",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quel type d’alerte demande une confirmation ?",
-    "options": [
-      "AlertType.CONFIRMATION",
-      "AlertType.INFORMATION uniquement",
-      "ButtonType.SELECT",
-      "AlertType.INPUT"
-    ],
-    "correct": 0,
-    "explanation": "CONFIRMATION demande typiquement OK ou Cancel.",
-    "courseSection": "ch6",
-    "detail": "Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
-  },
-  {
-    "id": "r308-059",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quelle méthode définit l’en-tête d’une Alert ?",
-    "options": [
-      "setHeaderText()",
-      "setTitle() uniquement",
-      "setTextField()",
-      "setOnAction()"
-    ],
-    "correct": 0,
-    "explanation": "HeaderText correspond à la zone d’en-tête.",
-    "courseSection": "ch6",
-    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
-  },
-  {
-    "id": "r308-060",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quelle méthode définit le texte principal d’une Alert ?",
-    "options": [
-      "setContentText()",
-      "setItem()",
-      "setLabelText()",
-      "setGraphicText()"
-    ],
-    "correct": 0,
-    "explanation": "ContentText est le corps du message.",
-    "courseSection": "ch6",
-    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
-  },
-  {
-    "id": "r308-061",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quelle différence entre show et showAndWait ?",
-    "options": [
-      "showAndWait attend la réponse avant de retourner",
-      "show bloque toujours",
-      "Les deux ferment automatiquement",
-      "showAndWait crée un Thread"
-    ],
-    "correct": 0,
-    "explanation": "show affiche sans attendre le résultat.",
-    "courseSection": "ch6",
-    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
-  },
-  {
-    "id": "r308-062",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quel type renvoie showAndWait sur une Alert ?",
-    "options": [
-      "Optional<ButtonType>",
-      "String",
-      "boolean",
-      "Stage"
-    ],
-    "correct": 0,
-    "explanation": "Optional représente un résultat pouvant être absent.",
-    "courseSection": "ch6",
-    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
-  },
-  {
-    "id": "r308-063",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quel type renvoie showAndWait sur TextInputDialog ?",
-    "options": [
-      "Optional<String>",
-      "Optional<ButtonType>",
-      "TextField",
-      "int"
-    ],
-    "correct": 0,
-    "explanation": "La réponse est une chaîne facultative.",
-    "courseSection": "ch6",
-    "detail": "TextInputDialog retourne Optional<String> ; traiter l’annulation sans appeler directement get()."
-  },
-  {
-    "id": "r308-064",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Que risque Optional.get() quand le résultat est absent ?",
-    "options": [
-      "NoSuchElementException",
-      "Une chaîne vide automatiquement",
-      "null systématiquement",
-      "SQLException"
-    ],
-    "correct": 0,
-    "explanation": "Il faut contrôler la présence.",
-    "courseSection": "ch6",
-    "detail": "Un Optional vide n'a aucune valeur : appeler get() lève NoSuchElementException. Pour un dialogue fermé sans choix, utiliser isPresent(), ifPresent ou orElse selon le cas."
-  },
-  {
-    "id": "r308-065",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quelle modalité bloque uniquement les interactions avec la fenêtre propriétaire et sa chaîne de propriétaires ?",
-    "options": [
-      "WINDOW_MODAL",
-      "NONE",
-      "APPLICATION_MODAL uniquement",
-      "STAGE_MODAL"
-    ],
-    "correct": 0,
-    "explanation": "WINDOW_MODAL concerne la fenêtre propriétaire.",
-    "courseSection": "ch6",
-    "detail": "La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs."
-  },
-  {
-    "id": "r308-066",
-    "chapter": "Fenêtres secondaires, alertes et dialogues",
-    "question": "Quel code vérifie correctement le bouton OK d'une Alert ?",
-    "options": [
-      "result.filter(ButtonType.OK::equals).isPresent()",
-      "result == ButtonType.OK",
-      "result.get() == null",
-      "result.isEmpty()"
-    ],
-    "correct": 0,
-    "explanation": "L’Optional est testé sans accès dangereux.",
-    "courseSection": "ch6",
-    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
-  },
-  {
-    "id": "r308-067",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quel type générique affiche une liste de Film ?",
-    "options": [
-      "ListView<Film>",
-      "ListView<int>",
-      "List<Film> est une vue JavaFX automatiquement",
-      "ArrayList<Stage>"
-    ],
-    "correct": 0,
-    "explanation": "ListView est un contrôle générique.",
-    "courseSection": "ch7",
-    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
-  },
-  {
-    "id": "r308-068",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quel appel ajoute f à la liste affichée ?",
-    "options": [
-      "films.getItems().add(f)",
-      "films.add(f)",
-      "films.setScene(f)",
-      "films.getSelectionModel().add(f)"
-    ],
-    "correct": 0,
-    "explanation": "getItems donne l’ObservableList.",
-    "courseSection": "ch7",
-    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
-  },
-  {
-    "id": "r308-069",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quelle méthode récupère l'objet sélectionné ?",
-    "options": [
-      "getSelectionModel().getSelectedItem()",
-      "getSelectedText()",
-      "getItems() seulement",
-      "getClickCount()"
-    ],
-    "correct": 0,
-    "explanation": "Le modèle de sélection fournit la valeur.",
-    "courseSection": "ch7",
-    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
-  },
-  {
-    "id": "r308-070",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quel indice signifie aucune sélection ?",
-    "options": [
-      "-1",
-      "0",
-      "1",
-      "Integer.MAX_VALUE"
-    ],
-    "correct": 0,
-    "explanation": "Le premier indice valide est 0.",
-    "courseSection": "ch7",
-    "detail": "JavaFX utilise -1 pour indiquer qu'aucune position n'est sélectionnée. L'indice 0 est celui du premier élément et ne veut pas dire que la liste n'a pas de sélection."
-  },
-  {
-    "id": "r308-071",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Que peut renvoyer getSelectedItem() sans sélection ?",
-    "options": [
-      "null",
-      "Le premier élément toujours",
-      "Une nouvelle instance",
-      "Une exception toujours"
-    ],
-    "correct": 0,
-    "explanation": "Il faut vérifier l’absence de sélection.",
-    "courseSection": "ch7",
-    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
-  },
-  {
-    "id": "r308-072",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Comment sélectionner le deuxième élément ?",
-    "options": [
-      "getSelectionModel().select(1)",
-      "getSelectionModel().select(2)",
-      "getItems().select(1)",
-      "setSelectedItem(2)"
+      "t.length-1",
+      "t.length",
+      "t.size()",
+      "1"
     ],
     "correct": 0,
     "explanation": "Les indices commencent à 0.",
-    "courseSection": "ch7",
-    "detail": "Les indices commencent à 0 : select(0) choisit le premier élément, select(1) le deuxième. Vérifier que la liste contient au moins deux éléments."
+    "courseSection": "ch3",
+    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
   },
   {
-    "id": "r308-073",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quelle propriété observe un changement d’élément sélectionné ?",
+    "id": "r308-024",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Que produit l’accès t[t.length] ?",
     "options": [
-      "selectedItemProperty()",
-      "textProperty() de la ListView",
-      "sceneProperty() uniquement",
-      "valueOf()"
-    ],
-    "correct": 0,
-    "explanation": "Le modèle de sélection expose la propriété.",
-    "courseSection": "ch7",
-    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
-  },
-  {
-    "id": "r308-074",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Que personnalise setCellFactory ?",
-    "options": [
-      "Le rendu des cellules",
-      "Le nombre de threads",
-      "Le Stage",
-      "Le code du modèle Film"
-    ],
-    "correct": 0,
-    "explanation": "La fabrique crée des ListCell adaptées.",
-    "courseSection": "ch7",
-    "detail": "Par défaut, une cellule peut utiliser toString() pour le rendu. Une cellFactory personnalise l'apparence avec une ListCell<Film>."
-  },
-  {
-    "id": "r308-075",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Quelle méthode doit être redéfinie dans une ListCell personnalisée ?",
-    "options": [
-      "updateItem(T item, boolean empty)",
-      "setScene(Scene)",
-      "start(Stage)",
-      "call() uniquement"
-    ],
-    "correct": 0,
-    "explanation": "updateItem met à jour le contenu associé.",
-    "courseSection": "ch7",
-    "detail": "Une cellFactory personnalise l'apparence avec une ListCell<Film>. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
-  },
-  {
-    "id": "r308-076",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Que faire dans updateItem quand empty est vrai ?",
-    "options": [
-      "Vider texte et graphic",
-      "Garder l’ancienne image",
-      "Ajouter un Film",
-      "Appeler showAndWait systématiquement"
-    ],
-    "correct": 0,
-    "explanation": "Les cellules sont réutilisées.",
-    "courseSection": "ch7",
-    "detail": "Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
-  },
-  {
-    "id": "r308-077",
-    "chapter": "ListView, sélection et cellFactory",
-    "question": "Pourquoi appeler super.updateItem(item, empty) ?",
-    "options": [
-      "Maintenir l’état interne de la ListCell",
-      "Créer une fenêtre",
-      "Réinitialiser tous les films",
-      "Annuler l’événement"
-    ],
-    "correct": 0,
-    "explanation": "L’appel parent met à jour la cellule de base.",
-    "courseSection": "ch7",
-    "detail": "Une cellFactory personnalise l'apparence avec une ListCell<Film>. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
-  },
-  {
-    "id": "r308-078",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quelle classe représente les données d’une image ?",
-    "options": [
-      "Image",
-      "ImageView",
-      "HBox",
-      "FileWriter"
-    ],
-    "correct": 0,
-    "explanation": "Image contient les données.",
-    "courseSection": "ch8",
-    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
-  },
-  {
-    "id": "r308-079",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quelle classe affiche une image dans le graphe ?",
-    "options": [
-      "ImageView",
-      "Image uniquement",
-      "FXMLLoader",
-      "TextArea"
-    ],
-    "correct": 0,
-    "explanation": "ImageView est le Node d’affichage.",
-    "courseSection": "ch8",
-    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
-  },
-  {
-    "id": "r308-080",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quel appel conserve les proportions de l’image ?",
-    "options": [
-      "setPreserveRatio(true)",
-      "setRotate(true)",
-      "setScaleX(true)",
-      "setManaged(true)"
-    ],
-    "correct": 0,
-    "explanation": "La conservation du ratio évite la déformation.",
-    "courseSection": "ch8",
-    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
-  },
-  {
-    "id": "r308-081",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Que renvoie getResource si la ressource n’existe pas ?",
-    "options": [
+      "ArrayIndexOutOfBoundsException",
+      "La dernière valeur",
       "null",
-      "Une URL vide garantie",
-      "Une ImageView vide",
-      "Une IOException systématiquement"
+      "Un agrandissement du tableau"
     ],
     "correct": 0,
-    "explanation": "Il faut vérifier avant toExternalForm.",
-    "courseSection": "ch8",
-    "detail": "Tester null avant toExternalForm pour diagnostiquer une ressource introuvable."
+    "explanation": "Cet indice se trouve en dehors du tableau.",
+    "courseSection": "ch3",
+    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
   },
   {
-    "id": "r308-082",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Que signifie /icons/soleil.png dans getResource ?",
+    "id": "r308-025",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Que vaut 7 / 2 si les deux opérandes sont int ?",
     "options": [
-      "Un chemin depuis la racine du classpath",
-      "Un chemin Windows absolu",
-      "Une adresse réseau obligatoire",
-      "Un package Java nommé icons.png"
+      "3",
+      "3.5",
+      "4",
+      "1"
     ],
     "correct": 0,
-    "explanation": "Le slash initial vise la racine.",
-    "courseSection": "ch8",
-    "detail": "Un chemin sans / est relatif au package de la classe ; un chemin commençant par / vise la racine du classpath. getResource retourne null si le chemin est erroné, d’où une vérification utile."
+    "explanation": "La division entière tronque vers zéro.",
+    "courseSection": "ch3",
+    "detail": "Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
   },
   {
-    "id": "r308-083",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quelle méthode ajoute une feuille CSS à la scène ?",
+    "id": "r308-026",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Que vaut 7 % 2 ?",
     "options": [
-      "scene.getStylesheets().add(url)",
-      "scene.addStyle(url)",
-      "scene.setController(url)",
-      "stage.setCSS(url)"
+      "1",
+      "3",
+      "3.5",
+      "0"
     ],
     "correct": 0,
-    "explanation": "getStylesheets fournit la liste des styles.",
-    "courseSection": "ch8",
-    "detail": "Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets()."
+    "explanation": "% renvoie le reste de la division.",
+    "courseSection": "ch3",
+    "detail": "7 = 3 × 2 + 1. L'opérateur % retourne le reste 1, alors que la division entière 7 / 2 retourne le quotient 3. Ce sont deux opérations différentes."
   },
   {
-    "id": "r308-084",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quel sélecteur CSS cible une classe button ?",
+    "id": "r308-027",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Après String s = null, que risque s.length() ?",
     "options": [
-      ".button",
-      "#button",
-      "button.id",
-      "@button"
+      "NullPointerException",
+      "IOException",
+      "Une longueur 0",
+      "Une conversion automatique en chaîne vide"
     ],
     "correct": 0,
-    "explanation": "Un point indique une classe CSS.",
-    "courseSection": "ch8",
-    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
+    "explanation": "Une référence null ne désigne aucun objet.",
+    "courseSection": "ch3",
+    "detail": "La variable s ne contient aucune référence d'objet. Appeler length() exige une instance de String ; Java lève donc NullPointerException. Tester s != null avant l'appel évite ce cas."
   },
   {
-    "id": "r308-085",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quel sélecteur cible le nœud d’identifiant valider ?",
+    "id": "r308-028",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Quelle boucle convient à tous les éléments d’un int[] a sans indice ?",
     "options": [
-      "#valider",
-      ".valider",
-      "*valider",
-      "@valider"
+      "for (int n : a)",
+      "for (int n : a.length)",
+      "while (a)",
+      "for (a : int n)"
     ],
     "correct": 0,
-    "explanation": "Le dièse indique un identifiant.",
-    "courseSection": "ch8",
-    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
+    "explanation": "La boucle for-each parcourt directement les éléments.",
+    "courseSection": "ch3",
+    "detail": "if/else sélectionne une branche, while répète tant que la condition est vraie, for contrôle généralement un indice, et for-each parcourt les éléments. && et || court-circuitent ; le reste d'une division entière est obtenu par %. Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
   },
   {
-    "id": "r308-086",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quelle propriété CSS JavaFX définit le texte en blanc ?",
+    "id": "r308-029",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Pourquoi x != null && x.isBlank() peut éviter une exception ?",
     "options": [
-      "-fx-text-fill: white;",
-      "color-text: white;",
-      "text-color: white;",
-      "textProperty: white;"
+      "Le second opérande n’est pas évalué si x est null",
+      "&& transforme null en String",
+      "isBlank n’accède à aucun objet",
+      "Le compilateur alloue x"
     ],
     "correct": 0,
-    "explanation": "Les styles JavaFX utilisent notamment -fx-text-fill.",
-    "courseSection": "ch8",
-    "detail": "Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets(). Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
+    "explanation": "&& effectue un court-circuit.",
+    "courseSection": "ch3",
+    "detail": "Avec &&, Java évalue d'abord x != null. Si c'est false, le résultat de toute la condition est déjà false et x.isBlank() n'est pas exécuté. L'opérateur & entre booléens ne court-circuite pas."
   },
   {
-    "id": "r308-087",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Que signifie .sidebar > .button ?",
+    "id": "r308-030",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Si deux variables désignent le même objet et l’une le modifie, l’autre voit-elle la modification ?",
     "options": [
-      "Boutons enfants directs d’un nœud de classe sidebar",
-      "Tous les boutons quels que soient leurs parents",
-      "Un nœud d’id sidebar",
-      "Le texte des boutons uniquement"
+      "Oui",
+      "Non car affectation clone",
+      "Uniquement pour static",
+      "Seulement pour String immuable"
     ],
     "correct": 0,
-    "explanation": "> est un combinator d’enfant direct.",
-    "courseSection": "ch8",
-    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
+    "explanation": "Les deux références désignent la même instance.",
+    "courseSection": "ch3",
+    "detail": "Une affectation entre références ne duplique pas l'objet ; les deux variables peuvent désigner la même instance."
   },
   {
-    "id": "r308-088",
-    "chapter": "Images, chemins, CSS et sélecteurs",
-    "question": "Quel sélecteur s’applique au survol ?",
+    "id": "r308-031",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Quel membre est un constructeur valide de Parc ?",
     "options": [
-      ":hover",
-      ":stage",
-      ":clicked toujours",
-      "@FXML"
+      "Parc(String nom) {}",
+      "void Parc(String nom) {}",
+      "int Parc() {}",
+      "constructor Parc() {}"
     ],
     "correct": 0,
-    "explanation": "hover désigne une pseudo-classe.",
-    "courseSection": "ch8",
-    "detail": "La pseudo-classe :hover s’applique au survol. getStyleClass().add permet d'ajouter une classe. fx:id sert à l’injection FXML et id au ciblage CSS, même si FXMLLoader peut synchroniser l’id d’un Node dans certains cas."
+    "explanation": "Un constructeur porte le nom de la classe et n’a pas de type de retour.",
+    "courseSection": "ch4",
+    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
   },
   {
-    "id": "r308-089",
-    "chapter": "Transformations et animations",
-    "question": "Quel appel déplace visuellement un Node de 40 selon X ?",
+    "id": "r308-032",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Que fait new Parc() ?",
     "options": [
-      "setTranslateX(40)",
-      "setScaleX(40)",
-      "setRotate(40)",
-      "setHgap(40)"
+      "Crée une instance et appelle un constructeur",
+      "Déclare seulement un type",
+      "Appelle une méthode static",
+      "Détruit un parc"
     ],
     "correct": 0,
-    "explanation": "translate déplace le rendu.",
-    "courseSection": "ch9",
-    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
+    "explanation": "new alloue et initialise l’objet.",
+    "courseSection": "ch4",
+    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
   },
   {
-    "id": "r308-090",
-    "chapter": "Transformations et animations",
-    "question": "Quelle méthode modifie l’angle de rotation ?",
+    "id": "r308-033",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Quand Java ajoute-t-il le constructeur sans argument implicite ?",
     "options": [
-      "setRotate()",
-      "setTranslateY()",
-      "setScaleY()",
-      "setTitle()"
+      "Si aucun constructeur n’est déclaré",
+      "Toujours",
+      "Seulement si la classe est abstraite",
+      "Seulement si main existe"
     ],
     "correct": 0,
-    "explanation": "setRotate est une propriété angulaire.",
-    "courseSection": "ch9",
-    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
+    "explanation": "Déclarer un constructeur supprime le constructeur par défaut implicite.",
+    "courseSection": "ch4",
+    "detail": "Java fournit un constructeur sans paramètre implicite uniquement si aucun constructeur n’est écrit."
   },
   {
-    "id": "r308-091",
-    "chapter": "Transformations et animations",
-    "question": "Que fait setScaleX(2) ?",
+    "id": "r308-034",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Dans this.nom = nom, que désigne this.nom ?",
     "options": [
-      "Multiplie l’échelle horizontale par rapport à l’origine du nœud",
-      "Déplace de 2 pixels",
-      "Tourne de 2 degrés",
-      "Fixe la largeur à 2 pixels"
+      "L’attribut de l’objet courant",
+      "Le paramètre local",
+      "Une variable statique",
+      "Un package"
     ],
     "correct": 0,
-    "explanation": "scale change l’échelle.",
-    "courseSection": "ch9",
-    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
+    "explanation": "this distingue le champ du paramètre.",
+    "courseSection": "ch4",
+    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
   },
   {
-    "id": "r308-092",
-    "chapter": "Transformations et animations",
-    "question": "Quelle méthode donne accès aux transformations supplémentaires ?",
+    "id": "r308-035",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Que fait this(\"RT\") au début d’un constructeur ?",
     "options": [
-      "getTransforms()",
-      "getStylesheets()",
-      "getItems()",
-      "getSelectionModel()"
+      "Appelle un autre constructeur de la même classe",
+      "Crée une autre instance indépendante",
+      "Appelle le parent",
+      "Change le package"
     ],
     "correct": 0,
-    "explanation": "La liste de transformations permet d’ajouter Rotate, Scale, etc.",
-    "courseSection": "ch9",
-    "detail": "Les transformations plus personnalisées peuvent être ajoutées à getTransforms() : Translate, Rotate, Scale, Shear, Affine, etc."
+    "explanation": "this(...) délègue à un autre constructeur.",
+    "courseSection": "ch4",
+    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
   },
   {
-    "id": "r308-093",
-    "chapter": "Transformations et animations",
-    "question": "Qu’est-ce qu’une Timeline ?",
+    "id": "r308-036",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Où est conservé un champ static compteur ?",
     "options": [
-      "Une animation basée sur des KeyFrame",
-      "Un gestionnaire de connexion SQL",
-      "Une boîte de dialogue",
-      "Un conteneur de nœuds"
+      "Au niveau de la classe",
+      "Dans chaque objet séparément",
+      "Dans chaque variable locale",
+      "Dans chaque package"
     ],
     "correct": 0,
-    "explanation": "Timeline coordonne des animations dans le temps.",
-    "courseSection": "ch9",
-    "detail": "Timeline et Transition sont conçues pour faire progresser l'animation avec le runtime."
+    "explanation": "Le champ appartient à la classe.",
+    "courseSection": "ch4",
+    "detail": "Un attribut d’instance existe séparément dans chaque objet. Un attribut static appartient à la classe et est partagé entre ses instances."
   },
   {
-    "id": "r308-094",
-    "chapter": "Transformations et animations",
-    "question": "Qu’est-ce qu’un KeyFrame ?",
+    "id": "r308-037",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Une méthode static peut-elle utiliser directement this ?",
     "options": [
-      "Un instant clé avec des valeurs ou une action",
-      "Une touche du clavier uniquement",
-      "Une Scene secondaire",
-      "Un fichier image"
+      "Non",
+      "Oui si public",
+      "Oui si elle est main",
+      "Oui si final"
     ],
     "correct": 0,
-    "explanation": "Le keyframe définit un point temporel.",
-    "courseSection": "ch9",
-    "detail": "Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens."
+    "explanation": "Elle ne s’exécute pas sur un objet courant.",
+    "courseSection": "ch4",
+    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
   },
   {
-    "id": "r308-095",
-    "chapter": "Transformations et animations",
-    "question": "Que définit une KeyValue ?",
+    "id": "r308-038",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Deux objets ont chacun un champ non static n initialisé à 0. Si a.n++, que vaut b.n ?",
     "options": [
-      "Une valeur cible pour une propriété animable",
-      "Un id de contrôleur",
-      "Un nombre de cellules",
-      "Un port réseau"
+      "0",
+      "1",
+      "2",
+      "null"
     ],
     "correct": 0,
-    "explanation": "Elle associe propriété et valeur finale.",
-    "courseSection": "ch9",
-    "detail": "Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens."
+    "explanation": "Les deux champs d’instance sont distincts.",
+    "courseSection": "ch4",
+    "detail": "nombre vaut 2 et il est partagé. Chaque parc possède sa propre liste, donc deux listes. Si machines était static, les deux instances partageraient une liste unique : ce serait une erreur de modélisation."
   },
   {
-    "id": "r308-096",
-    "chapter": "Transformations et animations",
-    "question": "Quel appel lance une animation ?",
+    "id": "r308-039",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Que signifie final List<String> l = new ArrayList<>() ?",
     "options": [
-      "play()",
-      "showAndWait()",
-      "load()",
-      "runTask()"
+      "La référence ne peut être réaffectée, mais la liste peut être modifiée",
+      "La liste ne peut contenir aucune valeur",
+      "La liste est statique",
+      "Tout ajout provoque une erreur"
     ],
     "correct": 0,
-    "explanation": "play démarre l’animation.",
-    "courseSection": "ch9",
-    "detail": "play() lance ou reprend l'animation selon son état. Une Timeline définit les instants et valeurs des propriétés, mais sa création ne démarre pas seule son exécution."
+    "explanation": "final ne rend pas automatiquement l’objet immuable.",
+    "courseSection": "ch4",
+    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
   },
   {
-    "id": "r308-097",
-    "chapter": "Transformations et animations",
-    "question": "Quel réglage répète l’animation indéfiniment ?",
+    "id": "r308-040",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Quelles sont les conséquences de deux constructeurs Parc() et Parc(String) ?",
     "options": [
-      "setCycleCount(Animation.INDEFINITE)",
-      "setCycleCount(0) nécessairement",
-      "setAutoReverse(false)",
-      "setOpacity(1)"
+      "Ils constituent une surcharge",
+      "Ils constituent une redéfinition",
+      "Ils sont interdits",
+      "Le premier doit être static"
     ],
     "correct": 0,
-    "explanation": "INDEFINITE indique une répétition sans fin.",
-    "courseSection": "ch9",
-    "detail": "setCycleCount(Animation.INDEFINITE) fait répéter les cycles jusqu'à ce que le programme arrête l'animation. Un nombre entier fixe limite le nombre de cycles."
+    "explanation": "Les signatures diffèrent par les paramètres.",
+    "courseSection": "ch4",
+    "detail": "Ces deux constructeurs ont le même nom mais des listes de paramètres différentes. Le compilateur choisit le constructeur correspondant aux arguments de new Parc(...), ce qui est une surcharge et non une redéfinition."
   },
   {
-    "id": "r308-098",
-    "chapter": "Transformations et animations",
-    "question": "Quel effet de setAutoReverse(true) ?",
+    "id": "r308-041",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Quel mot-clé permet à Switch d’hériter de Materiel ?",
     "options": [
-      "Alterner entre sens aller et retour lors des cycles",
-      "Arrêter au premier cycle",
-      "Modifier la couleur",
-      "Inverser le thread"
+      "extends",
+      "implements",
+      "import",
+      "superclass"
     ],
     "correct": 0,
-    "explanation": "Les cycles successifs alternent le sens.",
-    "courseSection": "ch9",
-    "detail": "Avec autoReverse, le deuxième cycle parcourt les valeurs dans le sens inverse du premier. Pour observer cet aller-retour, prévoir plusieurs cycles, le cas échéant indéfiniment."
+    "explanation": "extends définit une superclasse.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
   },
   {
-    "id": "r308-099",
-    "chapter": "Transformations et animations",
-    "question": "Quelle transition convient pour une opacité qui varie ?",
+    "id": "r308-042",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Combien de superclasses directes une classe Java peut-elle étendre ?",
     "options": [
-      "FadeTransition",
-      "RotateTransition",
-      "TranslateTransition",
-      "TextInputDialog"
+      "Une au maximum",
+      "Deux",
+      "Autant que nécessaire",
+      "Aucune"
     ],
     "correct": 0,
-    "explanation": "FadeTransition anime l’opacité.",
-    "courseSection": "ch9",
-    "detail": "JavaFX fournit aussi des transitions spécialisées (TranslateTransition, RotateTransition, FadeTransition)."
+    "explanation": "Java utilise l’héritage simple de classes.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions. Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
   },
   {
-    "id": "r308-100",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quel thread traite l’interface JavaFX ?",
+    "id": "r308-043",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Quel appel initialise la partie parent dans un constructeur enfant ?",
     "options": [
-      "JavaFX Application Thread",
-      "Tout thread simultanément",
-      "Thread de compilation",
-      "Un executor JDBC obligatoire"
+      "super(...)",
+      "this.parent(...)",
+      "new super()",
+      "extends(...)"
     ],
     "correct": 0,
-    "explanation": "Le thread graphique gère événements et scène.",
-    "courseSection": "ch10",
-    "detail": "Le JavaFX Application Thread traite les interactions et modifications de la scène."
+    "explanation": "super appelle un constructeur de la superclasse.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
   },
   {
-    "id": "r308-101",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Pourquoi un calcul très long dans setOnAction gèle l’écran ?",
+    "id": "r308-044",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Peut-on instancier directement une classe déclarée abstract ?",
     "options": [
-      "Le thread UI ne peut plus traiter les événements",
-      "La scène est supprimée",
-      "Le calcul crée automatiquement une autre fenêtre",
-      "Les CSS sont tous réinitialisés"
+      "Non",
+      "Oui avec new",
+      "Seulement avec static",
+      "Oui sans constructeur"
     ],
     "correct": 0,
-    "explanation": "Le gestionnaire monopolise le thread graphique.",
-    "courseSection": "ch10",
-    "detail": "Si un gestionnaire exécute un long téléchargement ou Thread.sleep, le thread ne peut plus traiter les événements et l'interface se fige."
+    "explanation": "Une classe abstraite est destinée à être spécialisée.",
+    "courseSection": "ch5",
+    "detail": "Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
   },
   {
-    "id": "r308-102",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quel type décrit un calcul de fond avec un résultat ?",
+    "id": "r308-045",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Quel cas correspond à une redéfinition ?",
     "options": [
-      "Task<V>",
-      "Stage<V>",
-      "Scene<V>",
-      "ListCell<V> uniquement"
+      "Une méthode enfant avec signature compatible et même nom",
+      "Deux méthodes avec uniquement des retours différents",
+      "Une classe contenant un attribut parent",
+      "Un autre package du même nom"
     ],
     "correct": 0,
-    "explanation": "Task encapsule un traitement asynchrone.",
-    "courseSection": "ch10",
-    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
+    "explanation": "La redéfinition remplace un comportement hérité.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent. La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
   },
   {
-    "id": "r308-103",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quelle méthode redéfinir dans Task ?",
+    "id": "r308-046",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Quel cas correspond à une surcharge ?",
     "options": [
-      "call()",
-      "start(Stage)",
-      "initialize()",
-      "showAndWait()"
+      "afficher() et afficher(int n)",
+      "Deux afficher() ne différant que par leur type de retour",
+      "Deux champs afficher",
+      "Une méthode abstract non implémentée"
     ],
     "correct": 0,
-    "explanation": "call exécute la computation.",
-    "courseSection": "ch10",
-    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
+    "explanation": "Les listes de paramètres diffèrent.",
+    "courseSection": "ch5",
+    "detail": "La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
   },
   {
-    "id": "r308-104",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Sur quel thread call() s’exécute-t-elle lorsqu’on lance la Task en arrière-plan ?",
+    "id": "r308-047",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Materiel m = new Switch(...); m.description() appelle quelle version si elle est redéfinie ?",
     "options": [
-      "Le thread de fond",
-      "Le thread JavaFX forcément",
-      "Le thread de compilation",
-      "Aucun"
+      "Celle de Switch",
+      "Toujours celle de Materiel",
+      "Les deux systématiquement",
+      "Aucune à cause du type déclaré"
     ],
     "correct": 0,
-    "explanation": "La Task effectue le travail lourd hors de l’UI.",
-    "courseSection": "ch10",
-    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
+    "explanation": "La liaison dynamique utilise le type réel.",
+    "courseSection": "ch5",
+    "detail": "Le polymorphisme dynamique sélectionne une méthode d’instance redéfinie selon le type véritable de l'objet. Une référence Materiel peut contenir un Switch ; l’inverse nécessite une conversion vérifiée."
   },
   {
-    "id": "r308-105",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quel gestionnaire récupérer pour une réussite de Task ?",
+    "id": "r308-048",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Que contrôle le type déclaré de m ?",
     "options": [
-      "setOnSucceeded",
-      "setOnAction",
-      "setOnMouseClicked",
-      "setCellFactory"
+      "Les méthodes que le compilateur autorise à appeler",
+      "Le comportement des méthodes redéfinies à lui seul",
+      "Le type de fichier JSON",
+      "L’adresse mémoire réelle"
     ],
     "correct": 0,
-    "explanation": "onSucceeded indique l’état SUCCEEDED.",
-    "courseSection": "ch10",
-    "detail": "setOnSucceeded enregistre le traitement exécuté lorsque la Task termine normalement. Le résultat est alors disponible via getValue() ; setOnFailed traite au contraire l'échec."
+    "explanation": "Le compilateur utilise le type statique pour l’accès aux membres.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
   },
   {
-    "id": "r308-106",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quelle méthode récupérer pour lire le résultat d'une Task réussie ?",
+    "id": "r308-049",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Quel opérateur teste la compatibilité avec un type ?",
     "options": [
-      "getValue()",
-      "getClickCount()",
-      "getItem()",
-      "getHeaderText()"
+      "instanceof",
+      "typeof",
+      "extends",
+      "== null"
     ],
     "correct": 0,
-    "explanation": "La valeur contient le résultat de call.",
-    "courseSection": "ch10",
-    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V. On peut utiliser updateProgress et updateMessage pour informer l’interface ; succeeded(), failed(), cancelled() et les gestionnaires onSucceeded/onFailed sont appelés sur le thread JavaFX. getValue() fournit le résultat en cas de réussite, getException() l'erreur."
+    "explanation": "instanceof vérifie l’appartenance à un type et ses sous-types.",
+    "courseSection": "ch5",
+    "detail": "Le type déclaré détermine quelles méthodes sont accessibles au compilateur. instanceof vérifie la compatibilité avec un type ; getClass() fournit la classe concrète exacte."
   },
   {
-    "id": "r308-107",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quel appel permet de signaler la progression depuis call ?",
+    "id": "r308-050",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "À quoi sert @Override ?",
     "options": [
-      "updateProgress(...)",
-      "setScene(...)",
-      "setText(...) d’un Label visible directement",
-      "getStylesheets()"
+      "Vérifier que la méthode redéfinit un membre compatible",
+      "Rendre la méthode static",
+      "Autoriser plusieurs superclasses",
+      "Transformer une méthode en constructeur"
     ],
     "correct": 0,
-    "explanation": "updateProgress publie les mises à jour de progression.",
-    "courseSection": "ch10",
-    "detail": "updateProgress(travailEffectue, travailTotal) communique la progression de la Task de manière adaptée à JavaFX. Une ProgressBar peut être liée à progressProperty() sans modifier directement le contrôle depuis call()."
+    "explanation": "Le compilateur signale une annotation incorrecte.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
   },
   {
-    "id": "r308-108",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Comment programmer une mise à jour UI depuis un thread de fond ?",
+    "id": "r308-051",
+    "chapter": "Interfaces et généricité",
+    "question": "Quel mot-clé associe une classe à une interface ?",
     "options": [
-      "Platform.runLater(...)",
-      "Thread.sleep(...)",
-      "Task.call directement",
-      "new Scene sans synchronisation systématiquement"
+      "implements",
+      "extends uniquement",
+      "import",
+      "instanceof"
     ],
     "correct": 0,
-    "explanation": "runLater enfile le traitement sur le thread JavaFX.",
-    "courseSection": "ch10",
-    "detail": "Exécuter le travail lourd hors du thread graphique, puis remettre les changements de vue sur ce thread (Platform.runLater ou mécanismes de Task)."
+    "explanation": "Une classe implémente le contrat d’une interface.",
+    "courseSection": "ch6",
+    "detail": "Une interface définit un contrat de méthodes. Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
   },
   {
-    "id": "r308-109",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Quelle méthode permet de vérifier une demande d'annulation dans call ?",
+    "id": "r308-052",
+    "chapter": "Interfaces et généricité",
+    "question": "Une classe peut-elle implémenter plusieurs interfaces ?",
     "options": [
-      "isCancelled()",
-      "isSelected()",
-      "getSource()",
-      "isVisible()"
+      "Oui",
+      "Non",
+      "Seulement si static",
+      "Seulement si elle n’a pas de méthode"
     ],
     "correct": 0,
-    "explanation": "L’annulation est coopérative.",
-    "courseSection": "ch10",
-    "detail": "L’annulation est coopérative : vérifier isCancelled()."
+    "explanation": "Java autorise plusieurs interfaces.",
+    "courseSection": "ch6",
+    "detail": "Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
   },
   {
-    "id": "r308-110",
-    "chapter": "JavaFX Application Thread, Task et ExecutorService",
-    "question": "Peut-on réexécuter la même Task terminée comme une tâche neuve ?",
+    "id": "r308-053",
+    "chapter": "Interfaces et généricité",
+    "question": "Quel avantage donne une interface Connectable ?",
+    "options": [
+      "Différents types peuvent offrir le même comportement",
+      "Toutes les classes partagent obligatoirement un même attribut",
+      "Elle crée les instances automatiquement",
+      "Elle rend le programme non typé"
+    ],
+    "correct": 0,
+    "explanation": "Le contrat permet une manipulation polymorphe.",
+    "courseSection": "ch6",
+    "detail": "Le contrat Connectable définit les opérations. Chaque classe implémente son comportement propre."
+  },
+  {
+    "id": "r308-054",
+    "chapter": "Interfaces et généricité",
+    "question": "Les champs d’une interface sont implicitement quoi ?",
+    "options": [
+      "public static final",
+      "private mutable",
+      "protected non static",
+      "abstract volatile"
+    ],
+    "correct": 0,
+    "explanation": "Ils représentent des constantes.",
+    "courseSection": "ch6",
+    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
+  },
+  {
+    "id": "r308-055",
+    "chapter": "Interfaces et généricité",
+    "question": "Quelle déclaration est valide pour une liste d’entiers ?",
+    "options": [
+      "List<Integer>",
+      "List<int>",
+      "List<integer>",
+      "List<boolean>"
+    ],
+    "correct": 0,
+    "explanation": "Les arguments génériques sont des types références.",
+    "courseSection": "ch6",
+    "detail": "Les arguments génériques sont des types références : List<Integer> plutôt que List<int>. L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
+  },
+  {
+    "id": "r308-056",
+    "chapter": "Interfaces et généricité",
+    "question": "À quoi correspond T dans class Boite<T> ?",
+    "options": [
+      "Un paramètre de type",
+      "Une variable d’instance nommée T",
+      "Un constructeur",
+      "Un package"
+    ],
+    "correct": 0,
+    "explanation": "T représente un type fourni par l’utilisateur de la classe.",
+    "courseSection": "ch6",
+    "detail": "T est un paramètre générique : Boite<String> et Boite<Integer> utilisent la même définition de classe avec des types différents. Le compilateur peut vérifier les types avant l'exécution."
+  },
+  {
+    "id": "r308-057",
+    "chapter": "Interfaces et généricité",
+    "question": "Quel avantage des génériques ?",
+    "options": [
+      "Contrôles de type à la compilation",
+      "Suppression de tous les contrôles d’exécution",
+      "Augmentation systématique de la mémoire",
+      "Héritage multiple de classes"
+    ],
+    "correct": 0,
+    "explanation": "Ils évitent des conversions et ajouts incompatibles.",
+    "courseSection": "ch6",
+    "detail": "Les génériques assurent des contrôles à la compilation, évitant les conversions risquées."
+  },
+  {
+    "id": "r308-058",
+    "chapter": "Interfaces et généricité",
+    "question": "List<Switch> est-elle automatiquement List<Materiel> ?",
     "options": [
       "Non",
       "Oui toujours",
-      "Oui si le Stage est différent",
-      "Oui uniquement après getValue()"
+      "Oui si Materiel est abstract",
+      "Uniquement si elles sont static"
     ],
     "correct": 0,
-    "explanation": "Une Task est à usage unique ; créer une nouvelle Task.",
+    "explanation": "Les génériques Java sont invariants.",
+    "courseSection": "ch6",
+    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas. Une List<Switch> n’est pas une List<Materiel>, car on pourrait autrement y ajouter un autre matériel incompatible."
+  },
+  {
+    "id": "r308-059",
+    "chapter": "Interfaces et généricité",
+    "question": "Que permet l’autoboxing ?",
+    "options": [
+      "Convertir automatiquement un primitif en wrapper comme Integer",
+      "Convertir String en int toujours",
+      "Cloner une List",
+      "Créer un tableau sans taille"
+    ],
+    "correct": 0,
+    "explanation": "Le compilateur effectue certaines conversions primitif-wrapper.",
+    "courseSection": "ch6",
+    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
+  },
+  {
+    "id": "r308-060",
+    "chapter": "Interfaces et généricité",
+    "question": "Une interface Java moderne peut-elle posséder une méthode default ?",
+    "options": [
+      "Oui",
+      "Non jamais",
+      "Uniquement si le type est Serializable",
+      "Seulement si elle hérite d’une classe"
+    ],
+    "correct": 0,
+    "explanation": "Les interfaces peuvent fournir une implémentation par défaut.",
+    "courseSection": "ch6",
+    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
+  },
+  {
+    "id": "r308-061",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle classe de chaîne est immuable ?",
+    "options": [
+      "String",
+      "StringBuilder",
+      "ArrayList",
+      "HashMap"
+    ],
+    "correct": 0,
+    "explanation": "Une opération sur String produit une nouvelle valeur.",
+    "courseSection": "ch7",
+    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+  },
+  {
+    "id": "r308-062",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle classe convient pour des concaténations répétées ?",
+    "options": [
+      "StringBuilder",
+      "String uniquement",
+      "HashSet",
+      "ResultSet"
+    ],
+    "correct": 0,
+    "explanation": "StringBuilder est modifiable.",
+    "courseSection": "ch7",
+    "detail": "StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+  },
+  {
+    "id": "r308-063",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle méthode compare le contenu de deux String ?",
+    "options": [
+      "equals",
+      "== dans tous les cas",
+      "compareRef",
+      "instanceof"
+    ],
+    "correct": 0,
+    "explanation": "equals compare leur contenu.",
+    "courseSection": "ch7",
+    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+  },
+  {
+    "id": "r308-064",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle structure permet des éléments ordonnés accessibles par indice et une taille dynamique ?",
+    "options": [
+      "ArrayList",
+      "HashSet",
+      "HashMap",
+      "int[]"
+    ],
+    "correct": 0,
+    "explanation": "ArrayList est une liste dynamique.",
+    "courseSection": "ch7",
+    "detail": "ArrayList → Liste extensible et ordonnée → add, get, set, remove, size"
+  },
+  {
+    "id": "r308-065",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle structure convient pour des éléments uniques ?",
+    "options": [
+      "HashSet",
+      "ArrayList",
+      "LinkedList",
+      "StringBuilder"
+    ],
+    "correct": 0,
+    "explanation": "Set représente un ensemble.",
+    "courseSection": "ch7",
+    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
+  },
+  {
+    "id": "r308-066",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle structure associe numéro de série à matériel ?",
+    "options": [
+      "Map",
+      "Set uniquement",
+      "String",
+      "Scanner"
+    ],
+    "correct": 0,
+    "explanation": "Une Map associe des clés à des valeurs.",
+    "courseSection": "ch7",
+    "detail": "Utiliser Map<String,Materiel> avec numéro de série pour clé. put peut écraser une valeur : tester containsKey ou utiliser putIfAbsent. Pour l’affichage ordonné, choisir éventuellement une structure conservant l’ordre d’insertion."
+  },
+  {
+    "id": "r308-067",
+    "chapter": "Collections, String et recherche",
+    "question": "Que fait map.put(k,v) si k existe déjà ?",
+    "options": [
+      "Remplace la valeur associée",
+      "Ajoute une seconde entrée avec même clé",
+      "Lève toujours une exception",
+      "Supprime la clé"
+    ],
+    "correct": 0,
+    "explanation": "Une Map ne contient qu’une valeur par clé.",
+    "courseSection": "ch7",
+    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
+  },
+  {
+    "id": "r308-068",
+    "chapter": "Collections, String et recherche",
+    "question": "Que renvoie list.size() ?",
+    "options": [
+      "Le nombre d’éléments",
+      "La capacité maximale",
+      "Le dernier indice",
+      "La taille en octets"
+    ],
+    "correct": 0,
+    "explanation": "size mesure les éléments présents.",
+    "courseSection": "ch7",
+    "detail": "size() indique le nombre d'éléments actuellement contenus dans la liste. Une liste de trois objets a size() == 3 et ses indices accessibles sont 0, 1 et 2."
+  },
+  {
+    "id": "r308-069",
+    "chapter": "Collections, String et recherche",
+    "question": "Que renvoie set.add(x) si x est déjà dans un HashSet selon equals/hashCode ?",
+    "options": [
+      "false",
+      "true en ajoutant un doublon",
+      "null",
+      "La taille du Set"
+    ],
+    "correct": 0,
+    "explanation": "Le set ne rajoute pas un élément déjà présent.",
+    "courseSection": "ch7",
+    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
+  },
+  {
+    "id": "r308-070",
+    "chapter": "Collections, String et recherche",
+    "question": "Quel choix facilite une recherche par clé unique ?",
+    "options": [
+      "HashMap",
+      "Parcours complet de StringBuilder",
+      "Tableau de taille 1",
+      "LinkedList sans index métier"
+    ],
+    "correct": 0,
+    "explanation": "Le hachage permet généralement un accès direct efficace.",
+    "courseSection": "ch7",
+    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
+  },
+  {
+    "id": "r308-071",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel mot-clé lance réellement une exception ?",
+    "options": [
+      "throw",
+      "throws",
+      "catch",
+      "finally"
+    ],
+    "correct": 0,
+    "explanation": "throw déclenche l’exception.",
+    "courseSection": "ch8",
+    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
+  },
+  {
+    "id": "r308-072",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel mot-clé déclare qu’une méthode peut propager une exception ?",
+    "options": [
+      "throws",
+      "throw",
+      "try",
+      "final"
+    ],
+    "correct": 0,
+    "explanation": "throws apparaît dans la signature.",
+    "courseSection": "ch8",
+    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
+  },
+  {
+    "id": "r308-073",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel bloc contient le code susceptible de lever une exception ?",
+    "options": [
+      "try",
+      "catch uniquement",
+      "finally uniquement",
+      "static"
+    ],
+    "correct": 0,
+    "explanation": "try encadre le code protégé.",
+    "courseSection": "ch8",
+    "detail": "try contient le code risqué, catch sélectionne un type d'exception compatible, finally sert au nettoyage normalement exécuté même à la sortie du try."
+  },
+  {
+    "id": "r308-074",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel catch doit apparaître en premier entre IOException et Exception ?",
+    "options": [
+      "IOException",
+      "Exception",
+      "Peu importe",
+      "Aucun des deux"
+    ],
+    "correct": 0,
+    "explanation": "Le plus spécifique doit précéder le plus général.",
+    "courseSection": "ch8",
+    "detail": "IOException) doivent être traitées ou déclarées. RuntimeException et ses sous-classes ne sont pas soumises à cette obligation de compilation."
+  },
+  {
+    "id": "r308-075",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel mécanisme ferme automatiquement BufferedReader ?",
+    "options": [
+      "try-with-resources",
+      "while",
+      "throw",
+      "static"
+    ],
+    "correct": 0,
+    "explanation": "Les ressources AutoCloseable sont fermées à la sortie.",
+    "courseSection": "ch8",
+    "detail": "Le try-with-resources ferme automatiquement les ressources AutoCloseable, même si une erreur survient."
+  },
+  {
+    "id": "r308-076",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quelle exception indique une référence null déréférencée ?",
+    "options": [
+      "NullPointerException",
+      "SQLException",
+      "IOException obligatoirement",
+      "ClassNotFoundException"
+    ],
+    "correct": 0,
+    "explanation": "Une référence null ne désigne pas d’objet.",
+    "courseSection": "ch8",
+    "detail": "Une référence null ne pointe vers aucun objet. Un appel de méthode ou un accès à un champ sur cette référence déclenche NullPointerException ; c'est différent d'un indice de tableau invalide."
+  },
+  {
+    "id": "r308-077",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quelle différence entre print et println ?",
+    "options": [
+      "println ajoute un saut de ligne",
+      "print ajoute un saut de ligne",
+      "print est interdit en main",
+      "Aucune"
+    ],
+    "correct": 0,
+    "explanation": "println termine la ligne.",
+    "courseSection": "ch8",
+    "detail": "System.out.print affiche sans retour à la ligne, println en ajoute un."
+  },
+  {
+    "id": "r308-078",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Que renvoie readLine() en fin de flux ?",
+    "options": [
+      "null",
+      "Une chaîne vide systématiquement",
+      "0",
+      "false"
+    ],
+    "correct": 0,
+    "explanation": "null indique la fin du flux.",
+    "courseSection": "ch8",
+    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+  },
+  {
+    "id": "r308-079",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quel type lit des octets ?",
+    "options": [
+      "InputStream",
+      "Reader",
+      "StringBuilder",
+      "ResultSet"
+    ],
+    "correct": 0,
+    "explanation": "InputStream traite des octets.",
+    "courseSection": "ch8",
+    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+  },
+  {
+    "id": "r308-080",
+    "chapter": "Exceptions et entrées-sorties",
+    "question": "Quelle classe permet de lire des saisies clavier via System.in ?",
+    "options": [
+      "Scanner",
+      "ObjectOutputStream",
+      "HashSet",
+      "FXMLLoader"
+    ],
+    "correct": 0,
+    "explanation": "Scanner analyse un flux d’entrée.",
+    "courseSection": "ch8",
+    "detail": "Scanner peut lire au clavier, dans un texte ou un fichier. BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+  },
+  {
+    "id": "r308-081",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle syntaxe représente un objet JSON ?",
+    "options": [
+      "{\"nom\":\"RT\"}",
+      "[\"nom\":\"RT\"]",
+      "nom=RT",
+      "<nom>RT</nom>"
+    ],
+    "correct": 0,
+    "explanation": "Un objet JSON est composé de paires clé-valeur.",
+    "courseSection": "ch9",
+    "detail": "Les accolades délimitent un objet JSON et les guillemets entourent son nom de propriété et sa valeur chaîne. Les crochets désigneraient un tableau ; les clés d'un objet JSON doivent être des chaînes."
+  },
+  {
+    "id": "r308-082",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle syntaxe représente un tableau JSON ?",
+    "options": [
+      "[1,2,3]",
+      "{1,2,3}",
+      "(1;2;3)",
+      "<1,2,3>"
+    ],
+    "correct": 0,
+    "explanation": "Un tableau JSON est délimité par des crochets.",
+    "courseSection": "ch9",
+    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux."
+  },
+  {
+    "id": "r308-083",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle classe org.json représente un objet JSON ?",
+    "options": [
+      "JSONObject",
+      "JSONArray",
+      "ObjectOutputStream",
+      "BufferedReader"
+    ],
+    "correct": 0,
+    "explanation": "JSONObject représente des paires clé-valeur.",
+    "courseSection": "ch9",
+    "detail": "Le support utilise org.json, une bibliothèque externe à Java SE. JSONObject fournit put/get et JSONArray permet de construire une liste ; les clés sont des chaînes de caractères."
+  },
+  {
+    "id": "r308-084",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "org.json est-elle incluse dans Java SE standard ?",
+    "options": [
+      "Non",
+      "Oui toujours",
+      "Oui uniquement dans main",
+      "Oui par java.sql"
+    ],
+    "correct": 0,
+    "explanation": "Il s’agit d’une bibliothèque externe.",
+    "courseSection": "ch9",
+    "detail": "Ne pas désérialiser des données Java d’origine non fiable."
+  },
+  {
+    "id": "r308-085",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle interface signale qu’un objet peut être sérialisé par Java ?",
+    "options": [
+      "Serializable",
+      "Runnable",
+      "Comparable",
+      "Collection"
+    ],
+    "correct": 0,
+    "explanation": "Serializable est l’interface marqueur.",
+    "courseSection": "ch9",
+    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
+  },
+  {
+    "id": "r308-086",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle méthode écrit un objet sérialisé ?",
+    "options": [
+      "writeObject",
+      "writeLine",
+      "putObject",
+      "executeUpdate"
+    ],
+    "correct": 0,
+    "explanation": "ObjectOutputStream.writeObject écrit un graphe sérialisable.",
+    "courseSection": "ch9",
+    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
+  },
+  {
+    "id": "r308-087",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quelle méthode lit un objet sérialisé ?",
+    "options": [
+      "readObject",
+      "readLine",
+      "nextString",
+      "getObjectInput"
+    ],
+    "correct": 0,
+    "explanation": "ObjectInputStream.readObject renvoie une référence Object.",
+    "courseSection": "ch9",
+    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
+  },
+  {
+    "id": "r308-088",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quel modificateur exclut un champ de la sérialisation par défaut ?",
+    "options": [
+      "transient",
+      "public",
+      "protected",
+      "volatile"
+    ],
+    "correct": 0,
+    "explanation": "transient indique que le champ n’est pas sérialisé par défaut.",
+    "courseSection": "ch9",
+    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
+  },
+  {
+    "id": "r308-089",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quel intérêt du JSON par rapport à la sérialisation Java ?",
+    "options": [
+      "Format textuel portable entre langages",
+      "Conserve toujours toutes les méthodes",
+      "Aucun besoin de définir les champs",
+      "Protège cryptographiquement les fichiers"
+    ],
+    "correct": 0,
+    "explanation": "JSON échange des données plutôt que des instances Java vivantes.",
+    "courseSection": "ch9",
+    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux. Le support utilise org.json, une bibliothèque externe à Java SE."
+  },
+  {
+    "id": "r308-090",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Pourquoi ne pas lire des objets sérialisés provenant d’une source inconnue ?",
+    "options": [
+      "La désérialisation peut déclencher des comportements dangereux",
+      "On ne peut jamais convertir un Object",
+      "Un fichier binaire ne peut pas être lu",
+      "Serializable exige un mot de passe"
+    ],
+    "correct": 0,
+    "explanation": "La désérialisation de données non fiables pose un risque de sécurité.",
+    "courseSection": "ch9",
+    "detail": "Un flux d'objets Java peut entraîner l'exécution de logique de désérialisation avant même que l'application n'utilise l'objet. Ne désérialiser que des sources maîtrisées, avec validation et filtrage adaptés."
+  },
+  {
+    "id": "r308-091",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quelle méthode définit Runnable ?",
+    "options": [
+      "run()",
+      "call()",
+      "start()",
+      "get()"
+    ],
+    "correct": 0,
+    "explanation": "Runnable décrit une action sans résultat.",
     "courseSection": "ch10",
-    "detail": "L’annulation est coopérative : vérifier isCancelled(). Une Task n’est pas réutilisable après exécution."
+    "detail": "Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+  },
+  {
+    "id": "r308-092",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quelle interface permet de retourner un résultat de tâche ?",
+    "options": [
+      "Callable<V>",
+      "Runnable",
+      "Serializable",
+      "Iterable"
+    ],
+    "correct": 0,
+    "explanation": "Callable.call retourne V.",
+    "courseSection": "ch10",
+    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+  },
+  {
+    "id": "r308-093",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quel executor exécute une seule tâche à la fois ?",
+    "options": [
+      "newSingleThreadExecutor()",
+      "newFixedThreadPool(8)",
+      "newCachedThreadPool()",
+      "newSingleThreadScheduler()"
+    ],
+    "correct": 0,
+    "explanation": "L'executor mono-thread traite les tâches séquentiellement.",
+    "courseSection": "ch10",
+    "detail": "Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
+  },
+  {
+    "id": "r308-094",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Que fait submit sur ExecutorService ?",
+    "options": [
+      "Soumet une tâche et retourne un Future",
+      "Exécute forcément sur le thread appelant",
+      "Ferme le pool",
+      "Crée un objet JSON"
+    ],
+    "correct": 0,
+    "explanation": "Future permet de récupérer ou suivre le résultat.",
+    "courseSection": "ch10",
+    "detail": "ExecutorService gère des threads et planifie les tâches. Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
+  },
+  {
+    "id": "r308-095",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Que fait Future.get() avant la fin d’une tâche ?",
+    "options": [
+      "Peut bloquer",
+      "Renvoie toujours 0",
+      "Annule la tâche",
+      "Ignore le calcul"
+    ],
+    "correct": 0,
+    "explanation": "get attend le résultat si nécessaire.",
+    "courseSection": "ch10",
+    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+  },
+  {
+    "id": "r308-096",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quel appel lance réellement un Thread séparé ?",
+    "options": [
+      "start()",
+      "run() direct",
+      "join()",
+      "toString()"
+    ],
+    "correct": 0,
+    "explanation": "start démarre un nouveau thread d’exécution.",
+    "courseSection": "ch10",
+    "detail": "start() demande à la JVM de démarrer un nouveau thread qui exécutera run(). Appeler run() directement est un appel de méthode ordinaire : le code s'exécute dans le thread courant."
+  },
+  {
+    "id": "r308-097",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quel appel attend la fin d’un Thread ?",
+    "options": [
+      "join()",
+      "start()",
+      "sleep() uniquement",
+      "notifyAll()"
+    ],
+    "correct": 0,
+    "explanation": "join bloque le thread appelant jusqu’à la fin.",
+    "courseSection": "ch10",
+    "detail": "join() bloque le thread appelant jusqu'à la terminaison du thread visé (ou interruption/expiration selon la variante). start() lance le thread et ne signifie pas que son calcul est déjà fini."
+  },
+  {
+    "id": "r308-098",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Que fait shutdown sur un ExecutorService ?",
+    "options": [
+      "Refuse les nouvelles tâches et laisse finir celles soumises",
+      "Tue toujours instantanément toutes les tâches",
+      "Redémarre le pool",
+      "Annule automatiquement tous les Futures"
+    ],
+    "correct": 0,
+    "explanation": "Il engage un arrêt ordonné.",
+    "courseSection": "ch10",
+    "detail": "Future.get() bloque si le résultat n’est pas encore disponible. shutdown refuse les nouvelles tâches mais laisse terminer les tâches soumises."
+  },
+  {
+    "id": "r308-099",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Pourquoi compteur++ simultané peut-il être incorrect ?",
+    "options": [
+      "Lecture et écriture ne forment pas nécessairement une opération atomique",
+      "Java interdit int aux threads",
+      "Les threads ne partagent jamais d’objet",
+      "Le compteur devient String"
+    ],
+    "correct": 0,
+    "explanation": "Une concurrence peut perdre une mise à jour.",
+    "courseSection": "ch10",
+    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
+  },
+  {
+    "id": "r308-100",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quel outil peut fournir un incrément atomique ?",
+    "options": [
+      "AtomicInteger",
+      "StringBuilder",
+      "ArrayList",
+      "Scanner"
+    ],
+    "correct": 0,
+    "explanation": "AtomicInteger fournit des opérations atomiques.",
+    "courseSection": "ch10",
+    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
+  },
+  {
+    "id": "r308-101",
+    "chapter": "JDBC et SQLite",
+    "question": "Que signifie JDBC ?",
+    "options": [
+      "Java Database Connectivity",
+      "Java Data Binary Compilation",
+      "Java Desktop Basic Control",
+      "Java Docker Build Connection"
+    ],
+    "correct": 0,
+    "explanation": "JDBC fournit l’accès à des bases de données.",
+    "courseSection": "ch11",
+    "detail": "JDBC signifie Java Database Connectivity. Le package java.sql fournit Connection, PreparedStatement et ResultSet."
+  },
+  {
+    "id": "r308-102",
+    "chapter": "JDBC et SQLite",
+    "question": "Quel objet représente une connexion SQL ?",
+    "options": [
+      "Connection",
+      "ResultSet",
+      "Scanner",
+      "JSONObject"
+    ],
+    "correct": 0,
+    "explanation": "Connection permet de communiquer avec la base.",
+    "courseSection": "ch11",
+    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
+  },
+  {
+    "id": "r308-103",
+    "chapter": "JDBC et SQLite",
+    "question": "Quelle classe prépare une requête avec paramètres ?",
+    "options": [
+      "PreparedStatement",
+      "StringBuilder seul",
+      "ObjectInputStream",
+      "Thread"
+    ],
+    "correct": 0,
+    "explanation": "PreparedStatement associe SQL et paramètres.",
+    "courseSection": "ch11",
+    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
+  },
+  {
+    "id": "r308-104",
+    "chapter": "JDBC et SQLite",
+    "question": "À quel indice commence setString pour les paramètres JDBC ?",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "JDBC numérote les paramètres à partir de 1.",
+    "courseSection": "ch11",
+    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+  },
+  {
+    "id": "r308-105",
+    "chapter": "JDBC et SQLite",
+    "question": "Quelle méthode utiliser pour INSERT ?",
+    "options": [
+      "executeUpdate",
+      "executeQuery uniquement",
+      "readLine",
+      "next"
+    ],
+    "correct": 0,
+    "explanation": "executeUpdate renvoie le nombre de lignes affectées.",
+    "courseSection": "ch11",
+    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+  },
+  {
+    "id": "r308-106",
+    "chapter": "JDBC et SQLite",
+    "question": "Quelle méthode retourne un ResultSet pour SELECT ?",
+    "options": [
+      "executeQuery",
+      "executeUpdate",
+      "writeObject",
+      "setString"
+    ],
+    "correct": 0,
+    "explanation": "executeQuery retourne les lignes sélectionnées.",
+    "courseSection": "ch11",
+    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+  },
+  {
+    "id": "r308-107",
+    "chapter": "JDBC et SQLite",
+    "question": "Où se trouve initialement le curseur du ResultSet ?",
+    "options": [
+      "Avant la première ligne",
+      "Sur la première ligne",
+      "Sur la dernière ligne",
+      "Sur la ligne zéro non lue"
+    ],
+    "correct": 0,
+    "explanation": "Il faut appeler next() avant de lire.",
+    "courseSection": "ch11",
+    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
+  },
+  {
+    "id": "r308-108",
+    "chapter": "JDBC et SQLite",
+    "question": "Que renvoie rs.next() quand il n’y a plus de ligne ?",
+    "options": [
+      "false",
+      "true",
+      "null",
+      "0"
+    ],
+    "correct": 0,
+    "explanation": "Le booléen indique si une ligne est disponible.",
+    "courseSection": "ch11",
+    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
+  },
+  {
+    "id": "r308-109",
+    "chapter": "JDBC et SQLite",
+    "question": "Pourquoi utiliser des paramètres plutôt que concaténer une saisie dans SQL ?",
+    "options": [
+      "Séparer données et code SQL et prévenir les injections",
+      "Rendre toute base gratuite",
+      "Rendre le SQL statique",
+      "Supprimer les contraintes relationnelles"
+    ],
+    "correct": 0,
+    "explanation": "La requête paramétrée traite les saisies comme des données.",
+    "courseSection": "ch11",
+    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+  },
+  {
+    "id": "r308-110",
+    "chapter": "JDBC et SQLite",
+    "question": "Quel préfixe d’URL correspond à SQLite avec JDBC ?",
+    "options": [
+      "jdbc:sqlite:",
+      "http:sqlite:",
+      "sql://java",
+      "file:jdbc:"
+    ],
+    "correct": 0,
+    "explanation": "Le pilote SQLite JDBC interprète ce schéma.",
+    "courseSection": "ch11",
+    "detail": "Pour SQLite, l’URL suit généralement la forme jdbc:sqlite:fichier.db."
   },
   {
     "id": "r308-111",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Quelle formule convertit des Celsius c en Fahrenheit ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel pattern cherche à garantir une seule instance d’une classe ?",
     "options": [
-      "c*9.0/5+32",
-      "(c-32)*5.0/9",
-      "c+32 uniquement",
-      "c*5.0/9+32"
+      "Singleton",
+      "Décorateur",
+      "Fabrique",
+      "Adaptateur"
     ],
     "correct": 0,
-    "explanation": "La pente est 9/5 et le décalage 32.",
-    "courseSection": "ch11",
-    "detail": "Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9."
+    "explanation": "Singleton contrôle la création de son instance.",
+    "courseSection": "ch12",
+    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r308-112",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Quelle formule convertit des Fahrenheit f en Celsius ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel modificateur de constructeur est courant dans un Singleton ?",
     "options": [
-      "(f-32)*5.0/9",
-      "f*9.0/5+32",
-      "f-32 uniquement",
-      "f*5.0/9+32"
+      "private",
+      "public",
+      "protected nécessairement",
+      "abstract"
     ],
     "correct": 0,
-    "explanation": "On inverse la transformation.",
-    "courseSection": "ch11",
-    "detail": "Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9."
+    "explanation": "private empêche l’instanciation directe extérieure.",
+    "courseSection": "ch12",
+    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r308-113",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Combien vaut 0 °C en Fahrenheit ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel membre permet souvent d’accéder à l’instance singleton ?",
     "options": [
-      "32 °F",
-      "0 °F",
-      "100 °F",
-      "-32 °F"
+      "Une méthode static getInstance()",
+      "Un constructeur public",
+      "Une constante locale",
+      "Un attribut public mutable de chaque objet"
     ],
     "correct": 0,
-    "explanation": "0×9/5+32=32.",
-    "courseSection": "ch11",
-    "detail": "La formule est F = C × 9/5 + 32. Pour 0 °C, le premier terme vaut 0 ; on obtient donc 32 °F, le point de congélation de l'eau à pression normale."
+    "explanation": "La méthode retourne l’instance commune.",
+    "courseSection": "ch12",
+    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r308-114",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Combien vaut 212 °F en Celsius ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel pattern choisit une classe concrète à instancier selon un paramètre ?",
     "options": [
-      "100 °C",
-      "212 °C",
-      "32 °C",
-      "180 °C"
+      "Fabrique",
+      "Singleton",
+      "Décorateur",
+      "Observer"
     ],
     "correct": 0,
-    "explanation": "(212−32)×5/9=100.",
-    "courseSection": "ch11",
-    "detail": "La conversion inverse est C = (F − 32) × 5/9. Pour 212 °F : (212 − 32) × 5/9 = 180 × 5/9 = 100 °C."
+    "explanation": "La Fabrique centralise la création d’objets.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite)."
   },
   {
     "id": "r308-115",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Quelle exception traiter pour Double.parseDouble(\"\") ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Que retourne typiquement une Fabrique de matériels ?",
     "options": [
-      "NumberFormatException",
-      "IOException",
-      "SQLException",
-      "InterruptedException"
+      "Un type commun Materiel",
+      "Toujours Switch quelle que soit l’entrée",
+      "Un int obligatoire",
+      "Une classe non instanciée systématiquement"
     ],
     "correct": 0,
-    "explanation": "Une chaîne vide ne représente pas un nombre.",
-    "courseSection": "ch11",
-    "detail": "Double.parseDouble attend une chaîne représentant un nombre. La chaîne vide n'en est pas un ; il faut valider la saisie et intercepter NumberFormatException pour afficher un message compréhensible."
+    "explanation": "Le client manipule l’abstraction.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
   },
   {
     "id": "r308-116",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Pourquoi utiliser une seule méthode convertir pour deux boutons ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel pattern ajoute des comportements par enveloppement ?",
     "options": [
-      "La source indique la direction de conversion",
-      "Les deux calculs sont identiques",
-      "JavaFX interdit deux handlers",
-      "Le FXML ne permet qu'un seul onAction"
+      "Décorateur",
+      "Singleton",
+      "Fabrique",
+      "Héritage simple exclusivement"
     ],
     "correct": 0,
-    "explanation": "getSource permet de distinguer leur action.",
-    "courseSection": "ch11",
-    "detail": "L’action unique du contrôleur peut distinguer les boutons avec ActionEvent.getSource()."
+    "explanation": "Le décorateur délègue à l’objet enveloppé.",
+    "courseSection": "ch12",
+    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
   },
   {
     "id": "r308-117",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Dans le TD films, où placer titre et avis d’un film ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Quel contrat respecte généralement l’objet décoré et son décorateur ?",
     "options": [
-      "Dans un objet Film",
-      "Dans un Stage distinct par caractère",
-      "Dans un champ static unique partagé",
-      "Uniquement dans une CSS"
+      "La même interface",
+      "Deux packages sans rapport",
+      "Une seule classe finale différente",
+      "Un constructeur static"
     ],
     "correct": 0,
-    "explanation": "Le modèle conserve les données.",
-    "courseSection": "ch11",
-    "detail": "Le gestionnaire de films illustre le modèle (Film avec titre et avis), la vue (TextField, TextArea, ListView), et le contrôleur."
+    "explanation": "Le décorateur est substituable au composant.",
+    "courseSection": "ch12",
+    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
   },
   {
     "id": "r308-118",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Où installer un handler qui utilise un champ ListView injecté ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Pourquoi préférer des décorateurs pour des options combinables ?",
     "options": [
-      "Dans initialize après injection",
-      "Avant FXMLLoader.load",
-      "Dans le constructeur avant injection",
-      "Dans la CSS"
+      "Éviter une classe par combinaison",
+      "Interdire la composition",
+      "Éliminer le polymorphisme",
+      "Partager toutes les valeurs en static"
     ],
     "correct": 0,
-    "explanation": "initialize dispose des composants construits.",
-    "courseSection": "ch11",
-    "detail": "Installer les gestionnaires utilisant des champs injectés dans initialize()."
+    "explanation": "On peut composer des comportements à l’exécution.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets. Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat. Plusieurs décorateurs sont combinables dynamiquement ; cela évite la prolifération de sous-classes pour chaque combinaison."
   },
   {
     "id": "r308-119",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Quel test précède l'affichage de l’avis depuis une sélection ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Un Singleton est-il nécessaire pour chaque classe métier ?",
     "options": [
-      "Vérifier que le Film sélectionné n’est pas null",
-      "Vérifier que la ListView est toujours vide",
-      "Supprimer tous les films",
-      "Tester seulement la largeur"
+      "Non",
+      "Oui",
+      "Seulement si elle implémente une interface",
+      "Toujours si elle possède un constructeur"
     ],
     "correct": 0,
-    "explanation": "Sans sélection, aucun Film n’est disponible.",
-    "courseSection": "ch11",
-    "detail": "À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte."
+    "explanation": "Il faut utiliser le pattern lorsqu’une instance unique est un besoin réel.",
+    "courseSection": "ch12",
+    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r308-120",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Comment déterminer un indicateur d’avis positif selon le TD ?",
+    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
+    "question": "Une fabrique remplace-t-elle le constructeur de tous les objets ?",
     "options": [
-      "avis.startsWith(\"+\")",
-      "avis == \"+\" toujours",
-      "avis.length()==0",
-      "titre.startsWith(\"-\")"
+      "Non, elle choisit et appelle leur construction",
+      "Oui, new devient interdit",
+      "Oui, les objets n’ont plus d’état",
+      "Non, elle n’est qu’une collection"
     ],
     "correct": 0,
-    "explanation": "Le signe initial de l’avis détermine le rendu.",
-    "courseSection": "ch11",
-    "detail": "Le TD représente un avis positif par un signe + au début de la chaîne. startsWith(\"+\") vérifie précisément ce préfixe et évite de considérer un + présent au milieu du commentaire."
+    "explanation": "La fabrique encapsule la décision de création.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
   },
   {
     "id": "r308-121",
-    "chapter": "TD de synthèse : convertisseur et gestionnaire de films",
-    "question": "Quel comportement est une bonne validation lors de l’ajout d’un film ?",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quel attribut identifie un matériel de façon unique dans le TD ?",
     "options": [
-      "Refuser un titre vide ou composé d’espaces",
-      "Ajouter systématiquement un film vide",
-      "Écraser tous les films précédents",
-      "Ignorer le champ de titre"
+      "Numéro de série",
+      "Marque",
+      "Nom de classe",
+      "Quantité de RAM"
     ],
     "correct": 0,
-    "explanation": "La validation protège la cohérence du modèle.",
-    "courseSection": "ch11",
-    "detail": "À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte."
+    "explanation": "Le numéro de série distingue les équipements.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
+  },
+  {
+    "id": "r308-122",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Un switch nécessite surtout quelle information spécifique ?",
+    "options": [
+      "Nombre de ports",
+      "Batterie",
+      "Auteur",
+      "État d’emprunt"
+    ],
+    "correct": 0,
+    "explanation": "Il s’agit du caractère propre du switch dans le TD.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
+  },
+  {
+    "id": "r308-123",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quel attribut justifie la spécialisation Portable par rapport à un ordinateur fixe ?",
+    "options": [
+      "Batterie",
+      "Nombre de livres",
+      "Numéro de série uniquement",
+      "Titre"
+    ],
+    "correct": 0,
+    "explanation": "Le portable ajoute une batterie.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
+  },
+  {
+    "id": "r308-124",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Pourquoi rendre Materiel abstraite dans le TD ?",
+    "options": [
+      "Interdire les équipements génériques non spécialisés",
+      "Empêcher l’héritage",
+      "Interdire ses constructeurs",
+      "Garantir un seul matériel"
+    ],
+    "correct": 0,
+    "explanation": "Le type commun reste utilisable comme référence.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
+  },
+  {
+    "id": "r308-125",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quel choix représente plusieurs exemplaires d’un même livre ?",
+    "options": [
+      "Livre contenant une collection d’Exemplaire",
+      "Chaque Livre possède le même emplacement global",
+      "Un singleton Exemplaire",
+      "Une classe par exemplaire imprimé"
+    ],
+    "correct": 0,
+    "explanation": "L’exemplaire porte l’état et l’emplacement.",
+    "courseSection": "ch13",
+    "detail": "Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
+  },
+  {
+    "id": "r308-126",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Où stocker l’état de prêt lorsqu’un livre a plusieurs exemplaires ?",
+    "options": [
+      "Dans chaque Exemplaire",
+      "Dans un champ static de Livre",
+      "Uniquement dans le nom du livre",
+      "Dans la classe Auteur"
+    ],
+    "correct": 0,
+    "explanation": "Chaque copie peut avoir son état propre.",
+    "courseSection": "ch13",
+    "detail": "Le TD bibliothèque demande des types de livres (roman, BD, journal), possibilité de prêt, plusieurs exemplaires par livre et persistance JSON/sérialisation. Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
+  },
+  {
+    "id": "r308-127",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quelle méthode permet de tester un type concret exact ?",
+    "options": [
+      "getClass()",
+      "instanceof dans tous les cas",
+      "equals sur le nom de série",
+      "toString obligatoirement"
+    ],
+    "correct": 0,
+    "explanation": "getClass renvoie la classe d’exécution exacte.",
+    "courseSection": "ch13",
+    "detail": "getClass() retourne la classe réelle à l'exécution. Pour vérifier exactement Switch, on peut comparer m.getClass() == Switch.class ; instanceof accepte aussi les sous-classes compatibles."
+  },
+  {
+    "id": "r308-128",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Pourquoi mémoriser les machines déjà visitées lors d’une recherche de connexions ?",
+    "options": [
+      "Éviter les parcours cycliques et doublons",
+      "Augmenter artificiellement le nombre de machines",
+      "Supprimer les connexions",
+      "Rendre les classes statiques"
+    ],
+    "correct": 0,
+    "explanation": "Un graphe peut comporter des cycles.",
+    "courseSection": "ch13",
+    "detail": "Pour gérer des machines connectées, un graphe représente les relations ; un parcours récursif doit mémoriser les nœuds déjà visités pour éviter les cycles."
+  },
+  {
+    "id": "r308-129",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quel modèle facilite les liens entre plusieurs matériels ?",
+    "options": [
+      "Une collection de voisins par machine",
+      "Une seule variable static voisine pour toutes",
+      "Un fichier CSS",
+      "Un nombre de ports sans référence"
+    ],
+    "correct": 0,
+    "explanation": "Les relations sont représentées explicitement.",
+    "courseSection": "ch13",
+    "detail": "Une collection de voisins représente la relation entre les équipements sans imposer que l'un hérite de l'autre. On peut ajouter plusieurs liens, parcourir les voisins et contrôler les doublons."
+  },
+  {
+    "id": "r308-130",
+    "chapter": "TD de synthèse : parc et bibliothèque",
+    "question": "Quel test est essentiel après avoir implémenté la sauvegarde ?",
+    "options": [
+      "Créer un parc, l’enregistrer, le recharger et vérifier le contenu",
+      "Vérifier seulement que main compile",
+      "Supprimer la collection",
+      "Afficher une chaîne vide"
+    ],
+    "correct": 0,
+    "explanation": "Un aller-retour vérifie la persistance.",
+    "courseSection": "ch13",
+    "detail": "Le test aller-retour vérifie que les informations sauvegardées suffisent à reconstruire les objets et leur état. Vérifier notamment marques, numéros de série, types et associations après le chargement."
   }
 ];

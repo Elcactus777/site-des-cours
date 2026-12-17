@@ -3,7 +3,7 @@
   if (!root) return;
   const bank = window.QUESTIONS || [];
   const subject = root.dataset.subject;
-  const key = "cours-quiz-" + subject;
+  const key = "cours-quiz-" + (root.dataset.scoreKey || subject);
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;

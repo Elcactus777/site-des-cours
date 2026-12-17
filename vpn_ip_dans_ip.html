@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principe des VPN : IP dans IP</title>
+<style>
+:root{--os:#2323c8;--od:#8c8cf0;--is:#e06a10;--id:#f9c9a2;--d:#e02020;--ink:#1d2430;--muted:#6b7480;--hl:#ffc928;--accent:#1f6f8b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#20242c;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;background:#fff;transform-origin:center;overflow:hidden}
+header{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid #e6e9ee}
+#sec{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:20px;white-space:nowrap}
+#title{font-size:23px;font-weight:700;margin:0;flex:1;white-space:nowrap}
+#nav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+#nav button{border:1px solid #d5d9df;background:#fff;border-radius:6px;width:30px;height:28px;cursor:pointer;font-size:14px}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .3s}
+
+svg#scene{position:absolute;left:0;top:56px;width:1280px;height:370px}
+.lnk{stroke:#9aa3ad;stroke-width:3;fill:none}
+.lbl{font-size:13px;fill:#3c444e;text-anchor:middle;font-weight:600}
+.sub{font-size:11.5px;fill:var(--muted);text-anchor:middle}
+.pk{transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .3s}
+.f-in{animation:fin .6s ease-out both}
+@keyframes fin{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.f-out{animation:fout .8s ease-in both}
+@keyframes fout{to{opacity:0;transform:translateY(-24px)}}
+.rd{fill:none;stroke:var(--hl);stroke-width:5;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.nogo{stroke:#c0392b;stroke-width:3;stroke-dasharray:8 6;fill:none}
+
+/* zoom sur le paquet */
+#zoom{position:absolute;left:24px;right:24px;top:430px;height:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#zoom .ztitle{position:absolute;left:0;top:0;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#brk{display:flex;align-items:flex-end;height:38px;width:100%;justify-content:center}
+#brk div{border:2px solid;border-bottom:none;border-radius:6px 6px 0 0;text-align:center;font-size:12.5px;font-weight:700;padding:2px 0 6px;margin:0 2px}
+#pkt{display:flex;justify-content:center;gap:4px}
+.fld{width:150px;height:72px;border-radius:7px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:all .3s;position:relative}
+.fld .fl{font-size:11.5px;line-height:1.2;opacity:.9}
+.fld .fv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.fld.os{background:var(--os);color:#fff}.fld.od{background:var(--od);color:#fff}
+.fld.is{background:var(--is);color:#fff}.fld.id{background:var(--id);color:#3a2310}
+.fld.d{background:var(--d);color:#fff;width:110px}
+.fld.hl{box-shadow:0 0 0 4px var(--hl),0 0 18px rgba(255,201,40,.8)}
+.fld.enc{background:repeating-linear-gradient(45deg,#7d8590,#7d8590 8px,#6c747e 8px,#6c747e 16px)!important;color:#fff!important}
+.fld.enc .fv{filter:blur(4px)}
+.fld.in{animation:fin .6s ease-out both}
+.lock{position:absolute;top:-12px;right:-6px;font-size:20px}
+
+#cap{position:absolute;left:24px;right:24px;top:596px;bottom:16px;font-size:16.5px;line-height:1.45;border-left:5px solid var(--accent);background:#f6f8fa;border-radius:0 8px 8px 0;padding:10px 16px}
+#cap b{color:#11161d}
+#card{position:absolute;left:40px;right:40px;top:440px;bottom:24px;display:none}
+#card.on{display:block}
+#card ul{margin:0;padding-left:22px;font-size:17.5px;line-height:1.55}
+#card li{margin-bottom:6px}
+#card .mpls{margin-top:12px;padding:10px 16px;border-radius:10px;background:#eaf3f6;border:2px solid var(--accent);font-size:16.5px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header><div id="sec"></div><h1 id="title"></h1>
+    <div id="nav"><button id="prev">◀</button><span id="count"></span><button id="next">▶</button></div></header>
+  <svg id="scene" viewBox="0 0 1280 370">
+    <g id="static"></g><g id="dyn"></g><g id="pkg"><g class="pk" id="pk"><g id="pkin"></g></g></g>
+  </svg>
+  <div id="zoom"><div class="ztitle" id="ztitle">Le paquet en détail</div><div id="brk"></div><div id="pkt"></div></div>
+  <div id="card"></div>
+  <div id="cap"></div>
+  <div id="progress"></div>
+</div>
+<script>
+/* ============ Scène ============ */
+const P={pc:[175,262],r1:[470,262],r2:[640,215],gw:[930,262],srv:[1140,150]};
+const PK={pc:[175,150],r1:[470,170],r2:[640,120],gw:[930,170],srv:[1140,86]};
+const COL={os:'#2323c8',od:'#8c8cf0',is:'#e06a10',id:'#f9c9a2',d:'#e02020'};
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;}
+function txt(x,y,s,cls,p){const t=el('text',{x,y,class:cls},p);t.textContent=s;return t;}
+const S=document.getElementById('static');
+// Internet
+const cl=el('g',{},S);
+[[560,250,120,70],[470,225,80,55],[660,210,85,55],[520,300,90,45],[640,295,95,48],[440,280,60,40]].forEach(([cx,cy,rx,ry])=>el('ellipse',{cx,cy,rx,ry,fill:'#eef1f5'},cl));
+txt(560,335,'Internet (réseaux des FAI)','lbl',S).setAttribute('fill','#9aa3ad');
+// entreprise
+el('rect',{x:850,y:22,width:400,height:330,rx:10,fill:'none',stroke:'#3c444e','stroke-width':2,'stroke-dasharray':'9 6'},S);
+txt(1050,46,'Entreprise — réseau privé 10.0.0.0/24','lbl',S);
+// liens
+const L=el('g',{},S);
+[['pc','r1'],['r1','r2'],['r2','gw'],['gw','srv']].forEach(([a,b])=>el('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],class:'lnk'},L));
+// maison + portable
+const h=el('g',{transform:'translate(175,262)'},S);
+el('path',{d:'M-95,-5 L0,-85 L95,-5 M-75,-20 V70 H75 V-20',fill:'none',stroke:'#3c444e','stroke-width':3,'stroke-linejoin':'round'},h);
+el('rect',{x:-26,y:-14,width:52,height:34,rx:3,fill:'#dfe6ef',stroke:'#3c444e','stroke-width':2.5},h);
+el('path',{d:'M-34,22 H34 L28,30 H-28 Z',fill:'#3c444e'},h);
+txt(175,350,'Poste distant (télétravail)','lbl',S);
+// routeurs
+function router(x,y,p){const g=el('g',{transform:`translate(${x},${y})`},p);el('ellipse',{rx:24,ry:15,fill:'#3d8fd1',stroke:'#1f5f94','stroke-width':1.5},g);
+  el('path',{d:'M-10,-4 L10,-4 M6,-8 L10,-4 L6,0 M10,4 L-10,4 M-6,0 L-10,4 L-6,8',stroke:'#fff','stroke-width':2,fill:'none','stroke-linecap':'round'},g);}
+router(...P.r1,S); router(...P.r2,S); router(...P.gw,S);
+txt(470,296,'routeur FAI','sub',S); txt(640,249,'routeur FAI','sub',S);
+txt(930,298,'Passerelle VPN','lbl',S); txt(930,314,'90.0.3.1 (publique)','sub',S); txt(930,329,'10.0.0.254 (interne)','sub',S);
+// serveur
+const sv=el('g',{transform:'translate(1140,150)'},S);
+[-26,-8,10].forEach(y=>{el('rect',{x:-26,y,width:52,height:16,rx:2,fill:'#c9ced6',stroke:'#3c444e','stroke-width':2},sv);el('circle',{cx:16,cy:y+8,r:2.5,fill:'#2fa84f'},sv);});
+txt(1140,188,'Serveur interne','lbl',S); txt(1140,204,'10.0.0.1','sub',S);
+const pcAddr=txt(175,366,'','sub',S);
+
+/* ============ Champs ============ */
+const F={
+ os:(v)=>({k:'os',l:'IP src publique',v}), od:(v)=>({k:'od',l:'IP dst publique',v}),
+ is:(v)=>({k:'is',l:'IP src interne',v}),  id:(v)=>({k:'id',l:'IP dst interne',v}), d:()=>({k:'d',l:'',v:'données'})};
+const GO=[F.os('80.1.2.5'),F.od('90.0.3.1')], GI=[F.is('10.0.0.10'),F.id('10.0.0.1'),F.d()];
+const BO=[F.os('90.0.3.1'),F.od('80.1.2.5')], BI=[F.is('10.0.0.1'),F.id('10.0.0.10'),F.d()];
+
+/* ============ Scénario ============ */
+const steps=[
+ {sec:'Le problème',title:'Accéder au réseau de l’entreprise depuis chez soi',nogo:true,
+  cap:`Depuis chez lui, un·e salarié·e veut joindre le serveur interne <b>10.0.0.1</b>. Problème : c'est une <b>adresse privée</b>, que les routeurs de l'Internet ne savent pas acheminer. Un paquet envoyé directement à 10.0.0.1 n'arrivera jamais.`},
+ {sec:'Aller',title:'1. Le poste fabrique un paquet « interne »',at:'pc',f:GI,
+  cap:`Le logiciel VPN donne au poste une adresse interne, <b>10.0.0.10</b>. Le poste fabrique le paquet <b>comme s'il était dans les locaux</b> : 10.0.0.10 → 10.0.0.1.`},
+ {sec:'Aller',title:'2. Encapsulation : IP dans IP',at:'pc',f:[...GO,...GI],brk:true,
+  cap:`<b>Tunnelage</b> : ce paquet IP devient la charge utile d'un <b>second paquet IP</b>, adressé de l'adresse publique du poste (80.1.2.5) à celle de la passerelle VPN (90.0.3.1). Le paquet interne est transporté <b>comme si c'était des données de couche 4</b>.`},
+ {sec:'Aller',title:'2 bis. Avec IPsec : chiffrement au départ',at:'pc',f:[...GO,...GI],brk:true,enc:true,read:'pc',
+  cap:`Avec <b>IPsec</b>, c'est le <b>poste lui-même</b> qui chiffre le paquet interne, au moment où il l'encapsule. Le paquet est donc protégé avant même de quitter la maison. (En mode tunnel, IPsec ajoute aussi un en-tête ESP, non représenté ici.)`},
+ {sec:'Aller',title:'3. Traversée de l’Internet',at:'r1',f:[...GO,...GI],brk:true,enc:true,hl:['od'],read:'r1',
+  cap:`Les routeurs des FAI ne lisent que l'<b>en-tête externe</b> : destination 90.0.3.1, une adresse publique ordinaire. Le paquet interne n'est pour eux qu'un <b>payload</b> : ils n'ont pas besoin de le lire, et avec IPsec ils ne le peuvent pas.`},
+ {sec:'Aller',title:'3. Traversée de l’Internet',at:'r2',f:[...GO,...GI],brk:true,enc:true,hl:['od'],read:'r2',
+  cap:`Même chose à chaque routeur : seule l'adresse externe 90.0.3.1 sert à l'acheminement. Les adresses privées 10.0.0.x restent invisibles de l'extérieur.`},
+ {sec:'Aller',title:'4. Arrivée à la passerelle VPN',at:'gw',f:[...GO,...GI],brk:true,enc:true,hl:['od'],read:'gw',
+  cap:`Le paquet s'arrête à la <b>passerelle VPN</b> : la destination externe 90.0.3.1, c'est elle. Elle est l'autre extrémité du tunnel.`},
+ {sec:'Aller',title:'4. Retrait de l’en-tête externe',at:'gw',f:GI,enc:true,read:'gw',
+  cap:`La passerelle <b>retire l'en-tête externe</b>. Il reste le paquet interne… encore <b>chiffré</b>.`},
+ {sec:'Aller',title:'4. Déchiffrement',at:'gw',f:GI,read:'gw',hl:['id'],
+  cap:`La passerelle <b>déchiffre</b> le paquet interne avec la clé partagée avec le poste. Elle lit alors la destination interne 10.0.0.1 et route le paquet dans le réseau de l'entreprise.`},
+ {sec:'Aller',title:'5. Livraison dans l’entreprise',at:'srv',f:GI,hl:['id'],read:'srv',
+  cap:`Le serveur reçoit un paquet venant de 10.0.0.10 : pour lui, <b>le poste distant est une machine du réseau local</b>. Il ne voit jamais l'Internet.`},
+ {sec:'Retour',title:'6. Le serveur répond',at:'srv',f:BI,read:'srv',
+  cap:`Le serveur répond à 10.0.0.10 par un paquet interne ordinaire, envoyé en clair vers la passerelle (sa route vers 10.0.0.10).`},
+ {sec:'Retour',title:'7. Chiffrement et encapsulation à la passerelle',at:'gw',f:[...BO,...BI],brk:true,enc:true,read:'gw',hl:['od'],
+  cap:`La passerelle <b>chiffre</b> la réponse et l'<b>encapsule</b> : en-tête externe 90.0.3.1 → 80.1.2.5, l'adresse publique du poste.`},
+ {sec:'Retour',title:'8. Traversée de l’Internet',at:'r2',f:[...BO,...BI],brk:true,enc:true,read:'r2',hl:['od'],
+  cap:`Premier routeur FAI : il ne lit que la destination externe <b>80.1.2.5</b> et transmet.`},
+ {sec:'Retour',title:'8. Traversée de l’Internet',at:'r1',f:[...BO,...BI],brk:true,enc:true,read:'r1',hl:['od'],
+  cap:`Deuxième routeur FAI : même chose. Le contenu reste chiffré et illisible.`},
+ {sec:'Retour',title:'9. Arrivée au poste',at:'pc',f:[...BO,...BI],brk:true,enc:true,read:'pc',hl:['od'],
+  cap:`Le paquet arrive au poste : la destination externe 80.1.2.5, c'est lui.`},
+ {sec:'Retour',title:'9. Retrait de l’en-tête externe',at:'pc',f:BI,enc:true,read:'pc',
+  cap:`Le poste <b>retire l'en-tête externe</b>. Le paquet interne est encore chiffré.`},
+ {sec:'Retour',title:'9. Déchiffrement au poste',at:'pc',f:BI,read:'pc',hl:['id'],
+  cap:`Le poste <b>déchiffre</b> et récupère la réponse du serveur, adressée à 10.0.0.10. Le tunnel fonctionne dans les deux sens, chiffré de bout en bout entre le poste et la passerelle.`},
+ {sec:'Synthèse',title:'À retenir',card:`<ul>
+   <li>Le poste distant peut faire <b>les mêmes opérations que s'il était dans les locaux</b> de l'entreprise.</li>
+   <li>Les FAI <b>n'ont pas à lire</b> le paquet interne (et ne le peuvent pas avec IPsec) : les adresses IP privées restent utilisables.</li>
+   <li>Les FAI traitent le paquet interne comme un <b>payload de couche 4 ordinaire</b>.</li></ul>
+   <div class="mpls"><b>Et MPLS ?</b> Même principe de tunnel : dans un VPN MPLS, l'en-tête externe n'est plus un en-tête IP mais une <b>pile de labels</b>, posée et retirée par les routeurs de l'opérateur (PE).</div>`}
+];
+
+/* ============ Rendu ============ */
+const $=id=>document.getElementById(id);
+let ix=-1,last=null;
+function render(i,fwd){
+  const s=steps[i];
+  $('sec').textContent=s.sec; $('title').textContent=s.title;
+  $('count').textContent=`${i+1} / ${steps.length}`; $('progress').style.width=((i+1)/steps.length*100)+'%';
+  pcAddr.textContent = i>=1&&!s.card ? '80.1.2.5 (publique) · 10.0.0.10 (VPN)' : '80.1.2.5 (publique)';
+
+  const D=$('dyn'); D.innerHTML='';
+  if(s.nogo){ el('path',{d:'M175,200 C420,40 900,20 1110,110',class:'nogo'},D);
+    const t=txt(470,70,'✗  paquet vers 10.0.0.1 : non routable sur l’Internet','lbl',D); t.setAttribute('fill','#c0392b'); }
+  if(s.read){ const [x,y]=P[s.read]; if(s.read==='pc') el('circle',{cx:x,cy:y,r:52,class:'rd'},D);
+    else if(s.read==='srv') el('rect',{x:x-40,y:y-40,width:80,height:76,rx:8,class:'rd'},D);
+    else el('ellipse',{cx:x,cy:y,rx:36,ry:26,class:'rd'},D); }
+
+  /* paquet dans la scène */
+  const g=$('pk');
+  if(!s.f){ g.style.opacity=0; last=null; }
+  else{
+    const [x,y]=PK[s.at];
+    if(g.style.opacity==='0'||!last){g.style.transition='none';g.style.transform=`translate(${x}px,${y}px)`;void g.getBoundingClientRect();g.style.transition='';}
+    g.style.opacity=1; g.style.transform=`translate(${x}px,${y}px)`;
+    const w=30,gap=2,tot=s.f.length*(w+gap)-gap; let h='',cx=-tot/2;
+    const prevK=(last||[]).map(f=>f.k+f.v);
+    if(fwd&&last){ const rem=last.filter(f=>!s.f.some(n=>n.k+n.v===f.k+f.v)); let rx=-tot/2;
+      for(let j=rem.length-1;j>=0;j--){rx-=w+gap; h+=`<g transform="translate(${rx},-13)"><rect class="f-out" width="${w}" height="26" rx="3" fill="${COL[rem[j].k]}"/></g>`;} }
+    s.f.forEach(f=>{const n=fwd&&last&&!prevK.includes(f.k+f.v);
+      const enc=s.enc&&['is','id','d'].includes(f.k);
+      h+=`<g transform="translate(${cx},-13)"><rect class="${n?'f-in':''}" width="${w}" height="26" rx="3" fill="${enc?'#7d8590':COL[f.k]}" stroke="${(s.hl||[]).includes(f.k)?'#ffc928':'none'}" stroke-width="3"/></g>`; cx+=w+gap;});
+    if(s.enc) h+=`<text x="${tot/2-45}" y="-18" font-size="18">🔒</text>`;
+    $('pkin').innerHTML=h; last=s.f;
+  }
+
+  /* zoom */
+  $('zoom').style.display=s.f?'':'none';
+  $('card').classList.toggle('on',!!s.card); if(s.card) $('card').innerHTML=s.card;
+  $('cap').style.display=s.card?'none':''; $('cap').innerHTML=s.cap||'';
+  if(s.f){
+    const prevZ=$('pkt').dataset.k||'';
+    $('pkt').innerHTML=s.f.map(f=>{const enc=s.enc&&['is','id','d'].includes(f.k);
+      const n=fwd&&!prevZ.split('|').includes(f.k+f.v);
+      return `<div class="fld ${f.k} ${(s.hl||[]).includes(f.k)?'hl':''} ${enc?'enc':''} ${n?'in':''}">${f.l?`<span class="fl">${f.l}</span>`:''}<span class="fv">${f.v}</span>${enc&&f.k==='is'?'<span class="lock">🔒</span>':''}</div>`;}).join('');
+    $('pkt').dataset.k=s.f.map(f=>f.k+f.v).join('|');
+    const nO=s.f.filter(f=>f.k[0]==='o').length, nI=s.f.length-nO;
+    $('brk').innerHTML = s.brk&&nO
+      ? `<div style="width:${nO*154-4}px;border-color:var(--os);color:var(--os)">en-tête externe — lu par l'Internet</div>
+         <div style="width:${2*154+114}px;border-color:var(--is);color:var(--is)">payload = paquet IP interne${s.enc?' (chiffré)':''}</div>`
+      : '';
+  }
+}
+function go(i){i=Math.max(0,Math.min(steps.length-1,i)); if(i===ix)return; const f=i===ix+1; if(!f) last=null; ix=i; render(i,f); history.replaceState(null,'','#'+(i+1));}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(ix+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(ix-1);}
+  else if(e.key==='Home')go(0); else if(e.key==='End')go(steps.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();}
+});
+$('next').onclick=()=>go(ix+1); $('prev').onclick=()=>go(ix-1);
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit); fit();
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

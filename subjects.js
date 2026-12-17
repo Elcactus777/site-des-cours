@@ -21,7 +21,23 @@ window.SUBJECTS = [
   },
   {
     "id": "r307",
-    "title": "R307 — Java",
+    "title": "R307 — Réseaux d’accès : MPLS et VPN",
+    "description": "Rappels R302, circuits virtuels, MPLS, FLIB/LDP, CSPF, auto-bw, VPN L3, VRF, MP-BGP et VPLS.",
+    "status": "ready",
+    "sources": [
+      "anim_flib_ldp.html",
+      "anim_ipvpn.html",
+      "autobw_cspf.html",
+      "coursR302_2026-27.pdf",
+      "coursR307_2026-2027_anime.pdf",
+      "Openboard_R307_2026.pdf",
+      "TD_R307_2025.pdf",
+      "vpn_ip_dans_ip.html"
+    ]
+  },
+  {
+    "id": "r308",
+    "title": "R308 — Java",
     "description": "Programmation Java et orientée objet.",
     "status": "ready",
     "sources": [
@@ -32,8 +48,8 @@ window.SUBJECTS = [
     ]
   },
   {
-    "id": "r308",
-    "title": "R308 — JavaFX",
+    "id": "r309",
+    "title": "R309 — JavaFX",
     "description": "Interfaces graphiques JavaFX et programmation événementielle.",
     "status": "ready",
     "sources": [

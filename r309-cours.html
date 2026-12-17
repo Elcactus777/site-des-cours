@@ -1,0 +1,141 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>R309 — JavaFX — Cours · Site des cours</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span> Site des cours</a><a href="index.html#matieres">Matières</a></nav></header><main class="wrap" id="top"><section class="hero"><a href="index.html">Toutes les matières</a><h1>R309 — JavaFX · Cours</h1><div class="actions"><a class="btn secondary" href="r309-cours.html">Cours</a><a class="btn secondary" href="r309-quiz.html">QCM</a><a class="btn secondary" href="r309-sources.html">Sources</a></div></section><section class="card section"><h2>Sommaire</h2><ol class="chapter-list"><li><a href="#ch1">Programmation événementielle et IHM</a></li><li><a href="#ch2">Application, Stage, Scene et graphe de scène</a></li><li><a href="#ch3">Layouts et contrôles</a></li><li><a href="#ch4">FXML, Scene Builder, contrôleurs et ressources</a></li><li><a href="#ch5">Événements, lambdas, menus et propagation</a></li><li><a href="#ch6">Fenêtres secondaires, alertes et dialogues</a></li><li><a href="#ch7">ListView, sélection et cellFactory</a></li><li><a href="#ch8">Images, chemins, CSS et sélecteurs</a></li><li><a href="#ch9">Transformations et animations</a></li><li><a href="#ch10">JavaFX Application Thread, Task et ExecutorService</a></li><li><a href="#ch11">TD de synthèse : convertisseur et gestionnaire de films</a></li></ol><div class="actions"><a class="btn" href="r309-quiz.html">S’entraîner au QCM</a><a class="btn secondary" href="r309-sources.html">Documents originaux</a></div></section><section class="card section" id="ch1"><span class="tag">cours.pdf p. 2–11</span><h2>1. Programmation événementielle et IHM</h2><p>Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau). Le système distribue les événements aux gestionnaires enregistrés. Cette architecture est fréquente dans les applications graphiques, mobiles, réseaux et systèmes.</p>
+<p>AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme. Swing introduit des composants majoritairement dessinés par Java. JavaFX offre un graphe de scène, des contrôles, CSS, FXML, animation et multimédia. Les interfaces peuvent être écrites en Java ou décrites en FXML, notamment via Scene Builder.</p>
+<div class="diagram"><b>Utilisateur : clic sur un bouton</b><span> ↓ événement distribué</span><b>Gestionnaire Java</b><span> ↓ modifie le modèle / la vue</span><b>L’écran est mis à jour</b></div>
+<pre><code>Button b = new Button(&quot;Convertir&quot;);
+b.setOnAction(event -&gt; System.out.println(&quot;Conversion demandée&quot;));</code></pre>
+<details class="exercise"><summary>Où placer le calcul d'une conversion de température ?</summary><p>Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic. La boucle d’événements JavaFX gère elle-même l’attente.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch2"><span class="tag">cours.pdf p. 12–17 ; td1-v1.pdf p. 1–2</span><h2>2. Application, Stage, Scene et graphe de scène</h2><p>Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX. Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout. Les Node représentent contrôles, formes, images, conteneurs. Une scène active présente une structure arborescente : un nœud ne peut pas appartenir simultanément à deux parents. Un stage peut afficher une scène, que l'on peut remplacer ; une seconde fenêtre nécessite un autre Stage.</p>
+<p>Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible. La taille souhaitée peut être définie lors de la création de la scène, et les layouts adaptent leur contenu à l’espace disponible.</p>
+<div class="diagram"><b>Stage (fenêtre)</b><span> ↓ contient</span><b>Scene</b><span> ↓ racine</span><b>VBox / Parent</b><span> ↓ enfants</span><b>Label · Button · HBox</b></div>
+<pre><code>public class App extends javafx.application.Application {
+    @Override public void start(javafx.stage.Stage stage) {
+        var root = new javafx.scene.layout.VBox(10);
+        root.getChildren().add(new javafx.scene.control.Label(&quot;Bonjour&quot;));
+        stage.setScene(new javafx.scene.Scene(root,400,250));
+        stage.setTitle(&quot;Mon application&quot;);
+        stage.show();
+    }
+    public static void main(String[] args) { launch(args); }
+}</code></pre>
+<details class="exercise"><summary>Comment passer d'un écran à l'autre sans nouvelle fenêtre ?</summary><p>Garder le Stage et remplacer sa Scene ou la racine de la Scene existante avec setRoot. Un nouveau Stage sert à ouvrir une fenêtre distincte.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch3"><span class="tag">cours.pdf p. 21–23</span><h2>3. Layouts et contrôles</h2><p>Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement. La disposition réagit aux redimensionnements et aux besoins des composants.</p>
+<div class="table-wrap"><table><tr><th>Contrôle</th><th>Rôle</th></tr><tr><td>Label</td><td>Afficher du texte</td></tr><tr><td>TextField, PasswordField</td><td>Saisie sur une ligne, masquée pour PasswordField</td></tr><tr><td>TextArea</td><td>Saisie sur plusieurs lignes</td></tr><tr><td>Button</td><td>Déclencher une action</td></tr><tr><td>CheckBox, RadioButton</td><td>Choix booléen ou exclusif avec ToggleGroup</td></tr><tr><td>ComboBox, ListView</td><td>Choix déroulant ou liste visible</td></tr><tr><td>MenuBar, Menu, MenuItem</td><td>Barre de menus, menus, commandes</td></tr></table></div>
+<p>Pour lire une entrée, utiliser getText(), pour la modifier setText(). Un nœud disabled ne reçoit pas les interactions ordinaires. Un contrôle invisible (visible=false) peut encore participer au layout si managed demeure true. Une bonne interface valide les entrées avant d’agir.</p>
+<pre><code>GridPane grid = new GridPane();
+grid.setHgap(10); grid.setVgap(8);
+TextField c = new TextField();
+TextField f = new TextField();
+grid.add(new Label(&quot;Celsius&quot;), 0, 0);
+grid.add(c, 1, 0);
+grid.add(new Label(&quot;Fahrenheit&quot;), 0, 1);
+grid.add(f, 1, 1);</code></pre>
+<details class="exercise"><summary>Quel conteneur utiliser pour des labels et champs sur deux colonnes ?</summary><p>GridPane : labels colonne 0, champs colonne 1. Chaque ligne conserve un alignement naturel, la fenêtre peut être redimensionnée sans calculer des coordonnées en pixels.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch4"><span class="tag">cours.pdf p. 54 ; td1-v1.pdf p. 1–4 ; td2-v1.pdf p. 1–2</span><h2>4. FXML, Scene Builder, contrôleurs et ressources</h2><p>FXML est une description XML des objets JavaFX. Le fichier contient les imports, l’arbre de composants et les propriétés. Scene Builder est un éditeur visuel de FXML : il aide à placer les composants, régler leurs propriétés, associer fx:id et onAction. Le code Java reste dans un contrôleur séparé. Dans un projet Maven, les fichiers Java sont sous src/main/java ; FXML, images et CSS sous src/main/resources.</p>
+<p>FXMLLoader charge le FXML et construit le graphe ainsi que le contrôleur indiqué par fx:controller. L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public. L’attribut onAction="#convertir" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt. Pour transmettre l’objet App, charger, récupérer loader.getController(), puis appeler une méthode init(App).</p>
+<p>Dans un projet modulaire, ouvrir le package contrôleur à javafx.fxml (opens ... to javafx.fxml). Le TD demande de supprimer des static superflus sur scene et les méthodes d’App : chaque instance dispose de son état. Les contrôleurs reçoivent une référence vers l’instance au lieu de passer par des variables globales.</p>
+<pre><code>// App.java
+FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;primary.fxml&quot;));
+Parent root = loader.load();
+PrimaryController controller = loader.getController();
+controller.init(this);
+stage.setScene(new Scene(root));
+stage.show();
+// FXML : &lt;TextField fx:id=&quot;celsius&quot;/&gt;
+// Contrôleur : @FXML private TextField celsius;</code></pre>
+<details class="exercise"><summary>Un champ @FXML reste null : que contrôler ?</summary><p>Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur). Pour modules, vérifier opens.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch5"><span class="tag">cours.pdf p. 31–37 ; td1-v1.pdf p. 4–5</span><h2>5. Événements, lambdas, menus et propagation</h2><p>Un événement représente une action du système ou de l’utilisateur. Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris.</p>
+<p>Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible. Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation.</p>
+<p>Un CheckMenuItem indique son état via isSelected(). Pour une saisie numérique en TD, utiliser Double.parseDouble après contrôle et capturer NumberFormatException. Une seule méthode peut gérer les deux boutons CtoF et FtoC en comparant leur source.</p>
+<pre><code>@FXML private TextField celsius, fahrenheit;
+@FXML private Button ctoF, ftoC;
+@FXML private void convertir(ActionEvent e) {
+    try {
+        if (e.getSource() == ctoF) {
+            double c = Double.parseDouble(celsius.getText());
+            fahrenheit.setText(String.valueOf(c * 9.0/5 + 32));
+        } else if (e.getSource() == ftoC) {
+            double f = Double.parseDouble(fahrenheit.getText());
+            celsius.setText(String.valueOf((f - 32) * 5.0/9));
+        }
+    } catch (NumberFormatException ex) {
+        new Alert(Alert.AlertType.ERROR, &quot;Température invalide&quot;).showAndWait();
+    }
+}</code></pre>
+<details class="exercise"><summary>Pourquoi 9/5 n'est-il pas égal à 1.8 dans une expression Java ?</summary><p>La division int/int donne 1. Utiliser 9.0/5 ou 9/5.0. Dans c * 9 / 5 avec c de type double, la promotion évite ce problème ; attention cependant aux parenthèses (9/5).</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch6"><span class="tag">cours.pdf p. 17–20</span><h2>6. Fenêtres secondaires, alertes et dialogues</h2><p>Un Stage secondaire crée une fenêtre distincte. On peut lui définir un propriétaire et une modalité. La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs.</p>
+<p>Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional&lt;ButtonType&gt; (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action. TextInputDialog retourne Optional&lt;String&gt; ; traiter l’annulation sans appeler directement get().</p>
+<pre><code>TextInputDialog d = new TextInputDialog();
+d.setTitle(&quot;Ajouter un film&quot;);
+d.setHeaderText(&quot;Titre du film&quot;);
+d.showAndWait().filter(s -&gt; !s.isBlank()).ifPresent(s -&gt; System.out.println(s));
+Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, &quot;Supprimer ?&quot;);
+if (confirm.showAndWait().filter(ButtonType.OK::equals).isPresent()) {
+    // effectuer la suppression
+}</code></pre>
+<details class="exercise"><summary>Que faire si la saisie est annulée ?</summary><p>showAndWait() renvoie un Optional. Utiliser ifPresent ou filter puis ifPresent. Un appel get() sur un Optional vide lève NoSuchElementException.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch7"><span class="tag">cours.pdf p. 27–30 ; td2-v1.pdf p. 2–3</span><h2>7. ListView, sélection et cellFactory</h2><p>ListView&lt;T&gt; affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs.</p>
+<p>Par défaut, une cellule peut utiliser toString() pour le rendu. Une cellFactory personnalise l'apparence avec une ListCell&lt;Film&gt;. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null. Pour un film, une HBox contenant ImageView et Label peut afficher un indicateur vert/rouge selon l'avis. getClickCount()==2 permet de différencier le double clic, mais il faut également vérifier qu’un élément est sélectionné.</p>
+<pre><code>ListView&lt;Film&gt; films = new ListView&lt;&gt;();
+films.setCellFactory(lv -&gt; new ListCell&lt;Film&gt;() {
+    @Override protected void updateItem(Film film, boolean empty) {
+        super.updateItem(film, empty);
+        if (empty || film == null) {
+            setText(null); setGraphic(null);
+        } else {
+            setText(film.getTitre());
+            setGraphic(new Label(film.getAvis().startsWith(&quot;+&quot;) ? &quot;+&quot; : &quot;−&quot;));
+        }
+    }
+});
+films.setOnMouseClicked(e -&gt; {
+    Film f = films.getSelectionModel().getSelectedItem();
+    if (e.getClickCount()==2 &amp;&amp; f!=null)
+        new Alert(Alert.AlertType.INFORMATION, f.getAvis()).showAndWait();
+});</code></pre>
+<details class="exercise"><summary>Pourquoi une image d'un ancien film reste visible dans une cellule vide ?</summary><p>Les cellules sont réutilisées. Il faut nettoyer setText(null) et setGraphic(null) dans la branche empty/item==null, puis configurer la nouvelle cellule quand elle contient un objet.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch8"><span class="tag">cours.pdf p. 24–26, 38–40 ; td1-v1.pdf p. 5</span><h2>8. Images, chemins, CSS et sélecteurs</h2><p>Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu. Une image venant des ressources du projet est retrouvée avec getClass().getResource(...).toExternalForm(). Un chemin sans / est relatif au package de la classe ; un chemin commençant par / vise la racine du classpath. getResource retourne null si le chemin est erroné, d’où une vérification utile.</p>
+<p>Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets(). Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar. La pseudo-classe :hover s’applique au survol. getStyleClass().add permet d'ajouter une classe. fx:id sert à l’injection FXML et id au ciblage CSS, même si FXMLLoader peut synchroniser l’id d’un Node dans certains cas.</p>
+<pre><code>Image soleil = new Image(
+    getClass().getResource(&quot;/icons/soleil.png&quot;).toExternalForm());
+ImageView vue = new ImageView(soleil);
+vue.setFitWidth(64);
+vue.setPreserveRatio(true);
+scene.getStylesheets().add(
+    getClass().getResource(&quot;/style.css&quot;).toExternalForm());
+// CSS :
+// .button { -fx-background-color: #1459b8; -fx-text-fill: white; }
+// #valider:hover { -fx-opacity: 0.8; }</code></pre>
+<details class="exercise"><summary>Pourquoi un chemin C:\\Users\... est-il fragile ?</summary><p>Il n'existera pas forcément sur un autre ordinateur. Stocker les images dans les ressources et les charger via getResource. Tester null avant toExternalForm pour diagnostiquer une ressource introuvable.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch9"><span class="tag">cours.pdf p. 41–43</span><h2>9. Transformations et animations</h2><p>Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y). Elles modifient son rendu relativement à la disposition. Les transformations plus personnalisées peuvent être ajoutées à getTransforms() : Translate, Rotate, Scale, Shear, Affine, etc. Le pivot et l’ordre des transformations influencent le résultat.</p>
+<p>Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens. JavaFX fournit aussi des transitions spécialisées (TranslateTransition, RotateTransition, FadeTransition).</p>
+<pre><code>TranslateTransition t = new TranslateTransition(Duration.seconds(2), imageView);
+t.setFromX(0);
+t.setToX(150);
+t.setAutoReverse(true);
+t.setCycleCount(Animation.INDEFINITE);
+t.play();
+// Alternative : new Timeline(
+//   new KeyFrame(Duration.seconds(2),
+//     new KeyValue(imageView.translateXProperty(), 150)))</code></pre>
+<details class="exercise"><summary>Pourquoi éviter une boucle avec Thread.sleep pour animer ?</summary><p>Elle pourrait bloquer le JavaFX Application Thread et geler l’interface. Timeline et Transition sont conçues pour faire progresser l'animation avec le runtime.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch10"><span class="tag">cours.pdf p. 44–53</span><h2>10. JavaFX Application Thread, Task et ExecutorService</h2><p>Le JavaFX Application Thread traite les interactions et modifications de la scène. Si un gestionnaire exécute un long téléchargement ou Thread.sleep, le thread ne peut plus traiter les événements et l'interface se fige. Exécuter le travail lourd hors du thread graphique, puis remettre les changements de vue sur ce thread (Platform.runLater ou mécanismes de Task).</p>
+<p>Task&lt;V&gt; représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V. On peut utiliser updateProgress et updateMessage pour informer l’interface ; succeeded(), failed(), cancelled() et les gestionnaires onSucceeded/onFailed sont appelés sur le thread JavaFX. getValue() fournit le résultat en cas de réussite, getException() l'erreur. L’annulation est coopérative : vérifier isCancelled(). Une Task n’est pas réutilisable après exécution. ExecutorService peut gérer le lancement et l’arrêt de tâches.</p>
+<pre><code>Task&lt;String&gt; task = new Task&lt;&gt;() {
+    @Override protected String call() throws Exception {
+        updateMessage(&quot;Chargement…&quot;);
+        // Travail long, pas de modification de la vue ici
+        return &quot;Terminé&quot;;
+    }
+};
+label.textProperty().bind(task.messageProperty());
+task.setOnSucceeded(e -&gt; {
+    label.textProperty().unbind();
+    label.setText(task.getValue());
+});
+Thread worker = new Thread(task);
+worker.setDaemon(true);
+worker.start();</code></pre>
+<details class="exercise"><summary>Quand modifier un Label après un long téléchargement ?</summary><p>Calculer dans call(), mettre à jour le Label dans setOnSucceeded ou succeeded(). Si une erreur survient, utiliser setOnFailed et afficher un message. Ne pas appeler Future.get() qui pourrait bloquer le thread graphique.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch11"><span class="tag">td1-v1.pdf p. 1–5 ; td2-v1.pdf p. 1–3</span><h2>11. TD de synthèse : convertisseur et gestionnaire de films</h2><p>Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9. Une chaîne vide ou non numérique provoque potentiellement NumberFormatException. L’action unique du contrôleur peut distinguer les boutons avec ActionEvent.getSource().</p>
+<p>Le gestionnaire de films illustre le modèle (Film avec titre et avis), la vue (TextField, TextArea, ListView), et le contrôleur. À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte. Personnaliser les cellules avec cellFactory et nettoyer les cellules vides. Installer les gestionnaires utilisant des champs injectés dans initialize().</p>
+<pre><code>@FXML private TextField titre;
+@FXML private TextArea avis;
+@FXML private ListView&lt;Film&gt; films;
+@FXML private void ajouter() {
+    String t=titre.getText().trim();
+    if (t.isEmpty()) return;
+    films.getItems().add(new Film(t, avis.getText()));
+    titre.clear(); avis.clear();
+}</code></pre>
+<details class="exercise"><summary>Le bouton est appelé mais rien ne s’affiche : comment diagnostiquer ?</summary><p>Vérifier que le FXML appelle la bonne méthode, que les champs sont injectés, que le modèle Film est instancié, puis que films.getItems().add(film) est effectivement appelé. Tester ListView séparément, puis cellFactory, puis sélection.</p></details>
+<p class="notice">Pièges : Stage vs Scene vs Node, setOnAction vs setOnMouseClicked, fx:id vs id, constructeur vs initialize, show vs showAndWait, ListView item vs index, Image vs ImageView, UI thread vs thread de fond.</p><a href="#top">Retour en haut</a></section><section class="card section"><h2>Fiche synthèse — ce qu’il faut distinguer</h2><dl><dt><strong>Structure</strong></dt><dd>Stage = fenêtre, Scene = contenu, Node = élément du graphe.</dd><dt><strong>FXML et contrôleur</strong></dt><dd>FXML décrit l’interface ; fx:id relie les champs et onAction les méthodes.</dd><dt><strong>Mise en page</strong></dt><dd>HBox/VBox alignent, BorderPane répartit, GridPane organise une grille.</dd><dt><strong>Événements</strong></dt><dd>Les handlers réagissent aux actions ; les listeners observent les propriétés.</dd><dt><strong>ListView</strong></dt><dd>ObservableList fournit les données ; cellFactory personnalise la présentation.</dd><dt><strong>CSS et images</strong></dt><dd>Charger les ressources depuis le classpath et cibler styleClass ou id.</dd><dt><strong>Concurrence</strong></dt><dd>Les traitements longs vont en arrière-plan ; les changements d’interface sur le thread JavaFX.</dd></dl></section><section class="card section"><h2>Entraînement</h2><p>Le QCM est séparé du cours. Choisis un chapitre ou entraîne-toi sur toutes les notions.</p><a class="btn" href="r309-quiz.html">Ouvrir le QCM</a></section></main><footer class="wrap">Site des cours · Révisions collaboratives</footer></body></html>

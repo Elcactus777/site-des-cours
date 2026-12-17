@@ -1,141 +1,141 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>R308 — JavaFX — Cours · Site des cours</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span> Site des cours</a><a href="index.html#matieres">Matières</a></nav></header><main class="wrap" id="top"><section class="hero"><a href="index.html">Toutes les matières</a><h1>R308 — JavaFX · Cours</h1><div class="actions"><a class="btn secondary" href="r308-cours.html">Cours</a><a class="btn secondary" href="r308-quiz.html">QCM</a><a class="btn secondary" href="r308-sources.html">Sources</a></div></section><section class="card section"><h2>Sommaire</h2><ol class="chapter-list"><li><a href="#ch1">Programmation événementielle et IHM</a></li><li><a href="#ch2">Application, Stage, Scene et graphe de scène</a></li><li><a href="#ch3">Layouts et contrôles</a></li><li><a href="#ch4">FXML, Scene Builder, contrôleurs et ressources</a></li><li><a href="#ch5">Événements, lambdas, menus et propagation</a></li><li><a href="#ch6">Fenêtres secondaires, alertes et dialogues</a></li><li><a href="#ch7">ListView, sélection et cellFactory</a></li><li><a href="#ch8">Images, chemins, CSS et sélecteurs</a></li><li><a href="#ch9">Transformations et animations</a></li><li><a href="#ch10">JavaFX Application Thread, Task et ExecutorService</a></li><li><a href="#ch11">TD de synthèse : convertisseur et gestionnaire de films</a></li></ol><div class="actions"><a class="btn" href="r308-quiz.html">S’entraîner au QCM</a><a class="btn secondary" href="r308-sources.html">Documents originaux</a></div></section><section class="card section" id="ch1"><span class="tag">cours.pdf p. 2–11</span><h2>1. Programmation événementielle et IHM</h2><p>Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau). Le système distribue les événements aux gestionnaires enregistrés. Cette architecture est fréquente dans les applications graphiques, mobiles, réseaux et systèmes.</p>
-<p>AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme. Swing introduit des composants majoritairement dessinés par Java. JavaFX offre un graphe de scène, des contrôles, CSS, FXML, animation et multimédia. Les interfaces peuvent être écrites en Java ou décrites en FXML, notamment via Scene Builder.</p>
-<div class="diagram"><b>Utilisateur : clic sur un bouton</b><span> ↓ événement distribué</span><b>Gestionnaire Java</b><span> ↓ modifie le modèle / la vue</span><b>L’écran est mis à jour</b></div>
-<pre><code>Button b = new Button(&quot;Convertir&quot;);
-b.setOnAction(event -&gt; System.out.println(&quot;Conversion demandée&quot;));</code></pre>
-<details class="exercise"><summary>Où placer le calcul d'une conversion de température ?</summary><p>Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic. La boucle d’événements JavaFX gère elle-même l’attente.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch2"><span class="tag">cours.pdf p. 12–17 ; td1-v1.pdf p. 1–2</span><h2>2. Application, Stage, Scene et graphe de scène</h2><p>Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX. Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout. Les Node représentent contrôles, formes, images, conteneurs. Une scène active présente une structure arborescente : un nœud ne peut pas appartenir simultanément à deux parents. Un stage peut afficher une scène, que l'on peut remplacer ; une seconde fenêtre nécessite un autre Stage.</p>
-<p>Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible. La taille souhaitée peut être définie lors de la création de la scène, et les layouts adaptent leur contenu à l’espace disponible.</p>
-<div class="diagram"><b>Stage (fenêtre)</b><span> ↓ contient</span><b>Scene</b><span> ↓ racine</span><b>VBox / Parent</b><span> ↓ enfants</span><b>Label · Button · HBox</b></div>
-<pre><code>public class App extends javafx.application.Application {
-    @Override public void start(javafx.stage.Stage stage) {
-        var root = new javafx.scene.layout.VBox(10);
-        root.getChildren().add(new javafx.scene.control.Label(&quot;Bonjour&quot;));
-        stage.setScene(new javafx.scene.Scene(root,400,250));
-        stage.setTitle(&quot;Mon application&quot;);
-        stage.show();
-    }
-    public static void main(String[] args) { launch(args); }
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>R308 — Java — Cours · Site des cours</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span> Site des cours</a><a href="index.html#matieres">Matières</a></nav></header><main class="wrap" id="top"><section class="hero"><a href="index.html">Toutes les matières</a><h1>R308 — Java · Cours</h1><div class="actions"><a class="btn secondary" href="r308-cours.html">Cours</a><a class="btn secondary" href="r308-quiz.html">QCM</a><a class="btn secondary" href="r308-sources.html">Sources</a></div></section><section class="card section"><h2>Sommaire</h2><ol class="chapter-list"><li><a href="#ch1">Paradigmes et conception orientée objet</a></li><li><a href="#ch2">Classes, packages, méthodes et visibilité</a></li><li><a href="#ch3">Types, références, tableaux et contrôle</a></li><li><a href="#ch4">Constructeurs, this, static et final</a></li><li><a href="#ch5">Héritage, abstraction et polymorphisme</a></li><li><a href="#ch6">Interfaces et généricité</a></li><li><a href="#ch7">Collections, String et recherche</a></li><li><a href="#ch8">Exceptions et entrées-sorties</a></li><li><a href="#ch9">JSON et sérialisation des objets</a></li><li><a href="#ch10">Threads, executors, Runnable et Callable</a></li><li><a href="#ch11">JDBC et SQLite</a></li><li><a href="#ch12">Design patterns : Singleton, Fabrique, Décorateur</a></li><li><a href="#ch13">TD de synthèse : parc et bibliothèque</a></li></ol><div class="actions"><a class="btn" href="r308-quiz.html">S’entraîner au QCM</a><a class="btn secondary" href="r308-sources.html">Documents originaux</a></div></section><section class="card section" id="ch1"><span class="tag">cours-v2.pdf p. 4–22</span><h2>1. Paradigmes et conception orientée objet</h2><p>La programmation impérative décompose un problème en instructions et fonctions qui manipulent les données. La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un <strong>objet</strong> est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes.</p>
+<p>Les objectifs sont la maintenance, la réutilisation et l'évolution. L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel. Avant de coder, identifier les entités, les responsabilités, les attributs et signatures des méthodes. Une relation « est un » peut justifier l’héritage, alors qu'une relation « possède un » correspond plutôt à une composition.</p>
+<p>Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM. Cela diffère de Python, où les noms ne possèdent pas de type statique fixé de la même façon.</p>
+<div class="diagram"><b>Source .java</b><span> ↓ javac</span><b>Bytecode .class</b><span> ↓ JVM</span><b>Exécution</b></div>
+<h3>Exemple : le parc informatique</h3><pre><code>class Materiel { String marque; }
+class Switch extends Materiel { int ports; }
+class Parc {
+    java.util.List&lt;Materiel&gt; materiels = new java.util.ArrayList&lt;&gt;();
 }</code></pre>
-<details class="exercise"><summary>Comment passer d'un écran à l'autre sans nouvelle fenêtre ?</summary><p>Garder le Stage et remplacer sa Scene ou la racine de la Scene existante avec setRoot. Un nouveau Stage sert à ouvrir une fenêtre distincte.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch3"><span class="tag">cours.pdf p. 21–23</span><h2>3. Layouts et contrôles</h2><p>Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement. La disposition réagit aux redimensionnements et aux besoins des composants.</p>
-<div class="table-wrap"><table><tr><th>Contrôle</th><th>Rôle</th></tr><tr><td>Label</td><td>Afficher du texte</td></tr><tr><td>TextField, PasswordField</td><td>Saisie sur une ligne, masquée pour PasswordField</td></tr><tr><td>TextArea</td><td>Saisie sur plusieurs lignes</td></tr><tr><td>Button</td><td>Déclencher une action</td></tr><tr><td>CheckBox, RadioButton</td><td>Choix booléen ou exclusif avec ToggleGroup</td></tr><tr><td>ComboBox, ListView</td><td>Choix déroulant ou liste visible</td></tr><tr><td>MenuBar, Menu, MenuItem</td><td>Barre de menus, menus, commandes</td></tr></table></div>
-<p>Pour lire une entrée, utiliser getText(), pour la modifier setText(). Un nœud disabled ne reçoit pas les interactions ordinaires. Un contrôle invisible (visible=false) peut encore participer au layout si managed demeure true. Une bonne interface valide les entrées avant d’agir.</p>
-<pre><code>GridPane grid = new GridPane();
-grid.setHgap(10); grid.setVgap(8);
-TextField c = new TextField();
-TextField f = new TextField();
-grid.add(new Label(&quot;Celsius&quot;), 0, 0);
-grid.add(c, 1, 0);
-grid.add(new Label(&quot;Fahrenheit&quot;), 0, 1);
-grid.add(f, 1, 1);</code></pre>
-<details class="exercise"><summary>Quel conteneur utiliser pour des labels et champs sur deux colonnes ?</summary><p>GridPane : labels colonne 0, champs colonne 1. Chaque ligne conserve un alignement naturel, la fenêtre peut être redimensionnée sans calculer des coordonnées en pixels.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch4"><span class="tag">cours.pdf p. 54 ; td1-v1.pdf p. 1–4 ; td2-v1.pdf p. 1–2</span><h2>4. FXML, Scene Builder, contrôleurs et ressources</h2><p>FXML est une description XML des objets JavaFX. Le fichier contient les imports, l’arbre de composants et les propriétés. Scene Builder est un éditeur visuel de FXML : il aide à placer les composants, régler leurs propriétés, associer fx:id et onAction. Le code Java reste dans un contrôleur séparé. Dans un projet Maven, les fichiers Java sont sous src/main/java ; FXML, images et CSS sous src/main/resources.</p>
-<p>FXMLLoader charge le FXML et construit le graphe ainsi que le contrôleur indiqué par fx:controller. L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public. L’attribut onAction="#convertir" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt. Pour transmettre l’objet App, charger, récupérer loader.getController(), puis appeler une méthode init(App).</p>
-<p>Dans un projet modulaire, ouvrir le package contrôleur à javafx.fxml (opens ... to javafx.fxml). Le TD demande de supprimer des static superflus sur scene et les méthodes d’App : chaque instance dispose de son état. Les contrôleurs reçoivent une référence vers l’instance au lieu de passer par des variables globales.</p>
-<pre><code>// App.java
-FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;primary.fxml&quot;));
-Parent root = loader.load();
-PrimaryController controller = loader.getController();
-controller.init(this);
-stage.setScene(new Scene(root));
-stage.show();
-// FXML : &lt;TextField fx:id=&quot;celsius&quot;/&gt;
-// Contrôleur : @FXML private TextField celsius;</code></pre>
-<details class="exercise"><summary>Un champ @FXML reste null : que contrôler ?</summary><p>Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur). Pour modules, vérifier opens.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch5"><span class="tag">cours.pdf p. 31–37 ; td1-v1.pdf p. 4–5</span><h2>5. Événements, lambdas, menus et propagation</h2><p>Un événement représente une action du système ou de l’utilisateur. Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris.</p>
-<p>Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible. Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation.</p>
-<p>Un CheckMenuItem indique son état via isSelected(). Pour une saisie numérique en TD, utiliser Double.parseDouble après contrôle et capturer NumberFormatException. Une seule méthode peut gérer les deux boutons CtoF et FtoC en comparant leur source.</p>
-<pre><code>@FXML private TextField celsius, fahrenheit;
-@FXML private Button ctoF, ftoC;
-@FXML private void convertir(ActionEvent e) {
-    try {
-        if (e.getSource() == ctoF) {
-            double c = Double.parseDouble(celsius.getText());
-            fahrenheit.setText(String.valueOf(c * 9.0/5 + 32));
-        } else if (e.getSource() == ftoC) {
-            double f = Double.parseDouble(fahrenheit.getText());
-            celsius.setText(String.valueOf((f - 32) * 5.0/9));
-        }
-    } catch (NumberFormatException ex) {
-        new Alert(Alert.AlertType.ERROR, &quot;Température invalide&quot;).showAndWait();
+<details class="exercise"><summary>Pourquoi Parc ne doit-il pas hériter de Materiel ?</summary><p>Un parc contient des matériels mais n'est pas lui-même un matériel. Il faut une collection. Le switch est une spécialisation de matériel et peut hériter de Materiel.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch2"><span class="tag">cours-v2.pdf p. 24–35, 82</span><h2>2. Classes, packages, méthodes et visibilité</h2><p>Un package regroupe les classes et évite les collisions de noms. Il correspond normalement à une arborescence. La déclaration package précède les imports. Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel). Les classes commencent par une majuscule, variables et méthodes par une minuscule (camelCase).</p>
+<div class="table-wrap"><table><tr><th>Visibilité</th><th>Accès</th></tr><tr><td>private</td><td>Classe déclarante</td></tr><tr><td>sans modificateur</td><td>Même package</td></tr><tr><td>protected</td><td>Même package et accès autorisé depuis les sous-classes</td></tr><tr><td>public</td><td>Partout, sous réserve d’accessibilité de la classe</td></tr></table></div>
+<p>Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur. Les attributs sont généralement privés ; un getter expose une lecture, et un setter valide une modification. La méthode public static void main(String[] args) est le point d'entrée conventionnel d’un programme ; le tableau args contient les arguments de lancement.</p>
+<pre><code>package parc;
+public class Materiel {
+    private final String serie;
+    private String marque;
+    public Materiel(String serie, String marque) {
+        this.serie = serie; setMarque(marque);
+    }
+    public String getSerie() { return serie; }
+    public void setMarque(String marque) {
+        if (marque == null || marque.isBlank())
+            throw new IllegalArgumentException(&quot;Marque vide&quot;);
+        this.marque = marque;
     }
 }</code></pre>
-<details class="exercise"><summary>Pourquoi 9/5 n'est-il pas égal à 1.8 dans une expression Java ?</summary><p>La division int/int donne 1. Utiliser 9.0/5 ou 9/5.0. Dans c * 9 / 5 avec c de type double, la promotion évite ce problème ; attention cependant aux parenthèses (9/5).</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch6"><span class="tag">cours.pdf p. 17–20</span><h2>6. Fenêtres secondaires, alertes et dialogues</h2><p>Un Stage secondaire crée une fenêtre distincte. On peut lui définir un propriétaire et une modalité. La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs.</p>
-<p>Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional&lt;ButtonType&gt; (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action. TextInputDialog retourne Optional&lt;String&gt; ; traiter l’annulation sans appeler directement get().</p>
-<pre><code>TextInputDialog d = new TextInputDialog();
-d.setTitle(&quot;Ajouter un film&quot;);
-d.setHeaderText(&quot;Titre du film&quot;);
-d.showAndWait().filter(s -&gt; !s.isBlank()).ifPresent(s -&gt; System.out.println(s));
-Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, &quot;Supprimer ?&quot;);
-if (confirm.showAndWait().filter(ButtonType.OK::equals).isPresent()) {
-    // effectuer la suppression
+<details class="exercise"><summary>Pourquoi un attribut public est-il moins sûr qu'un setter ?</summary><p>Le code extérieur peut lui donner n’importe quelle valeur. Un setter centralise les contrôles et permet de modifier l’implémentation sans changer ses clients.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch3"><span class="tag">cours-v2.pdf p. 39–42, 66–70</span><h2>3. Types, références, tableaux et contrôle</h2><p>Java distingue huit types primitifs (byte, short, int, long, float, double, char, boolean) et les types références (classes, interfaces, tableaux). Une référence désigne un objet ou null. Une affectation entre références ne duplique pas l'objet ; les deux variables peuvent désigner la même instance.</p>
+<p>Un tableau est un objet de taille fixe. Les indices vont de 0 à length-1. Les éléments d’un tableau d’objets sont initialement null ; ceux d’un tableau d’int sont initialement 0. Un tableau multidimensionnel est un tableau de tableaux, éventuellement de tailles différentes.</p>
+<p>if/else sélectionne une branche, while répète tant que la condition est vraie, for contrôle généralement un indice, et for-each parcourt les éléments. && et || court-circuitent ; le reste d'une division entière est obtenu par %. Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu. Les variables locales doivent être initialisées avant utilisation, contrairement aux champs qui reçoivent une valeur par défaut.</p>
+<pre><code>int[] scores = {10, 15, 20};
+int somme = 0;
+for (int n : scores) somme += n;
+double moyenne = (double) somme / scores.length;
+System.out.println(moyenne);</code></pre>
+<details class="exercise"><summary>Que vaut 5 / 2 en Java ? Pourquoi ?</summary><p>2, car les deux opérandes sont int. Pour obtenir 2.5 écrire 5.0 / 2 ou convertir un opérande en double. Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch4"><span class="tag">cours-v2.pdf p. 36–38, 43–48 ; td1-v4.pdf p. 2</span><h2>4. Constructeurs, this, static et final</h2><p>Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur. Java fournit un constructeur sans paramètre implicite uniquement si aucun constructeur n’est écrit. On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom.</p>
+<p>Un attribut d’instance existe séparément dans chaque objet. Un attribut static appartient à la classe et est partagé entre ses instances. Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé.</p>
+<pre><code>class Parc {
+    private static int nombre;
+    private final String nom;
+    private final java.util.List&lt;String&gt; machines =
+        new java.util.ArrayList&lt;&gt;();
+    Parc() { this(&quot;&quot;); }
+    Parc(String nom) { this.nom = nom; nombre++; }
+    static int getNombre() { return nombre; }
 }</code></pre>
-<details class="exercise"><summary>Que faire si la saisie est annulée ?</summary><p>showAndWait() renvoie un Optional. Utiliser ifPresent ou filter puis ifPresent. Un appel get() sur un Optional vide lève NoSuchElementException.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch7"><span class="tag">cours.pdf p. 27–30 ; td2-v1.pdf p. 2–3</span><h2>7. ListView, sélection et cellFactory</h2><p>ListView&lt;T&gt; affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs.</p>
-<p>Par défaut, une cellule peut utiliser toString() pour le rendu. Une cellFactory personnalise l'apparence avec une ListCell&lt;Film&gt;. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null. Pour un film, une HBox contenant ImageView et Label peut afficher un indicateur vert/rouge selon l'avis. getClickCount()==2 permet de différencier le double clic, mais il faut également vérifier qu’un élément est sélectionné.</p>
-<pre><code>ListView&lt;Film&gt; films = new ListView&lt;&gt;();
-films.setCellFactory(lv -&gt; new ListCell&lt;Film&gt;() {
-    @Override protected void updateItem(Film film, boolean empty) {
-        super.updateItem(film, empty);
-        if (empty || film == null) {
-            setText(null); setGraphic(null);
-        } else {
-            setText(film.getTitre());
-            setGraphic(new Label(film.getAvis().startsWith(&quot;+&quot;) ? &quot;+&quot; : &quot;−&quot;));
-        }
-    }
-});
-films.setOnMouseClicked(e -&gt; {
-    Film f = films.getSelectionModel().getSelectedItem();
-    if (e.getClickCount()==2 &amp;&amp; f!=null)
-        new Alert(Alert.AlertType.INFORMATION, f.getAvis()).showAndWait();
-});</code></pre>
-<details class="exercise"><summary>Pourquoi une image d'un ancien film reste visible dans une cellule vide ?</summary><p>Les cellules sont réutilisées. Il faut nettoyer setText(null) et setGraphic(null) dans la branche empty/item==null, puis configurer la nouvelle cellule quand elle contient un objet.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch8"><span class="tag">cours.pdf p. 24–26, 38–40 ; td1-v1.pdf p. 5</span><h2>8. Images, chemins, CSS et sélecteurs</h2><p>Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu. Une image venant des ressources du projet est retrouvée avec getClass().getResource(...).toExternalForm(). Un chemin sans / est relatif au package de la classe ; un chemin commençant par / vise la racine du classpath. getResource retourne null si le chemin est erroné, d’où une vérification utile.</p>
-<p>Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets(). Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar. La pseudo-classe :hover s’applique au survol. getStyleClass().add permet d'ajouter une classe. fx:id sert à l’injection FXML et id au ciblage CSS, même si FXMLLoader peut synchroniser l’id d’un Node dans certains cas.</p>
-<pre><code>Image soleil = new Image(
-    getClass().getResource(&quot;/icons/soleil.png&quot;).toExternalForm());
-ImageView vue = new ImageView(soleil);
-vue.setFitWidth(64);
-vue.setPreserveRatio(true);
-scene.getStylesheets().add(
-    getClass().getResource(&quot;/style.css&quot;).toExternalForm());
-// CSS :
-// .button { -fx-background-color: #1459b8; -fx-text-fill: white; }
-// #valider:hover { -fx-opacity: 0.8; }</code></pre>
-<details class="exercise"><summary>Pourquoi un chemin C:\\Users\... est-il fragile ?</summary><p>Il n'existera pas forcément sur un autre ordinateur. Stocker les images dans les ressources et les charger via getResource. Tester null avant toExternalForm pour diagnostiquer une ressource introuvable.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch9"><span class="tag">cours.pdf p. 41–43</span><h2>9. Transformations et animations</h2><p>Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y). Elles modifient son rendu relativement à la disposition. Les transformations plus personnalisées peuvent être ajoutées à getTransforms() : Translate, Rotate, Scale, Shear, Affine, etc. Le pivot et l’ordre des transformations influencent le résultat.</p>
-<p>Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens. JavaFX fournit aussi des transitions spécialisées (TranslateTransition, RotateTransition, FadeTransition).</p>
-<pre><code>TranslateTransition t = new TranslateTransition(Duration.seconds(2), imageView);
-t.setFromX(0);
-t.setToX(150);
-t.setAutoReverse(true);
-t.setCycleCount(Animation.INDEFINITE);
-t.play();
-// Alternative : new Timeline(
-//   new KeyFrame(Duration.seconds(2),
-//     new KeyValue(imageView.translateXProperty(), 150)))</code></pre>
-<details class="exercise"><summary>Pourquoi éviter une boucle avec Thread.sleep pour animer ?</summary><p>Elle pourrait bloquer le JavaFX Application Thread et geler l’interface. Timeline et Transition sont conçues pour faire progresser l'animation avec le runtime.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch10"><span class="tag">cours.pdf p. 44–53</span><h2>10. JavaFX Application Thread, Task et ExecutorService</h2><p>Le JavaFX Application Thread traite les interactions et modifications de la scène. Si un gestionnaire exécute un long téléchargement ou Thread.sleep, le thread ne peut plus traiter les événements et l'interface se fige. Exécuter le travail lourd hors du thread graphique, puis remettre les changements de vue sur ce thread (Platform.runLater ou mécanismes de Task).</p>
-<p>Task&lt;V&gt; représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V. On peut utiliser updateProgress et updateMessage pour informer l’interface ; succeeded(), failed(), cancelled() et les gestionnaires onSucceeded/onFailed sont appelés sur le thread JavaFX. getValue() fournit le résultat en cas de réussite, getException() l'erreur. L’annulation est coopérative : vérifier isCancelled(). Une Task n’est pas réutilisable après exécution. ExecutorService peut gérer le lancement et l’arrêt de tâches.</p>
-<pre><code>Task&lt;String&gt; task = new Task&lt;&gt;() {
-    @Override protected String call() throws Exception {
-        updateMessage(&quot;Chargement…&quot;);
-        // Travail long, pas de modification de la vue ici
-        return &quot;Terminé&quot;;
-    }
-};
-label.textProperty().bind(task.messageProperty());
-task.setOnSucceeded(e -&gt; {
-    label.textProperty().unbind();
-    label.setText(task.getValue());
-});
-Thread worker = new Thread(task);
-worker.setDaemon(true);
-worker.start();</code></pre>
-<details class="exercise"><summary>Quand modifier un Label après un long téléchargement ?</summary><p>Calculer dans call(), mettre à jour le Label dans setOnSucceeded ou succeeded(). Si une erreur survient, utiliser setOnFailed et afficher un message. Ne pas appeler Future.get() qui pourrait bloquer le thread graphique.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch11"><span class="tag">td1-v1.pdf p. 1–5 ; td2-v1.pdf p. 1–3</span><h2>11. TD de synthèse : convertisseur et gestionnaire de films</h2><p>Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9. Une chaîne vide ou non numérique provoque potentiellement NumberFormatException. L’action unique du contrôleur peut distinguer les boutons avec ActionEvent.getSource().</p>
-<p>Le gestionnaire de films illustre le modèle (Film avec titre et avis), la vue (TextField, TextArea, ListView), et le contrôleur. À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte. Personnaliser les cellules avec cellFactory et nettoyer les cellules vides. Installer les gestionnaires utilisant des champs injectés dans initialize().</p>
-<pre><code>@FXML private TextField titre;
-@FXML private TextArea avis;
-@FXML private ListView&lt;Film&gt; films;
-@FXML private void ajouter() {
-    String t=titre.getText().trim();
-    if (t.isEmpty()) return;
-    films.getItems().add(new Film(t, avis.getText()));
-    titre.clear(); avis.clear();
+<details class="exercise"><summary>Deux parcs sont construits : que vaut nombre et combien de listes existent ?</summary><p>nombre vaut 2 et il est partagé. Chaque parc possède sa propre liste, donc deux listes. Si machines était static, les deux instances partageraient une liste unique : ce serait une erreur de modélisation.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch5"><span class="tag">cours-v2.pdf p. 49–60, 74–82 ; td1-v4.pdf p. 2–3</span><h2>5. Héritage, abstraction et polymorphisme</h2><p>extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions. Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes. Une méthode abstraite doit être fournie par une classe concrète.</p>
+<p>La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent. La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation. Le type de retour seul ne permet pas de surcharger.</p>
+<p>Le polymorphisme dynamique sélectionne une méthode d’instance redéfinie selon le type véritable de l'objet. Une référence Materiel peut contenir un Switch ; l’inverse nécessite une conversion vérifiée. Le type déclaré détermine quelles méthodes sont accessibles au compilateur. instanceof vérifie la compatibilité avec un type ; getClass() fournit la classe concrète exacte. Les attributs et méthodes statiques ne bénéficient pas de la même liaison dynamique.</p>
+<pre><code>abstract class Materiel {
+    private final String serie;
+    Materiel(String serie) { this.serie=serie; }
+    String getSerie() { return serie; }
+    abstract String description();
+}
+class Switch extends Materiel {
+    private final int ports;
+    Switch(String serie, int ports) { super(serie); this.ports=ports; }
+    int getPorts(){return ports;}
+    @Override String description(){return getSerie()+&quot;: &quot;+ports+&quot; ports&quot;;}
+}
+// Materiel m = new Switch(&quot;S01&quot;, 24);
+// m.description() retourne S01: 24 ports</code></pre>
+<details class="exercise"><summary>Pourquoi m.getPorts() ne compile pas si m est déclaré Materiel ?</summary><p>La méthode n'est pas déclarée par Materiel. Tester m instanceof Switch s, puis appeler s.getPorts(). La méthode description, déclarée dans Materiel, est bien accessible et exécute la redéfinition de Switch.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch6"><span class="tag">cours-v2.pdf p. 56–62</span><h2>6. Interfaces et généricité</h2><p>Une interface définit un contrat de méthodes. Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe. Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final. Une classe abstraite convient lorsqu’on partage état et implémentation ; une interface réunit des classes parfois sans ancêtre métier commun.</p>
+<p>La généricité rend les types paramétrables : List&lt;Materiel&gt; indique quel type est accepté et récupéré. Les génériques assurent des contrôles à la compilation, évitant les conversions risquées. Les arguments génériques sont des types références : List&lt;Integer&gt; plutôt que List&lt;int&gt;. L’autoboxing convertit int en Integer automatiquement dans de nombreux cas. Une List&lt;Switch&gt; n’est pas une List&lt;Materiel&gt;, car on pourrait autrement y ajouter un autre matériel incompatible.</p>
+<pre><code>interface Connectable { void connecter(Connectable autre); }
+class Boite&lt;T&gt; {
+    private T valeur;
+    Boite(T valeur) { this.valeur=valeur; }
+    T get() { return valeur; }
+}
+// Boite&lt;String&gt; b = new Boite&lt;&gt;(&quot;Salut&quot;);
+// String message = b.get();</code></pre>
+<details class="exercise"><summary>Comment gérer plusieurs classes de matériels connectables sans partager leur état ?</summary><p>Le contrat Connectable définit les opérations. Chaque classe implémente son comportement propre. Le code client peut accepter une référence Connectable.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch7"><span class="tag">cours-partie2.pdf p. 3–8 ; td1-v4.pdf p. 3</span><h2>7. Collections, String et recherche</h2><p>String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références. Pour éviter NullPointerException, on peut tester null ou appeler equals sur une constante non nulle.</p>
+<div class="table-wrap"><table><tr><th>Structure</th><th>Usage</th><th>Opérations</th></tr><tr><td>Tableau</td><td>Taille fixe, accès par indice</td><td>length, Arrays.sort</td></tr><tr><td>ArrayList</td><td>Liste extensible et ordonnée</td><td>add, get, set, remove, size</td></tr><tr><td>LinkedList</td><td>Liste chaînée ; opérations aux extrémités utiles</td><td>add, get, remove</td></tr><tr><td>Set / HashSet</td><td>Éléments uniques selon equals/hashCode</td><td>add, contains</td></tr><tr><td>Map / HashMap</td><td>Une valeur associée à une clé unique</td><td>put, get, containsKey, remove</td></tr></table></div>
+<p>Collection est l’interface de base des listes et ensembles ; Map n’est pas une Collection. ArrayList permet un accès indexé rapide mais une suppression au début décale les éléments. HashMap convient à la recherche par numéro de série. Lorsque equals est redéfini pour déterminer l'identité métier, hashCode doit être cohérent avec equals, notamment pour le fonctionnement des collections hachées.</p>
+<pre><code>java.util.Map&lt;String, String&gt; parc = new java.util.HashMap&lt;&gt;();
+parc.put(&quot;S01&quot;, &quot;Switch&quot;);
+System.out.println(parc.get(&quot;S01&quot;));
+for (var entree : parc.entrySet()) {
+    System.out.println(entree.getKey()+&quot; : &quot;+entree.getValue());
 }</code></pre>
-<details class="exercise"><summary>Le bouton est appelé mais rien ne s’affiche : comment diagnostiquer ?</summary><p>Vérifier que le FXML appelle la bonne méthode, que les champs sont injectés, que le modèle Film est instancié, puis que films.getItems().add(film) est effectivement appelé. Tester ListView séparément, puis cellFactory, puis sélection.</p></details>
-<p class="notice">Pièges : Stage vs Scene vs Node, setOnAction vs setOnMouseClicked, fx:id vs id, constructeur vs initialize, show vs showAndWait, ListView item vs index, Image vs ImageView, UI thread vs thread de fond.</p><a href="#top">Retour en haut</a></section><section class="card section"><h2>Fiche synthèse — ce qu’il faut distinguer</h2><dl><dt><strong>Structure</strong></dt><dd>Stage = fenêtre, Scene = contenu, Node = élément du graphe.</dd><dt><strong>FXML et contrôleur</strong></dt><dd>FXML décrit l’interface ; fx:id relie les champs et onAction les méthodes.</dd><dt><strong>Mise en page</strong></dt><dd>HBox/VBox alignent, BorderPane répartit, GridPane organise une grille.</dd><dt><strong>Événements</strong></dt><dd>Les handlers réagissent aux actions ; les listeners observent les propriétés.</dd><dt><strong>ListView</strong></dt><dd>ObservableList fournit les données ; cellFactory personnalise la présentation.</dd><dt><strong>CSS et images</strong></dt><dd>Charger les ressources depuis le classpath et cibler styleClass ou id.</dd><dt><strong>Concurrence</strong></dt><dd>Les traitements longs vont en arrière-plan ; les changements d’interface sur le thread JavaFX.</dd></dl></section><section class="card section"><h2>Entraînement</h2><p>Le QCM est séparé du cours. Choisis un chapitre ou entraîne-toi sur toutes les notions.</p><a class="btn" href="r308-quiz.html">Ouvrir le QCM</a></section></main><footer class="wrap">Site des cours · Révisions collaboratives</footer></body></html>
+<details class="exercise"><summary>Comment garantir l'unicité d'un numéro de série ?</summary><p>Utiliser Map&lt;String,Materiel&gt; avec numéro de série pour clé. put peut écraser une valeur : tester containsKey ou utiliser putIfAbsent. Pour l’affichage ordonné, choisir éventuellement une structure conservant l’ordre d’insertion.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch8"><span class="tag">cours-v2.pdf p. 63–65 ; cours-partie2.pdf p. 12–18</span><h2>8. Exceptions et entrées-sorties</h2><p>Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception. Les exceptions vérifiées (par ex. IOException) doivent être traitées ou déclarées. RuntimeException et ses sous-classes ne sont pas soumises à cette obligation de compilation.</p>
+<p>try contient le code risqué, catch sélectionne un type d'exception compatible, finally sert au nettoyage normalement exécuté même à la sortie du try. Un catch spécifique doit précéder un catch plus général. Le try-with-resources ferme automatiquement les ressources AutoCloseable, même si une erreur survient.</p>
+<p>System.out.print affiche sans retour à la ligne, println en ajoute un. Scanner peut lire au clavier, dans un texte ou un fichier. BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets. On peut ouvrir un flux réseau via une URL et le convertir avec InputStreamReader en précisant l’encodage.</p>
+<pre><code>try (java.io.BufferedReader reader =
+        java.nio.file.Files.newBufferedReader(java.nio.file.Path.of(&quot;parc.txt&quot;))) {
+    String ligne;
+    while ((ligne = reader.readLine()) != null)
+        System.out.println(ligne);
+} catch (java.io.IOException e) {
+    System.err.println(&quot;Lecture impossible : &quot; + e.getMessage());
+}</code></pre>
+<details class="exercise"><summary>Quelle est la différence entre une ligne vide et la fin d'un fichier ?</summary><p>readLine() renvoie une chaîne vide pour une ligne vide, et null à la fin. Un test sur la longueur ne convient donc pas. Le try-with-resources assure la fermeture du fichier.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch9"><span class="tag">cours-partie2.pdf p. 9–11, 19–21 ; td1-v4.pdf p. 3 ; td2-v4.pdf p. 1</span><h2>9. JSON et sérialisation des objets</h2><p>JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux. Le support utilise org.json, une bibliothèque externe à Java SE. JSONObject fournit put/get et JSONArray permet de construire une liste ; les clés sont des chaînes de caractères. On peut conserver un champ de type pour reconstituer des sous-classes.</p>
+<p>La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient). ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité. Ne pas désérialiser des données Java d’origine non fiable.</p>
+<p>JSON est plus lisible, portable et modifiable ; la sérialisation Java est pratique pour restaurer des objets dans le même environnement mais plus couplée aux classes. Un JSON n’est pas automatiquement un objet Java : il faut associer ses champs au modèle.</p>
+<pre><code>// Avec org.json disponible
+org.json.JSONObject livre = new org.json.JSONObject();
+livre.put(&quot;titre&quot;, &quot;Dune&quot;);
+org.json.JSONArray exemplaires = new org.json.JSONArray();
+exemplaires.put(new org.json.JSONObject()
+    .put(&quot;emplacement&quot;, &quot;A3&quot;).put(&quot;etat&quot;, &quot;disponible&quot;));
+livre.put(&quot;exemplaires&quot;, exemplaires);
+System.out.println(livre.toString(2));</code></pre>
+<details class="exercise"><summary>Comment sauvegarder un livre qui possède trois exemplaires distincts ?</summary><p>Le livre contient un tableau d'exemplaires, pourvus chacun d'un état et d'un emplacement. En sérialisation Java, Livre, Exemplaire et Bibliotheque doivent être sérialisables ; en JSON on construit explicitement les objets et tableaux imbriqués.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch10"><span class="tag">cours-partie2.pdf p. 22–27</span><h2>10. Threads, executors, Runnable et Callable</h2><p>Un thread est un flot d'exécution dans un processus. Plusieurs threads peuvent partager des objets, mais cela impose une attention aux accès concurrents. Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable&lt;V&gt; définit call() avec un résultat et peut lever une exception vérifiée.</p>
+<p>ExecutorService gère des threads et planifie les tâches. Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin. Future.get() bloque si le résultat n’est pas encore disponible. shutdown refuse les nouvelles tâches mais laisse terminer les tâches soumises. Une variable partagée modifiée sans protection peut subir une condition de concurrence ; le simple fait d’utiliser un pool ne rend pas les objets thread-safe.</p>
+<pre><code>java.util.concurrent.ExecutorService pool =
+    java.util.concurrent.Executors.newFixedThreadPool(2);
+try {
+    var f1 = pool.submit(() -&gt; 21 * 2);
+    var f2 = pool.submit(() -&gt; 9 * 9);
+    System.out.println(f1.get() + f2.get());
+} finally { pool.shutdown(); }</code></pre>
+<details class="exercise"><summary>Que se passe-t-il si deux threads exécutent compteur++ simultanément ?</summary><p>Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin. Future.get sert à attendre un résultat, pas à protéger automatiquement un objet partagé.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch11"><span class="tag">cours-partie2.pdf p. 28–33</span><h2>11. JDBC et SQLite</h2><p>JDBC signifie Java Database Connectivity. Le package java.sql fournit Connection, PreparedStatement et ResultSet. Un pilote JDBC adapté au SGBD doit être disponible. Pour SQLite, l’URL suit généralement la forme jdbc:sqlite:fichier.db. Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée.</p>
+<p>Les marqueurs ? sont renseignés via setString, setInt, etc. Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT. Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus. Les ressources doivent être fermées.</p>
+<pre><code>try (var c = java.sql.DriverManager.getConnection(&quot;jdbc:sqlite:parc.db&quot;);
+     var stmt = c.prepareStatement(&quot;INSERT INTO salle(name, capacity) VALUES (?, ?)&quot;)) {
+    stmt.setString(1, &quot;A101&quot;);
+    stmt.setInt(2, 28);
+    stmt.executeUpdate();
+}
+// SELECT name, capacity FROM salle :
+// while (rs.next()) { rs.getString(&quot;name&quot;); rs.getInt(&quot;capacity&quot;); }</code></pre>
+<details class="exercise"><summary>Pourquoi appeler rs.next() avant de lire une colonne ?</summary><p>Le curseur est avant la première ligne après executeQuery. next() permet de se positionner sur une ligne si elle existe. Une boucle while(rs.next()) traite tous les résultats, y compris zéro résultat.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch12"><span class="tag">cours-v2.pdf p. 83–94</span><h2>12. Design patterns : Singleton, Fabrique, Décorateur</h2><p>Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique. Dans une version simple, une initialisation statique immédiate évite le problème de création tardive concurrente. Le Singleton ne doit pas devenir un état global incontrôlé.</p>
+<p>Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets. Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat. Plusieurs décorateurs sont combinables dynamiquement ; cela évite la prolifération de sous-classes pour chaque combinaison.</p>
+<div class="diagram"><b>Client</b><span> ↓ interface commune</span><b>Décorateur A</b><span> ↓ délègue</span><b>Décorateur B / objet concret</b></div>
+<pre><code>interface Texte { String rendu(); }
+class Brut implements Texte { public String rendu(){return &quot;Salut&quot;;} }
+class Crochet implements Texte {
+    private final Texte parent;
+    Crochet(Texte parent){ this.parent=parent; }
+    public String rendu(){return &quot;[&quot;+parent.rendu()+&quot;]&quot;;}
+}</code></pre>
+<details class="exercise"><summary>On veut ajouter indépendamment un préfixe et des crochets. Quel pattern ?</summary><p>Décorateur : un objet enveloppe un autre Texte, délègue son calcul puis ajoute son comportement. On peut empiler les décorateurs. Une Fabrique serait plutôt utilisée pour choisir le type d’objet à construire.</p></details><a href="#top">Retour en haut</a></section><section class="card section" id="ch13"><span class="tag">td1-v4.pdf p. 1–3 ; td2-v4.pdf p. 1</span><h2>13. TD de synthèse : parc et bibliothèque</h2><p>Avant de coder, identifier les entités, responsabilités et signatures. Parc contient des Materiel. Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie. List&lt;Materiel&gt; ou Map&lt;String,Materiel&gt; regroupe les machines. Tester ajout, suppression, recherche, affichage, sauvegarde puis chargement.</p>
+<p>Le TD bibliothèque demande des types de livres (roman, BD, journal), possibilité de prêt, plusieurs exemplaires par livre et persistance JSON/sérialisation. Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt. On distingue composition et héritage. Pour gérer des machines connectées, un graphe représente les relations ; un parcours récursif doit mémoriser les nœuds déjà visités pour éviter les cycles.</p>
+<pre><code>static void parcours(Machine m, java.util.Set&lt;Machine&gt; vus) {
+    if (!vus.add(m)) return;
+    System.out.println(m);
+    for (Machine voisin : m.getVoisins()) parcours(voisin, vus);
+}</code></pre>
+<details class="exercise"><summary>A est relié à B et B à A. Pourquoi mémoriser les visites ?</summary><p>Sans ensemble des visites, le parcours récursif repasserait de A à B indéfiniment. Le Set s'assure que chaque machine est explorée une seule fois.</p></details>
+<p class="notice">À maîtriser à l'examen : new vs déclaration, type réel vs déclaré, surcharge vs redéfinition, private vs protected, equals vs ==, indices de tableau 0 vs JDBC 1, fermeture des flux.</p><a href="#top">Retour en haut</a></section><section class="card section"><h2>Fiche synthèse — ce qu’il faut distinguer</h2><dl><dt><strong>Objet et classe</strong></dt><dd>La classe décrit ; l’objet possède un état individuel.</dd><dt><strong>Abstraction</strong></dt><dd>Une interface exprime un contrat ; une classe abstraite peut fournir une implémentation.</dd><dt><strong>Collections</strong></dt><dd>List pour l’ordre, Set pour l’unicité, Map pour les associations clé-valeur.</dd><dt><strong>Erreurs</strong></dt><dd>Exceptions vérifiées à traiter ou déclarer ; try-with-resources pour fermer.</dd><dt><strong>Persistance</strong></dt><dd>JSON pour échanger des données structurées, JDBC pour le SQL paramétré.</dd><dt><strong>Concurrence</strong></dt><dd>Runnable sans résultat, Callable avec résultat, ExecutorService pour organiser les tâches.</dd><dt><strong>Patterns</strong></dt><dd>Singleton contrôle l’instance, fabrique encapsule la création, décorateur ajoute un comportement.</dd></dl></section><section class="card section"><h2>Entraînement</h2><p>Le QCM est séparé du cours. Choisis un chapitre ou entraîne-toi sur toutes les notions.</p><a class="btn" href="r308-quiz.html">Ouvrir le QCM</a></section></main><footer class="wrap">Site des cours · Révisions collaboratives</footer></body></html>

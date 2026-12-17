@@ -1,1952 +1,1802 @@
 window.QUESTIONS = [
   {
     "id": "r307-001",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Une classe représente quoi ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel service un ISP vend-il principalement ?",
     "options": [
-      "Un modèle d’état et de comportement",
-      "Une instance unique obligatoire",
-      "Un package compilé",
-      "Une adresse mémoire"
+      "La connectivité réseau",
+      "Des adresses MAC universelles",
+      "Des circuits locaux uniquement",
+      "Des applications client"
     ],
     "correct": 0,
-    "explanation": "Une classe définit les attributs et méthodes de ses instances.",
-    "courseSection": "ch1",
-    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
+    "explanation": "Un opérateur fournit l'accès et le transport IP, éventuellement du transit.",
+    "detail": "Le réseau d'accès raccorde l'abonné au réseau opérateur ; le cœur transporte les flux ; le WAN d'entreprise interconnecte ses LAN distants. Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-002",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Deux objets de même classe ont-ils forcément les mêmes valeurs d’attributs ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quelle infrastructure raccorde directement l'abonné ?",
     "options": [
-      "Non, chacun a son état d’instance",
-      "Oui, toujours",
-      "Oui, sauf si static",
-      "Non, ils ont des méthodes différentes"
+      "La VRF distante",
+      "Le réseau d'accès",
+      "Le cœur BGP mondial",
+      "Le CDN"
     ],
-    "correct": 0,
-    "explanation": "Les attributs d’instance appartiennent à chaque objet.",
-    "courseSection": "ch1",
-    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
+    "correct": 1,
+    "explanation": "L'accès relie l'équipement abonné à l'infrastructure de l'opérateur.",
+    "detail": "Le réseau d'accès raccorde l'abonné au réseau opérateur ; le cœur transporte les flux ; le WAN d'entreprise interconnecte ses LAN distants. Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-003",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Quel objectif est favorisé par l’encapsulation ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Qu'est-ce qu'un AS ?",
     "options": [
-      "Protéger l’état interne et la maintenance",
-      "Partager obligatoirement tous les attributs",
-      "Supprimer tous les constructeurs",
-      "Interdire la composition"
+      "Un tunnel IP",
+      "Une adresse de broadcast",
+      "Un ensemble de réseaux sous une politique de routage commune",
+      "Un seul lien Ethernet"
     ],
-    "correct": 0,
-    "explanation": "L’interface publique contrôle les accès.",
-    "courseSection": "ch1",
-    "detail": "Les objectifs sont la maintenance, la réutilisation et l'évolution. L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
+    "correct": 2,
+    "explanation": "Un système autonome regroupe des réseaux administrés avec une politique de routage.",
+    "detail": "Un ISP vend de la connectivité et exploite des routeurs au sein d'un système autonome (AS). Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-004",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Dans un parc, quel lien entre Parc et Materiel est adapté ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel protocole échange des routes entre AS ?",
     "options": [
-      "Composition ou agrégation",
-      "Héritage de Parc vers Materiel",
-      "Polymorphisme statique uniquement",
-      "Singleton imposé"
+      "LDP",
+      "ARP",
+      "STP",
+      "BGP"
     ],
-    "correct": 0,
-    "explanation": "Le parc contient des matériels, il n’en est pas un.",
-    "courseSection": "ch1",
-    "detail": "Un parc contient des matériels mais n'est pas lui-même un matériel. Il faut une collection. Le switch est une spécialisation de matériel et peut hériter de Materiel."
+    "correct": 3,
+    "explanation": "BGP véhicule les préfixes et politiques inter-AS, pas les labels MPLS locaux.",
+    "detail": "L'IGP (OSPF, par exemple) converge vers des chemins internes à l'AS ; BGP échange des informations de joignabilité entre AS avec des politiques, sans révéler toute la topologie interne. Exemple : un flux entrant par un lien de peering et sortant vers un abonné peut traverser un cœur MPLS ; BGP décide de la joignabilité, MPLS transporte selon les LSP.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-005",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Quelle relation justifie le mieux un héritage ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel protocole peut calculer les routes internes d'un AS ?",
     "options": [
-      "Switch est un Materiel",
-      "Parc possède un Materiel",
-      "Une méthode appelle une autre",
-      "Un fichier contient du texte"
+      "OSPF",
+      "BGP exclusivement",
+      "Ethernet",
+      "IP-in-IP"
     ],
     "correct": 0,
-    "explanation": "L’héritage exprime une spécialisation de type.",
-    "courseSection": "ch1",
-    "detail": "Une relation « est un » peut justifier l’héritage, alors qu'une relation « possède un » correspond plutôt à une composition."
+    "explanation": "OSPF est un IGP à état de liens ; MPLS peut utiliser ses prochains sauts.",
+    "detail": "Exemple : un flux entrant par un lien de peering et sortant vers un abonné peut traverser un cœur MPLS ; BGP décide de la joignabilité, MPLS transporte selon les LSP. L'IGP (OSPF, par exemple) converge vers des chemins internes à l'AS ; BGP échange des informations de joignabilité entre AS avec des politiques, sans révéler toute la topologie interne.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-006",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Quel est le produit habituel de javac ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Le transit acheté à un fournisseur sert principalement à quoi ?",
     "options": [
-      "Du bytecode .class",
-      "Un fichier FXML",
-      "Une image Docker",
-      "Un fichier Python"
+      "Remplacer les adresses IP",
+      "Atteindre d'autres réseaux via le fournisseur",
+      "Réserver un label local",
+      "Fusionner les AS"
     ],
-    "correct": 0,
-    "explanation": "Le bytecode est exécuté par une JVM.",
-    "courseSection": "ch1",
-    "detail": "Le compilateur produit du bytecode exécuté par la JVM."
+    "correct": 1,
+    "explanation": "Le transit fournit une joignabilité selon les routes du fournisseur et le contrat.",
+    "detail": "Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel. Exemple : un flux entrant par un lien de peering et sortant vers un abonné peut traverser un cœur MPLS ; BGP décide de la joignabilité, MPLS transporte selon les LSP.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-007",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Quel rôle joue la JVM ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Le peering A–B et B–C garantit-il un transit gratuit A–C ?",
     "options": [
-      "Exécuter le bytecode Java",
-      "Écrire les fichiers .java",
-      "Remplacer les attributs par des packages",
-      "Fournir le type statique d’une variable Python"
+      "Oui, si A utilise MPLS",
+      "Oui, si B attribue un RD",
+      "Non, le peering n'est pas transitif par défaut",
+      "Oui, toujours"
     ],
-    "correct": 0,
-    "explanation": "Le runtime exécute le bytecode compilé.",
-    "courseSection": "ch1",
-    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM."
+    "correct": 2,
+    "explanation": "Les accords et politiques d'annonces limitent les routes échangées.",
+    "detail": "Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel. L'IGP (OSPF, par exemple) converge vers des chemins internes à l'AS ; BGP échange des informations de joignabilité entre AS avec des politiques, sans révéler toute la topologie interne.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-008",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Que signifie le typage statique ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel est l'intérêt du multihoming ?",
     "options": [
-      "Le type d’une variable est connu à la compilation",
-      "Toutes les variables sont static",
-      "Les objets ne peuvent jamais changer d’état",
-      "Les méthodes sont forcément abstraites"
+      "Utiliser un seul fournisseur",
+      "Supprimer BGP",
+      "Réunir les VRF des clients",
+      "Diversifier les accès et améliorer la résilience"
     ],
-    "correct": 0,
-    "explanation": "Le compilateur vérifie les usages selon les types déclarés.",
-    "courseSection": "ch1",
-    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM. Cela diffère de Python, où les noms ne possèdent pas de type statique fixé de la même façon."
+    "correct": 3,
+    "explanation": "Plusieurs abonnements limitent la dépendance à un seul accès.",
+    "detail": "Le multihoming diversifie les accès. Le réseau d'accès raccorde l'abonné au réseau opérateur ; le cœur transporte les flux ; le WAN d'entreprise interconnecte ses LAN distants.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-009",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Avant d’implémenter les TD, quelle étape est la plus utile ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel rôle joue un IXP ?",
     "options": [
-      "Définir classes, responsabilités et signatures",
-      "Déclarer toutes les variables public",
-      "Écrire uniquement main",
-      "Créer une classe par instruction"
+      "Faciliter l'interconnexion et le peering",
+      "Attribuer les labels VPN",
+      "Chiffrer tous les flux",
+      "Réserver les créneaux TDM"
     ],
     "correct": 0,
-    "explanation": "La conception réduit les incohérences lors de l’implémentation.",
-    "courseSection": "ch1",
-    "detail": "Avant de coder, identifier les entités, les responsabilités, les attributs et signatures des méthodes."
+    "explanation": "L'IXP fournit une infrastructure commune d'échanges entre réseaux.",
+    "detail": "L'IGP (OSPF, par exemple) converge vers des chemins internes à l'AS ; BGP échange des informations de joignabilité entre AS avec des politiques, sans révéler toute la topologie interne. Le transit est un service d'accès à d'autres réseaux acheté à un fournisseur ; le peering permet à deux réseaux d'échanger leurs propres trafics et ceux de leurs clients selon leur accord, sans fournir gratuitement le transit universel.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-010",
-    "chapter": "Paradigmes et conception orientée objet",
-    "question": "Quel principe permet de traiter plusieurs types de matériels via Materiel ?",
+    "chapter": "Rappels R302 : opérateurs et Internet",
+    "question": "Quel enchaînement correspond à R302 puis R307 ?",
     "options": [
-      "Polymorphisme",
-      "Concaténation",
-      "Sérialisation",
-      "Compilation native"
+      "VPN chiffré puis DHCP",
+      "Joignabilité inter-AS puis transport et optimisation interne",
+      "MAC puis code Java",
+      "LDP inter-AS puis ARP global"
     ],
-    "correct": 0,
-    "explanation": "Les implémentations spécialisées partagent un contrat commun.",
-    "courseSection": "ch1",
-    "detail": "L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
+    "correct": 1,
+    "explanation": "R302 expose l'organisation et le routage, R307 la commutation et les services WAN.",
+    "detail": "L'IGP (OSPF, par exemple) converge vers des chemins internes à l'AS ; BGP échange des informations de joignabilité entre AS avec des politiques, sans révéler toute la topologie interne. Ces choix expliquent pourquoi la répartition des ressources internes est un objectif économique : c'est le passage de R302 à R307.",
+    "courseSection": "ch1"
   },
   {
     "id": "r307-011",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quelle déclaration permet de placer une classe dans le package parc ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Quel couple d'objectifs cherche un ISP ?",
     "options": [
-      "package parc;",
-      "import parc;",
-      "class package parc;",
-      "namespace parc;"
+      "Réserver tous les liens à un seul client",
+      "Éviter tous les routeurs",
+      "Rentabiliser les ressources et satisfaire la QoS",
+      "Minimiser tout trafic et maximiser les pertes"
     ],
-    "correct": 0,
-    "explanation": "package déclare le package de la classe.",
-    "courseSection": "ch2",
-    "detail": "La déclaration package précède les imports. Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
+    "correct": 2,
+    "explanation": "L'opérateur veut accueillir un maximum de trafic tout en respectant les engagements clients.",
+    "detail": "Un opérateur cherche à rentabiliser son infrastructure tout en respectant les engagements de qualité de service (QoS). La commutation de circuit réserve des ressources de bout en bout avant l'échange, par exemple des créneaux temporels ; même silencieux, un flux conserve sa capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-012",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Dans quel fichier mettre public class Materiel ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Quel paramètre correspond à la gigue ?",
     "options": [
-      "Materiel.java",
-      "materiel.class",
-      "Parc.java",
-      "Materiel.fxml"
+      "Débit maximal d'un lien",
+      "Nombre de préfixes",
+      "Taille de la FLIB",
+      "Variation du délai des paquets"
     ],
-    "correct": 0,
-    "explanation": "Le nom du fichier source doit correspondre à la classe publique.",
-    "courseSection": "ch2",
-    "detail": "Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
+    "correct": 3,
+    "explanation": "Une application temps réel peut souffrir de variations de délai même si le débit moyen suffit.",
+    "detail": "Le débit, le délai, la gigue (variation du délai) et les pertes sont distincts. La commutation de paquets partage statistiquement les liens : les paquets sont mis en file lorsque la demande dépasse momentanément la capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-013",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quel modificateur rend un champ accessible uniquement dans sa classe ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "En commutation de circuit, que se passe-t-il pendant un silence ?",
     "options": [
-      "private",
-      "protected",
-      "public",
-      "static"
+      "Les ressources réservées restent affectées",
+      "Le circuit devient automatiquement un VPN",
+      "La réservation est toujours libérée",
+      "Le flux change de FEC"
     ],
     "correct": 0,
-    "explanation": "private restreint l’accès au contexte de la classe.",
-    "courseSection": "ch2",
-    "detail": "private interdit l'accès direct au champ depuis les autres classes ; l'objet expose éventuellement des méthodes publiques qui contrôlent les modifications. Sans modificateur, le champ serait accessible dans le package."
+    "explanation": "Le circuit consomme une capacité dédiée même sans données utiles.",
+    "detail": "La commutation de circuit réserve des ressources de bout en bout avant l'échange, par exemple des créneaux temporels ; même silencieux, un flux conserve sa capacité. La commutation de paquets partage statistiquement les liens : les paquets sont mis en file lorsque la demande dépasse momentanément la capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-014",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Sans modificateur, un membre est accessible où ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Pourquoi le partage statistique est-il utile ?",
     "options": [
-      "Dans son package",
-      "Uniquement dans une sous-classe",
-      "Partout",
-      "Uniquement dans main"
+      "Chaque paquet a une réservation permanente",
+      "Des flux sporadiques mutualisent le lien",
+      "Tous les flux ont un circuit physique",
+      "Il impose un délai fixe"
     ],
-    "correct": 0,
-    "explanation": "La visibilité package-private s’applique au package.",
-    "courseSection": "ch2",
-    "detail": "Un package regroupe les classes et évite les collisions de noms. Il correspond normalement à une arborescence."
+    "correct": 1,
+    "explanation": "Les périodes creuses d'un trafic laissent de la capacité aux autres.",
+    "detail": "Deux flux de 700 Mbit/s sur une liaison de 1 Gbit/s dépassent de 400 Mbit/s sa capacité ; la file grossit tant que la surcharge continue, puis des paquets peuvent être perdus. La commutation de circuit réserve des ressources de bout en bout avant l'échange, par exemple des créneaux temporels ; même silencieux, un flux conserve sa capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-015",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quel modificateur permet notamment l’accès depuis une sous-classe hors package dans les conditions Java ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Deux flux de 700 Mbit/s traversent un lien de 1 Gbit/s. Surcharge ?",
     "options": [
-      "protected",
-      "private",
-      "final",
-      "abstract"
+      "700 Mbit/s",
+      "1,4 Gbit/s",
+      "400 Mbit/s",
+      "100 Mbit/s"
     ],
-    "correct": 0,
-    "explanation": "protected autorise l’accès aux sous-classes et au package.",
-    "courseSection": "ch2",
-    "detail": "protected → Même package et accès autorisé depuis les sous-classes"
+    "correct": 2,
+    "explanation": "1400 − 1000 = 400 Mbit/s, la file grandit si la surcharge persiste.",
+    "detail": "Deux flux de 700 Mbit/s sur une liaison de 1 Gbit/s dépassent de 400 Mbit/s sa capacité ; la file grossit tant que la surcharge continue, puis des paquets peuvent être perdus. La commutation de circuit réserve des ressources de bout en bout avant l'échange, par exemple des créneaux temporels ; même silencieux, un flux conserve sa capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-016",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Que signifie void dans une signature ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Que garantit le transfert IP best effort à lui seul ?",
     "options": [
-      "Aucune valeur renvoyée",
-      "Aucune instruction autorisée",
-      "Paramètres nécessairement vides",
-      "Méthode privée"
+      "Un débit constant",
+      "Une gigue nulle",
+      "Aucune perte",
+      "Aucun débit ni délai contractuel"
     ],
-    "correct": 0,
-    "explanation": "Une méthode void peut effectuer des actions sans valeur de retour.",
-    "courseSection": "ch2",
-    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
+    "correct": 3,
+    "explanation": "Sans mécanismes supplémentaires, les files et la congestion influencent les performances.",
+    "detail": "Aucun débit ou délai n'est garanti par le seul routage best effort. Le débit, le délai, la gigue (variation du délai) et les pertes sont distincts.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-017",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quelle signature est le point d’entrée conventionnel ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Un flux audio régulier est particulièrement sensible à quoi ?",
     "options": [
-      "public static void main(String[] args)",
-      "private void main()",
-      "public int main(String args)",
-      "static class main()"
+      "Au délai et à sa variation",
+      "Au nombre de RD",
+      "Au label choisi par le PE distant",
+      "À la taille de l'AS seul"
     ],
     "correct": 0,
-    "explanation": "La JVM reconnaît cette forme de main.",
-    "courseSection": "ch2",
-    "detail": "La méthode public static void main(String[] args) est le point d'entrée conventionnel d’un programme ; le tableau args contient les arguments de lancement."
+    "explanation": "Le temps réel doit recevoir les paquets assez régulièrement pour restituer le signal.",
+    "detail": "Le débit, le délai, la gigue (variation du délai) et les pertes sont distincts. La commutation de paquets partage statistiquement les liens : les paquets sont mis en file lorsque la demande dépasse momentanément la capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-018",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quel est l’intérêt d’un getter ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Pourquoi le plus court chemin peut-il être mauvais ?",
     "options": [
-      "Donner accès en lecture à un attribut selon un contrat",
-      "Créer automatiquement une nouvelle instance",
-      "Autoriser toutes les écritures",
-      "Supprimer le champ privé"
+      "Il interdit les routes IP",
+      "Il peut être congestionné",
+      "Il est toujours le plus lent",
+      "Il n'a pas d'interface de sortie"
     ],
-    "correct": 0,
-    "explanation": "Le getter contrôle l’interface de consultation.",
-    "courseSection": "ch2",
-    "detail": "Les attributs sont généralement privés ; un getter expose une lecture, et un setter valide une modification."
+    "correct": 1,
+    "explanation": "Le coût de routage ne reflète pas nécessairement les ressources disponibles.",
+    "detail": "Une autre liaison disponible peut être préférable même si son coût IGP est supérieur. La commutation de circuit réserve des ressources de bout en bout avant l'échange, par exemple des créneaux temporels ; même silencieux, un flux conserve sa capacité.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-019",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "À quoi sert un setter validant une marque ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Un lien a 200 Mbit/s libres, un autre 600 ; une demande vaut 350. Quel lien est admissible ?",
     "options": [
-      "Éviter d’assigner une valeur non conforme",
-      "Rendre l’attribut static",
-      "Transformer la classe en interface",
-      "Remplacer equals"
+      "Le premier",
+      "Aucun",
+      "Le second",
+      "Les deux"
     ],
-    "correct": 0,
-    "explanation": "Le setter centralise les invariants.",
-    "courseSection": "ch2",
-    "detail": "Un setter centralise les contrôles et permet de modifier l’implémentation sans changer ses clients."
+    "correct": 2,
+    "explanation": "350 dépasse 200 mais reste sous 600 ; le coût seul ne suffit pas.",
+    "detail": "La commutation de paquets partage statistiquement les liens : les paquets sont mis en file lorsque la demande dépasse momentanément la capacité. Deux flux de 700 Mbit/s sur une liaison de 1 Gbit/s dépassent de 400 Mbit/s sa capacité ; la file grossit tant que la surcharge continue, puis des paquets peuvent être perdus.",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-020",
-    "chapter": "Classes, packages, méthodes et visibilité",
-    "question": "Quel nom suit la convention Java pour une méthode ?",
+    "chapter": "Commutation, QoS et objectifs ISP",
+    "question": "Quel mécanisme aide à différencier le traitement en file ?",
     "options": [
-      "getNumeroSerie",
-      "GetNumeroSerie",
-      "GET_NUMERO_SERIE",
-      "numero-serie"
+      "Le RD uniquement",
+      "Le nombre de sites VPLS",
+      "L'adresse de loopback seule",
+      "La classification de service"
     ],
-    "correct": 0,
-    "explanation": "Le nom de méthode utilise camelCase.",
-    "courseSection": "ch2",
-    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
+    "correct": 3,
+    "explanation": "Des classes peuvent recevoir différentes priorités de traitement ou politiques de rejet.",
+    "detail": "Deux flux de 700 Mbit/s sur une liaison de 1 Gbit/s dépassent de 400 Mbit/s sa capacité ; la file grossit tant que la surcharge continue, puis des paquets peuvent être perdus. Un opérateur cherche à rentabiliser son infrastructure tout en respectant les engagements de qualité de service (QoS).",
+    "courseSection": "ch2"
   },
   {
     "id": "r307-021",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Lequel est un type primitif ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Un circuit virtuel impose-t-il toujours une réservation ?",
     "options": [
-      "boolean",
-      "String",
-      "Integer",
-      "ArrayList"
+      "Non, il fixe le chemin mais la réservation est distincte",
+      "Oui, une paire de fils est obligatoire",
+      "Oui, une réservation de 1 Gbit/s",
+      "Non, car il ne fixe aucun chemin"
     ],
     "correct": 0,
-    "explanation": "boolean est l’un des huit types primitifs Java.",
-    "courseSection": "ch3",
-    "detail": "Java distingue huit types primitifs (byte, short, int, long, float, double, char, boolean) et les types références (classes, interfaces, tableaux)."
+    "explanation": "Le VC combine chemin établi et transfert de paquets ; il peut fonctionner avec partage statistique.",
+    "detail": "Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance. Un circuit virtuel fixé peut être recalculé après une panne.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-022",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Que vaut new int[3][0] conceptuellement pour les éléments d’une première dimension, si on considère plutôt int[] a=new int[3] ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Quel avantage du VC pour la QoS ?",
     "options": [
-      "Les éléments de a valent 0",
-      "Les éléments de a valent null",
-      "Le tableau a est de taille 0",
-      "Les valeurs sont aléatoires"
+      "Imposer le même chemin à tous les flux",
+      "Choisir un chemin adapté au flux",
+      "Supprimer toute congestion par définition",
+      "Ne jamais stocker de paquet"
     ],
-    "correct": 0,
-    "explanation": "Les composants int sont initialisés à zéro.",
-    "courseSection": "ch3",
-    "detail": "Les éléments d’un tableau d’objets sont initialement null ; ceux d’un tableau d’int sont initialement 0."
+    "correct": 1,
+    "explanation": "Fixer un trajet permet d'éviter certaines zones chargées et d'agir sur le traitement.",
+    "detail": "Des flux entre les mêmes extrémités peuvent être classés différemment et suivre des chemins distincts, afin d'éviter une congestion ou d'appliquer une politique de QoS. Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-023",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Quel est le dernier indice valide d’un tableau t non vide ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Deux flux ayant même source et destination peuvent-ils emprunter des VC différents ?",
     "options": [
-      "t.length-1",
-      "t.length",
-      "t.size()",
-      "1"
+      "Seulement si les adresses changent",
+      "Seulement en Ethernet sans labels",
+      "Oui, selon leur classification",
+      "Non, les adresses imposent une route unique"
     ],
-    "correct": 0,
-    "explanation": "Les indices commencent à 0.",
-    "courseSection": "ch3",
-    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
+    "correct": 2,
+    "explanation": "Une classification peut associer les flux à des chemins distincts.",
+    "detail": "Des flux entre les mêmes extrémités peuvent être classés différemment et suivre des chemins distincts, afin d'éviter une congestion ou d'appliquer une politique de QoS. Un autre VC peut réutiliser 14 dans un autre espace de labels sans ambiguïté.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-024",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Que produit l’accès t[t.length] ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Le label d'un circuit virtuel a quelle portée ?",
     "options": [
-      "ArrayIndexOutOfBoundsException",
-      "La dernière valeur",
-      "null",
-      "Un agrandissement du tableau"
+      "Mondiale comme un préfixe public",
+      "Identique sur tous les sauts",
+      "Toujours égale au port TCP",
+      "Locale dans son espace de labels"
     ],
-    "correct": 0,
-    "explanation": "Cet indice se trouve en dehors du tableau.",
-    "courseSection": "ch3",
-    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
+    "correct": 3,
+    "explanation": "Le label est interprété selon la table du nœud qui le reçoit.",
+    "detail": "Le label n'est pas une adresse globale : il a un sens local sur un équipement (ou espace de labels). Un autre VC peut réutiliser 14 dans un autre espace de labels sans ambiguïté.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-025",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Que vaut 7 / 2 si les deux opérandes sont int ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Un routeur reçoit 14 et sa ligne indique sortie 27 vers R3. Que transmet-il ?",
     "options": [
-      "3",
-      "3.5",
-      "4",
-      "1"
+      "27 vers R3",
+      "14 vers R3",
+      "Les deux labels obligatoirement",
+      "27 vers la source"
     ],
     "correct": 0,
-    "explanation": "La division entière tronque vers zéro.",
-    "courseSection": "ch3",
-    "detail": "Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
+    "explanation": "Le circuit est représenté par une succession de labels localement significatifs.",
+    "detail": "Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance. Le label n'est pas une adresse globale : il a un sens local sur un équipement (ou espace de labels).",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-026",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Que vaut 7 % 2 ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Deux équipements distincts peuvent-ils attribuer chacun le label 14 ?",
     "options": [
-      "1",
-      "3",
-      "3.5",
-      "0"
+      "Uniquement avec le même RD",
+      "Oui",
+      "Non, conflit mondial",
+      "Uniquement s'ils sont CE"
     ],
-    "correct": 0,
-    "explanation": "% renvoie le reste de la division.",
-    "courseSection": "ch3",
-    "detail": "7 = 3 × 2 + 1. L'opérateur % retourne le reste 1, alors que la division entière 7 / 2 retourne le quotient 3. Ce sont deux opérations différentes."
+    "correct": 1,
+    "explanation": "Chaque espace de labels est distinct, donc le même nombre n'est pas ambigu.",
+    "detail": "Le label n'est pas une adresse globale : il a un sens local sur un équipement (ou espace de labels). Le nœud d'entrée classe le paquet, un nœud intermédiaire associe un label entrant à un label sortant et une interface, et le nœud de sortie termine le circuit.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-027",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Après String s = null, que risque s.length() ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Quelle information une table VC associe-t-elle au label entrant ?",
     "options": [
-      "NullPointerException",
-      "IOException",
-      "Une longueur 0",
-      "Une conversion automatique en chaîne vide"
+      "Uniquement une adresse DNS",
+      "Le nom du client exclusivement",
+      "Un traitement, une sortie et éventuellement un label sortant",
+      "Le salaire de l'opérateur"
     ],
-    "correct": 0,
-    "explanation": "Une référence null ne désigne aucun objet.",
-    "courseSection": "ch3",
-    "detail": "La variable s ne contient aucune référence d'objet. Appeler length() exige une instance de String ; Java lève donc NullPointerException. Tester s != null avant l'appel évite ce cas."
+    "correct": 2,
+    "explanation": "La table permet le transfert de paquet sur le segment suivant.",
+    "detail": "Le nœud d'entrée classe le paquet, un nœud intermédiaire associe un label entrant à un label sortant et une interface, et le nœud de sortie termine le circuit. Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-028",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Quelle boucle convient à tous les éléments d’un int[] a sans indice ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Un circuit virtuel est-il obligatoirement bidirectionnel ?",
     "options": [
-      "for (int n : a)",
-      "for (int n : a.length)",
-      "while (a)",
-      "for (a : int n)"
+      "Oui, mêmes labels dans les deux sens",
+      "Oui, sans table retour",
+      "Non, il n'a jamais de retour possible",
+      "Non, les deux directions peuvent avoir des chemins différents"
     ],
-    "correct": 0,
-    "explanation": "La boucle for-each parcourt directement les éléments.",
-    "courseSection": "ch3",
-    "detail": "if/else sélectionne une branche, while répète tant que la condition est vraie, for contrôle généralement un indice, et for-each parcourt les éléments. && et || court-circuitent ; le reste d'une division entière est obtenu par %. Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
+    "correct": 3,
+    "explanation": "Le chemin de transfert d'une direction ne définit pas automatiquement celui du retour.",
+    "detail": "Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance. Des flux entre les mêmes extrémités peuvent être classés différemment et suivre des chemins distincts, afin d'éviter une congestion ou d'appliquer une politique de QoS.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-029",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Pourquoi x != null && x.isBlank() peut éviter une exception ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Que se passe-t-il si un chemin virtuel subit une panne ?",
     "options": [
-      "Le second opérande n’est pas évalué si x est null",
-      "&& transforme null en String",
-      "isBlank n’accède à aucun objet",
-      "Le compilateur alloue x"
+      "Il faut une réparation ou un nouveau chemin",
+      "Le label répare physiquement le lien",
+      "Les paquets traversent le lien coupé",
+      "Le circuit devient Ethernet natif"
     ],
     "correct": 0,
-    "explanation": "&& effectue un court-circuit.",
-    "courseSection": "ch3",
-    "detail": "Avec &&, Java évalue d'abord x != null. Si c'est false, le résultat de toute la condition est déjà false et x.isBlank() n'est pas exécuté. L'opérateur & entre booléens ne court-circuite pas."
+    "explanation": "Le plan de contrôle peut adapter le trajet, mais les labels ne créent pas de capacité physique.",
+    "detail": "Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance. Un autre VC peut réutiliser 14 dans un autre espace de labels sans ambiguïté.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-030",
-    "chapter": "Types, références, tableaux et contrôle",
-    "question": "Si deux variables désignent le même objet et l’une le modifie, l’autre voit-elle la modification ?",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Quel compromis représente le VC ?",
     "options": [
-      "Oui",
-      "Non car affectation clone",
-      "Uniquement pour static",
-      "Seulement pour String immuable"
+      "Réservation permanente sans chemin",
+      "Chemin fixé et partage possible des ressources",
+      "Circuit physique obligatoire et aucune commutation",
+      "Routage aléatoire paquet par paquet"
     ],
-    "correct": 0,
-    "explanation": "Les deux références désignent la même instance.",
-    "courseSection": "ch3",
-    "detail": "Une affectation entre références ne duplique pas l'objet ; les deux variables peuvent désigner la même instance."
+    "correct": 1,
+    "explanation": "L'intérêt est de garder le contrôle du chemin sans nécessairement gaspiller une capacité dédiée.",
+    "detail": "Les ressources ne sont pas forcément réservées : le partage statistique est possible. Le circuit virtuel (VC) combine transfert de paquets et chemin défini à l'avance.",
+    "courseSection": "ch3"
   },
   {
     "id": "r307-031",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Quel membre est un constructeur valide de Parc ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Que signifie MPLS ?",
     "options": [
-      "Parc(String nom) {}",
-      "void Parc(String nom) {}",
-      "int Parc() {}",
-      "constructor Parc() {}"
+      "Multiple Packet Link Security",
+      "Maximum Prefix Lookup System",
+      "Multi-Protocol Label Switching",
+      "Multi-Port LAN Service"
     ],
-    "correct": 0,
-    "explanation": "Un constructeur porte le nom de la classe et n’a pas de type de retour.",
-    "courseSection": "ch4",
-    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
+    "correct": 2,
+    "explanation": "MPLS commute au moyen d'étiquettes ajoutées au paquet.",
+    "detail": "MPLS (Multi-Protocol Label Switching) est couramment décrit comme la couche 2,5 : l'en-tête MPLS est placé après l'en-tête de liaison et avant le paquet transporté. Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-032",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Que fait new Parc() ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Où est placé le label MPLS sur un paquet IPv4 sur Ethernet ?",
     "options": [
-      "Crée une instance et appelle un constructeur",
-      "Déclare seulement un type",
-      "Appelle une méthode static",
-      "Détruit un parc"
+      "Après les données applicatives",
+      "Dans l'adresse MAC source",
+      "À la place du TTL IP uniquement",
+      "Entre en-tête Ethernet et en-tête IP"
     ],
-    "correct": 0,
-    "explanation": "new alloue et initialise l’objet.",
-    "courseSection": "ch4",
-    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
+    "correct": 3,
+    "explanation": "L'étiquette s'insère sous IP et au-dessus de la couche liaison.",
+    "detail": "MPLS (Multi-Protocol Label Switching) est couramment décrit comme la couche 2,5 : l'en-tête MPLS est placé après l'en-tête de liaison et avant le paquet transporté. Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-033",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Quand Java ajoute-t-il le constructeur sans argument implicite ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Quel équipement ajoute le premier label à l'entrée d'un domaine ?",
     "options": [
-      "Si aucun constructeur n’est déclaré",
-      "Toujours",
-      "Seulement si la classe est abstraite",
-      "Seulement si main existe"
+      "LER ingress",
+      "CE nécessairement",
+      "Serveur DNS",
+      "LSR egress uniquement"
     ],
     "correct": 0,
-    "explanation": "Déclarer un constructeur supprime le constructeur par défaut implicite.",
-    "courseSection": "ch4",
-    "detail": "Java fournit un constructeur sans paramètre implicite uniquement si aucun constructeur n’est écrit."
+    "explanation": "Le routeur de bordure classe le paquet et le place sur le LSP.",
+    "detail": "MPLS (Multi-Protocol Label Switching) est couramment décrit comme la couche 2,5 : l'en-tête MPLS est placé après l'en-tête de liaison et avant le paquet transporté. Un LSR commute par labels, un LER ingress les ajoute et un LER egress termine le LSP.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-034",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Dans this.nom = nom, que désigne this.nom ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Que désigne le LSP ?",
     "options": [
-      "L’attribut de l’objet courant",
-      "Le paramètre local",
-      "Une variable statique",
-      "Un package"
+      "Un numéro de VRF",
+      "Un chemin commuté par labels",
+      "Un préfixe BGP universel",
+      "Un type de connecteur"
     ],
-    "correct": 0,
-    "explanation": "this distingue le champ du paramètre.",
-    "courseSection": "ch4",
-    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
+    "correct": 1,
+    "explanation": "Il représente le trajet établi de l'ingress à l'egress.",
+    "detail": "Un LSR commute par labels, un LER ingress les ajoute et un LER egress termine le LSP. Le LSP est un chemin orienté ; le retour peut suivre un autre chemin.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-035",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Que fait this(\"RT\") au début d’un constructeur ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Que signifie FEC ?",
     "options": [
-      "Appelle un autre constructeur de la même classe",
-      "Crée une autre instance indépendante",
-      "Appelle le parent",
-      "Change le package"
+      "Une interface physique exclusive",
+      "Une clé de chiffrement",
+      "Classe de paquets traités de manière équivalente",
+      "Un label identique partout"
     ],
-    "correct": 0,
-    "explanation": "this(...) délègue à un autre constructeur.",
-    "courseSection": "ch4",
-    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
+    "correct": 2,
+    "explanation": "Une même FEC peut regrouper plusieurs paquets avec le même préfixe et traitement.",
+    "detail": "Une FEC regroupe des paquets traités de manière identique (préfixe, classe de QoS selon la configuration). Le LSP est un chemin orienté ; le retour peut suivre un autre chemin.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-036",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Où est conservé un champ static compteur ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Combien d'octets occupe une entrée de pile MPLS ?",
     "options": [
-      "Au niveau de la classe",
-      "Dans chaque objet séparément",
-      "Dans chaque variable locale",
-      "Dans chaque package"
+      "2",
+      "8",
+      "20",
+      "4"
     ],
-    "correct": 0,
-    "explanation": "Le champ appartient à la classe.",
-    "courseSection": "ch4",
-    "detail": "Un attribut d’instance existe séparément dans chaque objet. Un attribut static appartient à la classe et est partagé entre ses instances."
+    "correct": 3,
+    "explanation": "20+3+1+8 = 32 bits, soit 4 octets.",
+    "detail": "Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8. MPLS (Multi-Protocol Label Switching) est couramment décrit comme la couche 2,5 : l'en-tête MPLS est placé après l'en-tête de liaison et avant le paquet transporté.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-037",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Une méthode static peut-elle utiliser directement this ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Quel champ indique le fond de pile ?",
     "options": [
-      "Non",
-      "Oui si public",
-      "Oui si elle est main",
-      "Oui si final"
+      "S",
+      "TC",
+      "TTL",
+      "RD"
     ],
     "correct": 0,
-    "explanation": "Elle ne s’exécute pas sur un objet courant.",
-    "courseSection": "ch4",
-    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
+    "explanation": "S à 1 désigne l'entrée du fond ; les entrées supérieures ont S à 0.",
+    "detail": "Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8. Le label de sommet commande le traitement ; S vaut 1 sur le label du fond, 0 sur les autres.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-038",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Deux objets ont chacun un champ non static n initialisé à 0. Si a.n++, que vaut b.n ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Quel champ MPLS peut servir à la classe de trafic ?",
     "options": [
-      "0",
-      "1",
-      "2",
-      "null"
+      "RT",
+      "TC",
+      "S",
+      "RD"
     ],
-    "correct": 0,
-    "explanation": "Les deux champs d’instance sont distincts.",
-    "courseSection": "ch4",
-    "detail": "nombre vaut 2 et il est partagé. Chaque parc possède sa propre liste, donc deux listes. Si machines était static, les deux instances partageraient une liste unique : ce serait une erreur de modélisation."
+    "correct": 1,
+    "explanation": "Les 3 bits TC portent une indication de traitement du trafic.",
+    "detail": "MPLS (Multi-Protocol Label Switching) est couramment décrit comme la couche 2,5 : l'en-tête MPLS est placé après l'en-tête de liaison et avant le paquet transporté. Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-039",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Que signifie final List<String> l = new ArrayList<>() ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "[21,410], swap 21→31. Nouvelle pile ?",
     "options": [
-      "La référence ne peut être réaffectée, mais la liste peut être modifiée",
-      "La liste ne peut contenir aucune valeur",
-      "La liste est statique",
-      "Tout ajout provoque une erreur"
+      "[410,31]",
+      "[31]",
+      "[31,410]",
+      "[21,31]"
     ],
-    "correct": 0,
-    "explanation": "final ne rend pas automatiquement l’objet immuable.",
-    "courseSection": "ch4",
-    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
+    "correct": 2,
+    "explanation": "Le swap ne modifie que le sommet de la pile.",
+    "detail": "Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8. Le label de sommet commande le traitement ; S vaut 1 sur le label du fond, 0 sur les autres.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-040",
-    "chapter": "Constructeurs, this, static et final",
-    "question": "Quelles sont les conséquences de deux constructeurs Parc() et Parc(String) ?",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Combien d'octets supplémentaires pour trois labels ?",
     "options": [
-      "Ils constituent une surcharge",
-      "Ils constituent une redéfinition",
-      "Ils sont interdits",
-      "Le premier doit être static"
+      "3",
+      "9",
+      "32",
+      "12"
     ],
-    "correct": 0,
-    "explanation": "Les signatures diffèrent par les paramètres.",
-    "courseSection": "ch4",
-    "detail": "Ces deux constructeurs ont le même nom mais des listes de paramètres différentes. Le compilateur choisit le constructeur correspondant aux arguments de new Parc(...), ce qui est une surcharge et non une redéfinition."
+    "correct": 3,
+    "explanation": "Chaque label occupe une entrée de quatre octets ; trois entrées font douze.",
+    "detail": "Chaque entrée de pile MPLS fait 32 bits : label 20, TC 3, S (bottom of stack) 1 et TTL 8. Le label de sommet commande le traitement ; S vaut 1 sur le label du fond, 0 sur les autres.",
+    "courseSection": "ch4"
   },
   {
     "id": "r307-041",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Quel mot-clé permet à Switch d’hériter de Materiel ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : 132.12.17.129, règle 132.12.17.0/25→561 et défaut→1111. Quel label ?",
     "options": [
-      "extends",
-      "implements",
-      "import",
-      "superclass"
+      "1111",
+      "561",
+      "90",
+      "77"
     ],
     "correct": 0,
-    "explanation": "extends définit une superclasse.",
-    "courseSection": "ch5",
-    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
+    "explanation": "Le /25 couvre .0 à .127 ; .129 ne correspond pas, donc règle par défaut.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-042",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Combien de superclasses directes une classe Java peut-elle étendre ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : 132.12.17.126, règle 132.12.17.0/25→561. Quel label ?",
     "options": [
-      "Une au maximum",
-      "Deux",
-      "Autant que nécessaire",
-      "Aucune"
+      "77",
+      "561",
+      "1111",
+      "234"
     ],
-    "correct": 0,
-    "explanation": "Java utilise l’héritage simple de classes.",
-    "courseSection": "ch5",
-    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions. Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
+    "correct": 1,
+    "explanation": ".126 appartient à la première moitié du /24, donc au /25 donné.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-043",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Quel appel initialise la partie parent dans un constructeur enfant ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : 129.175.23.72 TOS=184 ; règle TOS 184→90 et générale→77. Quel label ?",
     "options": [
-      "super(...)",
-      "this.parent(...)",
-      "new super()",
-      "extends(...)"
+      "1111",
+      "89",
+      "90",
+      "77"
     ],
-    "correct": 0,
-    "explanation": "super appelle un constructeur de la superclasse.",
-    "courseSection": "ch5",
-    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
+    "correct": 2,
+    "explanation": "Le paquet satisfait le /25 et le TOS spécifique, qui prime sur la règle générale.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-044",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Peut-on instancier directement une classe déclarée abstract ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : 129.175.23.11 TOS=189 ; règle TOS 184→90 et générale→77. Quel label ?",
     "options": [
-      "Non",
-      "Oui avec new",
-      "Seulement avec static",
-      "Oui sans constructeur"
+      "90",
+      "561",
+      "1111",
+      "77"
     ],
-    "correct": 0,
-    "explanation": "Une classe abstraite est destinée à être spécialisée.",
-    "courseSection": "ch5",
-    "detail": "Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
+    "correct": 3,
+    "explanation": "Le TOS ne correspond pas à 184 ; la ligne générale du /25 reste applicable.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-045",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Quel cas correspond à une redéfinition ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : entrée 456 ; action swap 561. Sortie ?",
     "options": [
-      "Une méthode enfant avec signature compatible et même nom",
-      "Deux méthodes avec uniquement des retours différents",
-      "Une classe contenant un attribut parent",
-      "Un autre package du même nom"
+      "[561]",
+      "[456,561]",
+      "[456]",
+      "IP sans label"
     ],
     "correct": 0,
-    "explanation": "La redéfinition remplace un comportement hérité.",
-    "courseSection": "ch5",
-    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent. La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
+    "explanation": "Le swap remplace exactement le label de sommet.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-046",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Quel cas correspond à une surcharge ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : entrée 1087 ; swap 786 puis push 555. Sortie (sommet à gauche) ?",
     "options": [
-      "afficher() et afficher(int n)",
-      "Deux afficher() ne différant que par leur type de retour",
-      "Deux champs afficher",
-      "Une méthode abstract non implémentée"
+      "[555]",
+      "[555,786]",
+      "[786,555]",
+      "[1087,555]"
     ],
-    "correct": 0,
-    "explanation": "Les listes de paramètres diffèrent.",
-    "courseSection": "ch5",
-    "detail": "La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
+    "correct": 1,
+    "explanation": "Le sommet 1087 devient 786, puis 555 est ajouté devant lui.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-047",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Materiel m = new Switch(...); m.description() appelle quelle version si elle est redéfinie ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "TD ex. 2 : entrée 989 ; swap 234 puis push 555. Sortie ?",
     "options": [
-      "Celle de Switch",
-      "Toujours celle de Materiel",
-      "Les deux systématiquement",
-      "Aucune à cause du type déclaré"
+      "[989,234]",
+      "[234]",
+      "[555,234]",
+      "[234,555]"
     ],
-    "correct": 0,
-    "explanation": "La liaison dynamique utilise le type réel.",
-    "courseSection": "ch5",
-    "detail": "Le polymorphisme dynamique sélectionne une méthode d’instance redéfinie selon le type véritable de l'objet. Une référence Materiel peut contenir un Switch ; l’inverse nécessite une conversion vérifiée."
+    "correct": 2,
+    "explanation": "Le push conserve le label issu du swap en dessous du nouveau sommet.",
+    "detail": "Dans le TD, vérifier d'abord si le paquet porte un label. Sans étiquette, comparer le préfixe et le TOS éventuel ; avec une étiquette, appliquer l'opération à son sommet. Pour un swap suivi d'un push, le nouveau label poussé devient le sommet. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-048",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Que contrôle le type déclaré de m ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "Dans la FLIB du cours, 30.0.5.0/24→pop et 30.0.0.0/16→37. IP 30.0.5.9 sans label ?",
     "options": [
-      "Les méthodes que le compilateur autorise à appeler",
-      "Le comportement des méthodes redéfinies à lui seul",
-      "Le type de fichier JSON",
-      "L’adresse mémoire réelle"
+      "Push 37 par /16",
+      "Push les deux labels",
+      "Rejet car deux règles",
+      "Sortie sans ajout de label par /24"
     ],
-    "correct": 0,
-    "explanation": "Le compilateur utilise le type statique pour l’accès aux membres.",
-    "courseSection": "ch5",
-    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
+    "correct": 3,
+    "explanation": "Le /24 est plus spécifique que le /16, donc il est sélectionné.",
+    "detail": "Table exemple R2 : label 24 / 30.0.0.0/16 / sortie 37 / e1 vers R3 ; label 25 / 30.0.5.0/24 / sortie pop / e2 vers R5 ; label 26 / 50.0.0.0/16 / sortie 39 / e1 vers R3. Pour un paquet MPLS, sélectionner la ligne correspondant au label entrant et traiter le sommet sans rechercher à nouveau l'adresse IP dans le cœur.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-049",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "Quel opérateur teste la compatibilité avec un type ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "Avec la même FLIB, paquet étiqueté 24→37 et destination 30.0.5.9. Que faire ?",
     "options": [
-      "instanceof",
-      "typeof",
-      "extends",
-      "== null"
+      "Swap 24 en 37",
+      "Choisir /24 et pop",
+      "Changer l'IP de destination",
+      "Push 25"
     ],
     "correct": 0,
-    "explanation": "instanceof vérifie l’appartenance à un type et ses sous-types.",
-    "courseSection": "ch5",
-    "detail": "Le type déclaré détermine quelles méthodes sont accessibles au compilateur. instanceof vérifie la compatibilité avec un type ; getClass() fournit la classe concrète exacte."
+    "explanation": "La recherche porte sur le label entrant, pas sur le préfixe IP quand MPLS est présent.",
+    "detail": "Pour un paquet MPLS, sélectionner la ligne correspondant au label entrant et traiter le sommet sans rechercher à nouveau l'adresse IP dans le cœur. Un paquet déjà étiqueté 24 sort en 37, même si sa destination IP appartient à une autre ligne.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-050",
-    "chapter": "Héritage, abstraction et polymorphisme",
-    "question": "À quoi sert @Override ?",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "Que retire PHP dans [21,410] ?",
     "options": [
-      "Vérifier que la méthode redéfinit un membre compatible",
-      "Rendre la méthode static",
-      "Autoriser plusieurs superclasses",
-      "Transformer une méthode en constructeur"
+      "L'en-tête IP",
+      "21 uniquement",
+      "410 uniquement",
+      "Les deux"
     ],
-    "correct": 0,
-    "explanation": "Le compilateur signale une annotation incorrecte.",
-    "courseSection": "ch5",
-    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
+    "correct": 1,
+    "explanation": "Le pop avant-dernier saut termine seulement le tunnel de transport.",
+    "detail": "Pour un paquet MPLS, sélectionner la ligne correspondant au label entrant et traiter le sommet sans rechercher à nouveau l'adresse IP dans le cœur. PHP (Penultimate Hop Popping) : l'avant-dernier routeur enlève le label de transport lorsque l'egress annonce implicit-null ; celui-ci n'a plus à consulter une table MPLS pour ce label.",
+    "courseSection": "ch5"
   },
   {
     "id": "r307-051",
-    "chapter": "Interfaces et généricité",
-    "question": "Quel mot-clé associe une classe à une interface ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "Quel est le rôle de LDP ?",
     "options": [
-      "implements",
-      "extends uniquement",
-      "import",
-      "instanceof"
+      "Importer les RT",
+      "Apprendre les MAC",
+      "Distribuer les associations FEC–labels",
+      "Calculer les coûts OSPF"
     ],
-    "correct": 0,
-    "explanation": "Une classe implémente le contrat d’une interface.",
-    "courseSection": "ch6",
-    "detail": "Une interface définit un contrat de méthodes. Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
+    "correct": 2,
+    "explanation": "LDP échange les labels attendus par les voisins pour les FEC.",
+    "detail": "LDP distribue les associations FEC–label local. Le routeur choisit son label entrant (celui qu'il annonce en amont), puis retient comme label sortant celui annoncé par le prochain saut IGP pour cette FEC, pas le plus petit numéro ni le premier reçu.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-052",
-    "chapter": "Interfaces et généricité",
-    "question": "Une classe peut-elle implémenter plusieurs interfaces ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "D'où vient le next hop utilisé pour sélectionner un mapping LDP ?",
     "options": [
-      "Oui",
-      "Non",
-      "Seulement si static",
-      "Seulement si elle n’a pas de méthode"
+      "Du plus petit label reçu",
+      "Du RT de la VRF",
+      "De l'ordre d'arrivée des mappings",
+      "De la table de routage IP"
     ],
-    "correct": 0,
-    "explanation": "Java autorise plusieurs interfaces.",
-    "courseSection": "ch6",
-    "detail": "Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
+    "correct": 3,
+    "explanation": "La route IP indique le voisin et l'interface à utiliser pour une FEC.",
+    "detail": "Méthode TD : recopier chaque préfixe et son next hop de la RIB ; attribuer un label local libre ; chercher le mapping LDP venant précisément de ce voisin ; recopier le label sortant et l'interface. Le routeur choisit son label entrant (celui qu'il annonce en amont), puis retient comme label sortant celui annoncé par le prochain saut IGP pour cette FEC, pas le plus petit numéro ni le premier reçu.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-053",
-    "chapter": "Interfaces et généricité",
-    "question": "Quel avantage donne une interface Connectable ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "TD ex. 6 : préfixe 132.4.5.0/23 via 15.1.3.194, mappings 56 (.227) et 144 (.194). Label sortant ?",
     "options": [
-      "Différents types peuvent offrir le même comportement",
-      "Toutes les classes partagent obligatoirement un même attribut",
-      "Elle crée les instances automatiquement",
-      "Elle rend le programme non typé"
+      "144",
+      "56",
+      "Les deux empilés",
+      "Aucun"
     ],
     "correct": 0,
-    "explanation": "Le contrat permet une manipulation polymorphe.",
-    "courseSection": "ch6",
-    "detail": "Le contrat Connectable définit les opérations. Chaque classe implémente son comportement propre."
+    "explanation": "Le mapping 144 provient du next hop IGP indiqué, contrairement à 56.",
+    "detail": "Dans le TD, recopier le next hop et l'interface de la RIB, puis sélectionner le mapping LDP de ce voisin pour la FEC exacte. Le label local est choisi par ce routeur ; le label sortant est choisi par son voisin. Un mapping reçu sans route correspondante ne suffit pas à construire la ligne. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-054",
-    "chapter": "Interfaces et généricité",
-    "question": "Les champs d’une interface sont implicitement quoi ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "TD ex. 6 : 129.175.0.0/16 via .194 ; 321 de .2, 675 de .194. Label sortant ?",
     "options": [
-      "public static final",
-      "private mutable",
-      "protected non static",
-      "abstract volatile"
+      "0",
+      "675",
+      "321",
+      "996"
     ],
-    "correct": 0,
-    "explanation": "Ils représentent des constantes.",
-    "courseSection": "ch6",
-    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
+    "correct": 1,
+    "explanation": "Le prochain saut est .194 ; seule son annonce décrit le label qu'il attend.",
+    "detail": "Dans le TD, recopier le next hop et l'interface de la RIB, puis sélectionner le mapping LDP de ce voisin pour la FEC exacte. Le label local est choisi par ce routeur ; le label sortant est choisi par son voisin. Un mapping reçu sans route correspondante ne suffit pas à construire la ligne. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-055",
-    "chapter": "Interfaces et généricité",
-    "question": "Quelle déclaration est valide pour une liste d’entiers ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "TD ex. 6 : 134.1.3.0/24 via 15.1.3.2 eth2, mapping 20 de .2. Sortie ?",
     "options": [
-      "List<Integer>",
-      "List<int>",
-      "List<integer>",
-      "List<boolean>"
+      "144, eth1",
+      "pop, eth2",
+      "20, eth2",
+      "20, eth0"
     ],
-    "correct": 0,
-    "explanation": "Les arguments génériques sont des types références.",
-    "courseSection": "ch6",
-    "detail": "Les arguments génériques sont des types références : List<Integer> plutôt que List<int>. L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
+    "correct": 2,
+    "explanation": "La route fournit l'interface eth2 et le mapping du voisin fournit 20.",
+    "detail": "Dans le TD, recopier le next hop et l'interface de la RIB, puis sélectionner le mapping LDP de ce voisin pour la FEC exacte. Le label local est choisi par ce routeur ; le label sortant est choisi par son voisin. Un mapping reçu sans route correspondante ne suffit pas à construire la ligne. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-056",
-    "chapter": "Interfaces et généricité",
-    "question": "À quoi correspond T dans class Boite<T> ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "TD ex. 6 : 131.3.4.128/25 via .2 eth2, mapping 22 de .2. Sortie ?",
     "options": [
-      "Un paramètre de type",
-      "Une variable d’instance nommée T",
-      "Un constructeur",
-      "Un package"
+      "20, eth2",
+      "22, eth1",
+      "56, eth0",
+      "22, eth2"
     ],
-    "correct": 0,
-    "explanation": "T représente un type fourni par l’utilisateur de la classe.",
-    "courseSection": "ch6",
-    "detail": "T est un paramètre générique : Boite<String> et Boite<Integer> utilisent la même définition de classe avec des types différents. Le compilateur peut vérifier les types avant l'exécution."
+    "correct": 3,
+    "explanation": "Il faut faire correspondre à la fois le préfixe et le voisin de la route.",
+    "detail": "Dans le TD, recopier le next hop et l'interface de la RIB, puis sélectionner le mapping LDP de ce voisin pour la FEC exacte. Le label local est choisi par ce routeur ; le label sortant est choisi par son voisin. Un mapping reçu sans route correspondante ne suffit pas à construire la ligne. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-057",
-    "chapter": "Interfaces et généricité",
-    "question": "Quel avantage des génériques ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "TD ex. 6 : un mapping 1234 annonce 111.1.1.192/26 absent de la RIB. Peut-on créer automatiquement une ligne spécifique de transfert ?",
     "options": [
-      "Contrôles de type à la compilation",
-      "Suppression de tous les contrôles d’exécution",
-      "Augmentation systématique de la mémoire",
-      "Héritage multiple de classes"
+      "Non, une route par défaut n'est pas cette FEC spécifique",
+      "Oui, toute annonce LDP crée une route IP",
+      "Oui, utiliser le plus grand label",
+      "Oui, traiter comme réseau connecté"
     ],
     "correct": 0,
-    "explanation": "Ils évitent des conversions et ajouts incompatibles.",
-    "courseSection": "ch6",
-    "detail": "Les génériques assurent des contrôles à la compilation, évitant les conversions risquées."
+    "explanation": "Le mapping ne remplace pas l'information de routage pour ce préfixe.",
+    "detail": "Dans le TD, recopier le next hop et l'interface de la RIB, puis sélectionner le mapping LDP de ce voisin pour la FEC exacte. Le label local est choisi par ce routeur ; le label sortant est choisi par son voisin. Un mapping reçu sans route correspondante ne suffit pas à construire la ligne. Voir le tableau corrigé du chapitre.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-058",
-    "chapter": "Interfaces et généricité",
-    "question": "List<Switch> est-elle automatiquement List<Materiel> ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "Qui choisit le label local entrant d'un LSR ?",
     "options": [
-      "Non",
-      "Oui toujours",
-      "Oui si Materiel est abstract",
-      "Uniquement si elles sont static"
+      "Le serveur DNS",
+      "Le LSR lui-même",
+      "Le routeur amont",
+      "Le CE obligatoirement"
     ],
-    "correct": 0,
-    "explanation": "Les génériques Java sont invariants.",
-    "courseSection": "ch6",
-    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas. Une List<Switch> n’est pas une List<Materiel>, car on pourrait autrement y ajouter un autre matériel incompatible."
+    "correct": 1,
+    "explanation": "Le récepteur annonce à ses voisins le numéro qu'il accepte pour la FEC.",
+    "detail": "Le routeur choisit son label entrant (celui qu'il annonce en amont), puis retient comme label sortant celui annoncé par le prochain saut IGP pour cette FEC, pas le plus petit numéro ni le premier reçu. Méthode TD : recopier chaque préfixe et son next hop de la RIB ; attribuer un label local libre ; chercher le mapping LDP venant précisément de ce voisin ; recopier le label sortant et l'interface.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-059",
-    "chapter": "Interfaces et généricité",
-    "question": "Que permet l’autoboxing ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "R3 annonce pop à R2 ; R2 annonce 56 à R1. Quel label R1 pousse-t-il ?",
     "options": [
-      "Convertir automatiquement un primitif en wrapper comme Integer",
-      "Convertir String en int toujours",
-      "Cloner une List",
-      "Créer un tableau sans taille"
+      "3",
+      "Le numéro IP de R3",
+      "56",
+      "pop"
     ],
-    "correct": 0,
-    "explanation": "Le compilateur effectue certaines conversions primitif-wrapper.",
-    "courseSection": "ch6",
-    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
+    "correct": 2,
+    "explanation": "R1 suit le label que R2 a annoncé, pas celui de l'egress plus éloigné.",
+    "detail": "Le routeur choisit son label entrant (celui qu'il annonce en amont), puis retient comme label sortant celui annoncé par le prochain saut IGP pour cette FEC, pas le plus petit numéro ni le premier reçu. Méthode TD : recopier chaque préfixe et son next hop de la RIB ; attribuer un label local libre ; chercher le mapping LDP venant précisément de ce voisin ; recopier le label sortant et l'interface.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-060",
-    "chapter": "Interfaces et généricité",
-    "question": "Une interface Java moderne peut-elle posséder une méthode default ?",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "Quel événement peut changer le label sortant d'une FEC ?",
     "options": [
-      "Oui",
-      "Non jamais",
-      "Uniquement si le type est Serializable",
-      "Seulement si elle hérite d’une classe"
+      "La seule modification du RD d'un autre client",
+      "Le changement de MAC d'un serveur non lié",
+      "L'arrivée d'un mapping ignoré sans changement de route",
+      "Un changement du next hop IGP"
     ],
-    "correct": 0,
-    "explanation": "Les interfaces peuvent fournir une implémentation par défaut.",
-    "courseSection": "ch6",
-    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
+    "correct": 3,
+    "explanation": "Si le voisin réellement utilisé change, la sélection du binding sortant change aussi.",
+    "detail": "Méthode TD : recopier chaque préfixe et son next hop de la RIB ; attribuer un label local libre ; chercher le mapping LDP venant précisément de ce voisin ; recopier le label sortant et l'interface. Le routeur choisit son label entrant (celui qu'il annonce en amont), puis retient comme label sortant celui annoncé par le prochain saut IGP pour cette FEC, pas le plus petit numéro ni le premier reçu.",
+    "courseSection": "ch6"
   },
   {
     "id": "r307-061",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle classe de chaîne est immuable ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Que signifie TE ?",
     "options": [
-      "String",
-      "StringBuilder",
-      "ArrayList",
-      "HashMap"
+      "Ingénierie de trafic : répartir les flux selon ressources et performances",
+      "Transformation Ethernet",
+      "Transmission exclusive",
+      "Transit encrypté"
     ],
     "correct": 0,
-    "explanation": "Une opération sur String produit une nouvelle valeur.",
-    "courseSection": "ch7",
-    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+    "explanation": "Le TE adapte le cheminement afin d'utiliser le réseau efficacement sous contraintes.",
+    "detail": "Le TE consiste à répartir les flux en fonction de la congestion, de la topologie et des objectifs opérateur. SPF minimise la somme des coûts IGP ; il ne tient pas automatiquement compte de la capacité réservable instantanée.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-062",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle classe convient pour des concaténations répétées ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Que minimise SPF classique ?",
     "options": [
-      "StringBuilder",
-      "String uniquement",
-      "HashSet",
-      "ResultSet"
+      "La réservation totale de tous les VPN",
+      "La somme des coûts des liens",
+      "Le nombre de RD",
+      "La somme des labels"
     ],
-    "correct": 0,
-    "explanation": "StringBuilder est modifiable.",
-    "courseSection": "ch7",
-    "detail": "StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+    "correct": 1,
+    "explanation": "Le coût est la métrique utilisée dans le graphe ; il ne signifie pas automatiquement débit disponible.",
+    "detail": "SPF minimise la somme des coûts IGP ; il ne tient pas automatiquement compte de la capacité réservable instantanée. CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-063",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle méthode compare le contenu de deux String ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Que fait CSPF avant de lancer SPF ?",
     "options": [
-      "equals",
-      "== dans tous les cas",
-      "compareRef",
-      "instanceof"
+      "Supprime les préfixes des CE",
+      "Choisit le plus grand label",
+      "Élimine les liens qui violent les contraintes",
+      "Additionne toutes les capacités du réseau"
     ],
-    "correct": 0,
-    "explanation": "equals compare leur contenu.",
-    "courseSection": "ch7",
-    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
+    "correct": 2,
+    "explanation": "Le plus court trajet doit être recherché dans un graphe admissible.",
+    "detail": "CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant. Le débit maximal admissible d'un chemin est borné par le lien le plus contraignant, et non par la somme des capacités.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-064",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle structure permet des éléments ordonnés accessibles par indice et une taille dynamique ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Chemin A–B–D, résiduels 0,4 et 1 Gbit/s. Débit admissible maximal ?",
     "options": [
-      "ArrayList",
-      "HashSet",
-      "HashMap",
-      "int[]"
+      "1,4 Gbit/s",
+      "1 Gbit/s",
+      "0,6 Gbit/s",
+      "0,4 Gbit/s"
     ],
-    "correct": 0,
-    "explanation": "ArrayList est une liste dynamique.",
-    "courseSection": "ch7",
-    "detail": "ArrayList → Liste extensible et ordonnée → add, get, set, remove, size"
+    "correct": 3,
+    "explanation": "Tous les liens du chemin doivent transporter la demande ; le goulot fixe la limite.",
+    "detail": "Le débit maximal admissible d'un chemin est borné par le lien le plus contraignant, et non par la somme des capacités. CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-065",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle structure convient pour des éléments uniques ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Une demande 0,6 Gbit/s utilise deux liens à 1 et 0,8 Gbit/s. Résiduels ?",
     "options": [
-      "HashSet",
-      "ArrayList",
-      "LinkedList",
-      "StringBuilder"
+      "0,4 et 0,2",
+      "0,2 et 0,4",
+      "1 et 0,8",
+      "0 et 0"
     ],
     "correct": 0,
-    "explanation": "Set représente un ensemble.",
-    "courseSection": "ch7",
-    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
+    "explanation": "Soustraire 0,6 à chaque compteur, pas seulement au premier lien.",
+    "detail": "Après chaque placement, soustraire la demande sur chaque lien orienté utilisé. CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-066",
-    "chapter": "Collections, String et recherche",
-    "question": "Quelle structure associe numéro de série à matériel ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Quel contenu caractérise la TED ?",
     "options": [
-      "Map",
-      "Set uniquement",
-      "String",
-      "Scanner"
+      "Mots de passe des opérateurs",
+      "Topologie, coûts et ressources réservables",
+      "MAC des CE uniquement",
+      "RD des VRF uniquement"
     ],
-    "correct": 0,
-    "explanation": "Une Map associe des clés à des valeurs.",
-    "courseSection": "ch7",
-    "detail": "Utiliser Map<String,Materiel> avec numéro de série pour clé. put peut écraser une valeur : tester containsKey ou utiliser putIfAbsent. Pour l’affichage ordonné, choisir éventuellement une structure conservant l’ordre d’insertion."
+    "correct": 1,
+    "explanation": "La base TE décrit les liens utiles au calcul contraint.",
+    "detail": "Exemple : A→B→D coûts 1+1, capacités 0,4 puis 1 Gbit/s ; A→C→D coûts 2+2, capacités 1 puis 0,8. Le TE consiste à répartir les flux en fonction de la congestion, de la topologie et des objectifs opérateur.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-067",
-    "chapter": "Collections, String et recherche",
-    "question": "Que fait map.put(k,v) si k existe déjà ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Chemin A coût 2 résiduel 100 ; B coût 4 résiduel 500 ; besoin 300 Mbit/s. Choix CSPF ?",
     "options": [
-      "Remplace la valeur associée",
-      "Ajoute une seconde entrée avec même clé",
-      "Lève toujours une exception",
-      "Supprime la clé"
+      "A et B forcément",
+      "Aucun",
+      "B",
+      "A"
     ],
-    "correct": 0,
-    "explanation": "Une Map ne contient qu’une valeur par clé.",
-    "courseSection": "ch7",
-    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
+    "correct": 2,
+    "explanation": "A est élagué ; B reste admissible malgré coût supérieur.",
+    "detail": "CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant. Le débit maximal admissible d'un chemin est borné par le lien le plus contraignant, et non par la somme des capacités.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-068",
-    "chapter": "Collections, String et recherche",
-    "question": "Que renvoie list.size() ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Deux demandes 0,7 puis 0,4 doivent utiliser un lien de 1 Gbit/s. Résultat ?",
     "options": [
-      "Le nombre d’éléments",
-      "La capacité maximale",
-      "Le dernier indice",
-      "La taille en octets"
+      "Les deux tiennent",
+      "La deuxième prend 0,7",
+      "Le résiduel devient 0,6 après les deux",
+      "La deuxième ne tient pas sur ce lien"
     ],
-    "correct": 0,
-    "explanation": "size mesure les éléments présents.",
-    "courseSection": "ch7",
-    "detail": "size() indique le nombre d'éléments actuellement contenus dans la liste. Une liste de trois objets a size() == 3 et ses indices accessibles sont 0, 1 et 2."
+    "correct": 3,
+    "explanation": "Après première demande il reste 0,3 ; 0,4 excède cette valeur.",
+    "detail": "Après chaque placement, soustraire la demande sur chaque lien orienté utilisé. Exemple : A→B→D coûts 1+1, capacités 0,4 puis 1 Gbit/s ; A→C→D coûts 2+2, capacités 1 puis 0,8.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-069",
-    "chapter": "Collections, String et recherche",
-    "question": "Que renvoie set.add(x) si x est déjà dans un HashSet selon equals/hashCode ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Que faire si aucun chemin ne subsiste après l'élagage ?",
     "options": [
-      "false",
-      "true en ajoutant un doublon",
-      "null",
-      "La taille du Set"
+      "Déclarer la demande non plaçable dans ces conditions",
+      "Choisir quand même le chemin le plus court",
+      "Augmenter automatiquement la capacité physique",
+      "Ignorer le débit de la demande"
     ],
     "correct": 0,
-    "explanation": "Le set ne rajoute pas un élément déjà présent.",
-    "courseSection": "ch7",
-    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
+    "explanation": "CSPF ne doit pas créer un chemin qui viole la contrainte.",
+    "detail": "Si aucun chemin ne subsiste, la demande n'est pas réalisable sans changement. CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-070",
-    "chapter": "Collections, String et recherche",
-    "question": "Quel choix facilite une recherche par clé unique ?",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Pourquoi traiter les LSP successivement ?",
     "options": [
-      "HashMap",
-      "Parcours complet de StringBuilder",
-      "Tableau de taille 1",
-      "LinkedList sans index métier"
+      "Les RT disparaissent après le premier",
+      "Chaque réservation change le résiduel pour les suivants",
+      "Les coûts deviennent des labels",
+      "Chaque LSP doit avoir le même débit"
     ],
-    "correct": 0,
-    "explanation": "Le hachage permet généralement un accès direct efficace.",
-    "courseSection": "ch7",
-    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
+    "correct": 1,
+    "explanation": "Le graphe disponible évolue quand les réservations sont attribuées.",
+    "detail": "CSPF (Constrained SPF) élague le graphe TED (Traffic Engineering Database) en éliminant les liens ne satisfaisant pas les contraintes, puis choisit le chemin de coût minimal sur le graphe restant. Pour construire plusieurs LSP, traiter les priorités dans l'ordre de l'énoncé.",
+    "courseSection": "ch7"
   },
   {
     "id": "r307-071",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel mot-clé lance réellement une exception ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "À quoi sert la priorité d'établissement ?",
     "options": [
-      "throw",
-      "throws",
-      "catch",
-      "finally"
+      "Choisir la MAC source",
+      "Fixer le TTL",
+      "Déterminer si un nouveau LSP peut préempter un existant",
+      "Identifier un RD"
     ],
-    "correct": 0,
-    "explanation": "throw déclenche l’exception.",
-    "courseSection": "ch8",
-    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
+    "correct": 2,
+    "explanation": "Elle gouverne l'accès aux ressources quand une nouvelle demande concurrence des réservations.",
+    "detail": "La priorité d'établissement détermine si un LSP candidat peut déloger un LSP déjà établi. La priorité de maintien détermine sa résistance à cette préemption.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-072",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel mot-clé déclare qu’une méthode peut propager une exception ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "À quoi sert la priorité de maintien ?",
     "options": [
-      "throws",
-      "throw",
-      "try",
-      "final"
+      "Classer les routes BGP par RD",
+      "Définir l'adresse de loopback",
+      "Changer la taille du label",
+      "Protéger la réservation d'un LSP existant"
     ],
-    "correct": 0,
-    "explanation": "throws apparaît dans la signature.",
-    "courseSection": "ch8",
-    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
+    "correct": 3,
+    "explanation": "Elle indique dans quelle mesure un LSP installé peut résister à une préemption.",
+    "detail": "La priorité de maintien détermine sa résistance à cette préemption. La priorité d'établissement détermine si un LSP candidat peut déloger un LSP déjà établi.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-073",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel bloc contient le code susceptible de lever une exception ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Qu'est-ce qu'une préemption ?",
     "options": [
-      "try",
-      "catch uniquement",
-      "finally uniquement",
-      "static"
+      "Libérer une réservation existante au bénéfice d'un LSP prioritaire",
+      "Supprimer un VPN sans rapport",
+      "Modifier le masque d'un CE",
+      "Ajouter un quatrième octet MPLS"
     ],
     "correct": 0,
-    "explanation": "try encadre le code protégé.",
-    "courseSection": "ch8",
-    "detail": "try contient le code risqué, catch sélectionne un type d'exception compatible, finally sert au nettoyage normalement exécuté même à la sortie du try."
+    "explanation": "La réservation moins prioritaire peut être retirée et son trafic déplacé.",
+    "detail": "Une préemption libère une réservation mais peut déplacer ou interrompre le trafic préempté. La priorité d'établissement détermine si un LSP candidat peut déloger un LSP déjà établi.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-074",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel catch doit apparaître en premier entre IOException et Exception ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Avec 0 priorité max et 7 min, quelle priorité est supérieure ?",
     "options": [
-      "IOException",
-      "Exception",
-      "Peu importe",
-      "Aucun des deux"
+      "Elles sont identiques",
+      "2 plutôt que 5",
+      "5 plutôt que 2",
+      "7 plutôt que 0"
     ],
-    "correct": 0,
-    "explanation": "Le plus spécifique doit précéder le plus général.",
-    "courseSection": "ch8",
-    "detail": "IOException) doivent être traitées ou déclarées. RuntimeException et ses sous-classes ne sont pas soumises à cette obligation de compilation."
+    "correct": 1,
+    "explanation": "Dans cette convention, un numéro plus petit indique une priorité plus élevée.",
+    "detail": "Dans les conventions usuelles MPLS-TE, 0 représente la priorité maximale et 7 la minimale ; toujours suivre la convention de l'exercice. La priorité de maintien détermine sa résistance à cette préemption.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-075",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel mécanisme ferme automatiquement BufferedReader ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Reservation 0,8 sur lien 1 ; mesure réelle 0,3. Avant mise à jour, résiduel réservable ?",
     "options": [
-      "try-with-resources",
-      "while",
-      "throw",
-      "static"
+      "0,3 Gbit/s",
+      "1 Gbit/s",
+      "0,2 Gbit/s",
+      "0,7 Gbit/s"
     ],
-    "correct": 0,
-    "explanation": "Les ressources AutoCloseable sont fermées à la sortie.",
-    "courseSection": "ch8",
-    "detail": "Le try-with-resources ferme automatiquement les ressources AutoCloseable, même si une erreur survient."
+    "correct": 2,
+    "explanation": "Le compteur réservable dépend de la réservation, pas seulement de la mesure instantanée.",
+    "detail": "L'animation permet de suivre le résiduel lien par lien. Une préemption libère une réservation mais peut déplacer ou interrompre le trafic préempté.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-076",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quelle exception indique une référence null déréférencée ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Après révision de 0,8 à 0,3 sur lien 1, résiduel ?",
     "options": [
-      "NullPointerException",
-      "SQLException",
-      "IOException obligatoirement",
-      "ClassNotFoundException"
+      "0,2 Gbit/s",
+      "0,5 Gbit/s",
+      "0,3 Gbit/s",
+      "0,7 Gbit/s"
     ],
-    "correct": 0,
-    "explanation": "Une référence null ne désigne pas d’objet.",
-    "courseSection": "ch8",
-    "detail": "Une référence null ne pointe vers aucun objet. Un appel de méthode ou un accès à un champ sur cette référence déclenche NullPointerException ; c'est différent d'un indice de tableau invalide."
+    "correct": 3,
+    "explanation": "1 − 0,3 = 0,7 ; 0,5 est la capacité nouvellement libérée.",
+    "detail": "L'animation permet de suivre le résiduel lien par lien. Dans l'exemple du CM, les allocations initiales 1/0,2/0,8 Gbit/s sont révisées selon les demandes mesurées 0,5/0,3/0,7 puis 0,9/0,2/0,7.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-077",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quelle différence entre print et println ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Qu'adapte l'auto-bw ?",
     "options": [
-      "println ajoute un saut de ligne",
-      "print ajoute un saut de ligne",
-      "print est interdit en main",
-      "Aucune"
+      "La bande passante réservée selon le trafic observé",
+      "Le RD d'un utilisateur",
+      "Le numéro d'AS à chaque paquet",
+      "La taille du préfixe local"
     ],
     "correct": 0,
-    "explanation": "println termine la ligne.",
-    "courseSection": "ch8",
-    "detail": "System.out.print affiche sans retour à la ligne, println en ajoute un."
+    "explanation": "Le mécanisme rapproche les allocations de la demande mesurée suivant une politique.",
+    "detail": "La bande passante mesurée et la bande passante réservée ne sont pas la même grandeur. L'auto-bw adapte la bande passante réservée aux observations, à intervalles définis, et la réoptimisation CSPF peut déplacer des LSP.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-078",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Que renvoie readLine() en fin de flux ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Pourquoi relancer CSPF périodiquement ?",
     "options": [
-      "null",
-      "Une chaîne vide systématiquement",
-      "0",
-      "false"
+      "Changer les bits S en RD",
+      "Réoptimiser les trajets selon les nouvelles contraintes",
+      "Faire tourner les adresses MAC",
+      "Effacer toutes les VRF"
     ],
-    "correct": 0,
-    "explanation": "null indique la fin du flux.",
-    "courseSection": "ch8",
-    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+    "correct": 1,
+    "explanation": "Les ressources et demandes évoluent ; un nouvel itinéraire peut améliorer l'utilisation.",
+    "detail": "L'auto-bw adapte la bande passante réservée aux observations, à intervalles définis, et la réoptimisation CSPF peut déplacer des LSP. Dans l'exemple du CM, les allocations initiales 1/0,2/0,8 Gbit/s sont révisées selon les demandes mesurées 0,5/0,3/0,7 puis 0,9/0,2/0,7.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-079",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quel type lit des octets ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Dans le CM, allocation LSP14 1 puis 0,5. Variation de réservation ?",
     "options": [
-      "InputStream",
-      "Reader",
-      "StringBuilder",
-      "ResultSet"
+      "−1,5 Gbit/s",
+      "0 Gbit/s",
+      "−0,5 Gbit/s",
+      "+0,5 Gbit/s"
     ],
-    "correct": 0,
-    "explanation": "InputStream traite des octets.",
-    "courseSection": "ch8",
-    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+    "correct": 2,
+    "explanation": "La réduction de moitié libère 0,5 sur ses liens, si le trajet est inchangé.",
+    "detail": "Dans l'exemple du CM, les allocations initiales 1/0,2/0,8 Gbit/s sont révisées selon les demandes mesurées 0,5/0,3/0,7 puis 0,9/0,2/0,7. Une préemption libère une réservation mais peut déplacer ou interrompre le trafic préempté.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-080",
-    "chapter": "Exceptions et entrées-sorties",
-    "question": "Quelle classe permet de lire des saisies clavier via System.in ?",
+    "chapter": "Priorités, préemption et auto-bw",
+    "question": "Une réservation TE à elle seule prouve-t-elle un délai fixe ?",
     "options": [
-      "Scanner",
-      "ObjectOutputStream",
-      "HashSet",
-      "FXMLLoader"
+      "Oui, quel que soit le trafic",
+      "Oui, si un RD existe",
+      "Oui, car MPLS chiffre le trafic",
+      "Non, il faut considérer files et traitement QoS"
     ],
-    "correct": 0,
-    "explanation": "Scanner analyse un flux d’entrée.",
-    "courseSection": "ch8",
-    "detail": "Scanner peut lire au clavier, dans un texte ou un fichier. BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
+    "correct": 3,
+    "explanation": "Réserver du débit ne spécifie pas toutes les composantes du délai ni la gigue.",
+    "detail": "Une réservation n'est pas, à elle seule, une garantie absolue de délai. Une préemption libère une réservation mais peut déplacer ou interrompre le trafic préempté.",
+    "courseSection": "ch8"
   },
   {
     "id": "r307-081",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle syntaxe représente un objet JSON ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Quel équipement se trouve au bord du réseau client ?",
     "options": [
-      "{\"nom\":\"RT\"}",
-      "[\"nom\":\"RT\"]",
-      "nom=RT",
-      "<nom>RT</nom>"
+      "CE",
+      "P",
+      "PE obligatoirement",
+      "IXP"
     ],
     "correct": 0,
-    "explanation": "Un objet JSON est composé de paires clé-valeur.",
-    "courseSection": "ch9",
-    "detail": "Les accolades délimitent un objet JSON et les guillemets entourent son nom de propriété et sa valeur chaîne. Les crochets désigneraient un tableau ; les clés d'un objet JSON doivent être des chaînes."
+    "explanation": "Le Customer Edge relie le réseau du client à celui de l'opérateur.",
+    "detail": "Le CE est l'équipement du client, le PE le routeur de bordure de l'opérateur, le P un routeur de cœur. Un WAN relie des LAN distants.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-082",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle syntaxe représente un tableau JSON ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Quel équipement opérateur est directement raccordé au CE ?",
     "options": [
-      "[1,2,3]",
-      "{1,2,3}",
-      "(1;2;3)",
-      "<1,2,3>"
+      "Route reflector obligatoirement",
+      "PE",
+      "CDN",
+      "CE distant"
     ],
-    "correct": 0,
-    "explanation": "Un tableau JSON est délimité par des crochets.",
-    "courseSection": "ch9",
-    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux."
+    "correct": 1,
+    "explanation": "Le Provider Edge est la frontière opérateur et porte les services VPN.",
+    "detail": "Le CE est l'équipement du client, le PE le routeur de bordure de l'opérateur, le P un routeur de cœur. Dans IP-dans-IP, l'en-tête extérieur porte les adresses des extrémités du tunnel, alors que l'en-tête intérieur conserve les adresses des hôtes.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-083",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle classe org.json représente un objet JSON ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Un service WAN de niveau 1 ressemble à quoi ?",
     "options": [
-      "JSONObject",
-      "JSONArray",
-      "ObjectOutputStream",
-      "BufferedReader"
+      "Un switch VPLS",
+      "Une VRF",
+      "Un câble ou circuit dédié",
+      "Un routeur IP virtuel"
     ],
-    "correct": 0,
-    "explanation": "JSONObject représente des paires clé-valeur.",
-    "courseSection": "ch9",
-    "detail": "Le support utilise org.json, une bibliothèque externe à Java SE. JSONObject fournit put/get et JSONArray permet de construire une liste ; les clés sont des chaînes de caractères."
+    "correct": 2,
+    "explanation": "Il représente une connectivité physique offerte entre sites.",
+    "detail": "Un service de niveau 1 ressemble à un câble dédié, de niveau 2 à un switch, de niveau 3 à un routeur. Un VPN multipoint permet à plusieurs sites d'une entreprise de communiquer dans un même service logique sur une infrastructure partagée.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-084",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "org.json est-elle incluse dans Java SE standard ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Un VPN multipoint sert principalement à quoi ?",
     "options": [
-      "Non",
-      "Oui toujours",
-      "Oui uniquement dans main",
-      "Oui par java.sql"
+      "Réunir tous les clients dans un même LAN",
+      "Attribuer des IP publiques à tous les hôtes",
+      "Éliminer les équipements PE",
+      "Interconnecter plusieurs LAN privés d'une entreprise"
     ],
-    "correct": 0,
-    "explanation": "Il s’agit d’une bibliothèque externe.",
-    "courseSection": "ch9",
-    "detail": "Ne pas désérialiser des données Java d’origine non fiable."
+    "correct": 3,
+    "explanation": "Le service logique relie les sites d'un même client sur une infrastructure commune.",
+    "detail": "Un VPN multipoint permet à plusieurs sites d'une entreprise de communiquer dans un même service logique sur une infrastructure partagée. Un WAN relie des LAN distants.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-085",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle interface signale qu’un objet peut être sérialisé par Java ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Dans IP-dans-IP, quel en-tête route le paquet dans le tunnel ?",
     "options": [
-      "Serializable",
-      "Runnable",
-      "Comparable",
-      "Collection"
+      "L'en-tête IP extérieur",
+      "L'en-tête IP intérieur uniquement",
+      "Le RD",
+      "Le label VPN obligatoirement"
     ],
     "correct": 0,
-    "explanation": "Serializable est l’interface marqueur.",
-    "courseSection": "ch9",
-    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
+    "explanation": "Les routeurs intermédiaires acheminent vers l'extrémité du tunnel externe.",
+    "detail": "Dans IP-dans-IP, l'en-tête extérieur porte les adresses des extrémités du tunnel, alors que l'en-tête intérieur conserve les adresses des hôtes. Le tunneling encapsule un paquet dans un autre protocole comme une charge utile.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-086",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle méthode écrit un objet sérialisé ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "À la sortie d'un tunnel IP-dans-IP, que fait-on ?",
     "options": [
-      "writeObject",
-      "writeLine",
-      "putObject",
-      "executeUpdate"
+      "Empiler un RD",
+      "Retirer l'en-tête extérieur",
+      "Supprimer les deux en-têtes IP",
+      "Réécrire toutes les IP clientes en publiques"
     ],
-    "correct": 0,
-    "explanation": "ObjectOutputStream.writeObject écrit un graphe sérialisable.",
-    "courseSection": "ch9",
-    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
+    "correct": 1,
+    "explanation": "La décapsulation rend à nouveau visible le paquet IP intérieur.",
+    "detail": "Dans IP-dans-IP, l'en-tête extérieur porte les adresses des extrémités du tunnel, alors que l'en-tête intérieur conserve les adresses des hôtes. À la sortie, le tunnel est décapsulé.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-087",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quelle méthode lit un objet sérialisé ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Un tunnel garantit-il un chiffrement par définition ?",
     "options": [
-      "readObject",
-      "readLine",
-      "nextString",
-      "getObjectInput"
+      "Oui, si l'adresse est privée",
+      "Oui, si le débit est réservé",
+      "Non, encapsulation et chiffrement sont distincts",
+      "Oui, toute encapsulation chiffre"
     ],
-    "correct": 0,
-    "explanation": "ObjectInputStream.readObject renvoie une référence Object.",
-    "courseSection": "ch9",
-    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
+    "correct": 2,
+    "explanation": "Le tunnel transporte un paquet dans un autre ; le chiffrement est une fonction distincte.",
+    "detail": "Le tunneling encapsule un paquet dans un autre protocole comme une charge utile. Dans IP-dans-IP, l'en-tête extérieur porte les adresses des extrémités du tunnel, alors que l'en-tête intérieur conserve les adresses des hôtes.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-088",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quel modificateur exclut un champ de la sérialisation par défaut ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Quel avantage d'adressage apportent les VPN MPLS ?",
     "options": [
-      "transient",
-      "public",
-      "protected",
-      "volatile"
+      "Chaque client doit avoir une plage publique unique",
+      "Tous les clients partagent une table IP",
+      "Le NAT est toujours indispensable",
+      "Des clients distincts peuvent utiliser les mêmes plages privées"
     ],
-    "correct": 0,
-    "explanation": "transient indique que le champ n’est pas sérialisé par défaut.",
-    "courseSection": "ch9",
-    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
+    "correct": 3,
+    "explanation": "Les contextes VPN séparent les routes et évitent de devoir renuméroter deux entreprises.",
+    "detail": "Les VPN MPLS séparent logiquement les clients et autorisent des adresses privées qui se chevauchent sans NAT entre VPN ; cette séparation ne signifie pas un chiffrement cryptographique de bout en bout. MPLS peut transporter des paquets IP ou des trames Ethernet.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-089",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Quel intérêt du JSON par rapport à la sérialisation Java ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Le réseau opérateur apparaît comment pour un VPN L3 ?",
     "options": [
-      "Format textuel portable entre langages",
-      "Conserve toujours toutes les méthodes",
-      "Aucun besoin de définir les champs",
-      "Protège cryptographiquement les fichiers"
+      "Comme un routeur",
+      "Comme un câble dédié uniquement",
+      "Comme un switch MAC uniquement",
+      "Comme un serveur DHCP"
     ],
     "correct": 0,
-    "explanation": "JSON échange des données plutôt que des instances Java vivantes.",
-    "courseSection": "ch9",
-    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux. Le support utilise org.json, une bibliothèque externe à Java SE."
+    "explanation": "Le CE échange des routes IP avec le PE.",
+    "detail": "Le CE est l'équipement du client, le PE le routeur de bordure de l'opérateur, le P un routeur de cœur. Le tunneling encapsule un paquet dans un autre protocole comme une charge utile.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-090",
-    "chapter": "JSON et sérialisation des objets",
-    "question": "Pourquoi ne pas lire des objets sérialisés provenant d’une source inconnue ?",
+    "chapter": "WAN, tunneling et VPN multipoints",
+    "question": "Quel bénéfice de MPLS pour le cœur de l'opérateur ?",
     "options": [
-      "La désérialisation peut déclencher des comportements dangereux",
-      "On ne peut jamais convertir un Object",
-      "Un fichier binaire ne peut pas être lu",
-      "Serializable exige un mot de passe"
+      "Obligation d'un circuit par hôte",
+      "Transport sans stocker toutes les routes privées des clients",
+      "Fusion des tables de tous les clients",
+      "Suppression de toutes les interfaces"
     ],
-    "correct": 0,
-    "explanation": "La désérialisation de données non fiables pose un risque de sécurité.",
-    "courseSection": "ch9",
-    "detail": "Un flux d'objets Java peut entraîner l'exécution de logique de désérialisation avant même que l'application n'utilise l'objet. Ne désérialiser que des sources maîtrisées, avec validation et filtrage adaptés."
+    "correct": 1,
+    "explanation": "Les PE traitent les services privés et le cœur utilise les labels de transport.",
+    "detail": "Les VPN MPLS séparent logiquement les clients et autorisent des adresses privées qui se chevauchent sans NAT entre VPN ; cette séparation ne signifie pas un chiffrement cryptographique de bout en bout. Le CE est l'équipement du client, le PE le routeur de bordure de l'opérateur, le P un routeur de cœur.",
+    "courseSection": "ch9"
   },
   {
     "id": "r307-091",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quelle méthode définit Runnable ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Quel est le rôle d'une VRF ?",
     "options": [
-      "run()",
-      "call()",
-      "start()",
-      "get()"
+      "Remplacer le réseau d'accès",
+      "Éviter tout routage IP",
+      "Séparer les tables de routage de clients ou services",
+      "Attribuer le TTL de tous les paquets"
     ],
-    "correct": 0,
-    "explanation": "Runnable décrit une action sans résultat.",
-    "courseSection": "ch10",
-    "detail": "Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+    "correct": 2,
+    "explanation": "Une VRF est un contexte de routage et transfert distinct associé à des interfaces.",
+    "detail": "Exemple : A et B utilisent tous deux 172.16.0.0/16 ; les routes entrent dans des tables distinctes. Plusieurs RT peuvent autoriser des services partagés.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-092",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quelle interface permet de retourner un résultat de tâche ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Deux clients annoncent 172.16.0.0/16. Quelle propriété évite la collision de leurs routes dans MP-BGP ?",
     "options": [
-      "Callable<V>",
-      "Runnable",
-      "Serializable",
-      "Iterable"
+      "Même RT obligatoirement",
+      "Même label entrant sur le P",
+      "Un seul préfixe par AS",
+      "RD distincts"
     ],
-    "correct": 0,
-    "explanation": "Callable.call retourne V.",
-    "courseSection": "ch10",
-    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+    "correct": 3,
+    "explanation": "Le RD forme avec IPv4 un identifiant VPNv4 distinct.",
+    "detail": "Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE. Exemple : A et B utilisent tous deux 172.16.0.0/16 ; les routes entrent dans des tables distinctes.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-093",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quel executor exécute une seule tâche à la fois ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Quelle est la fonction du RT ?",
     "options": [
-      "newSingleThreadExecutor()",
-      "newFixedThreadPool(8)",
-      "newCachedThreadPool()",
-      "newSingleThreadScheduler()"
+      "Déterminer les politiques d'import/export de routes VPN",
+      "Rendre l'adresse VPNv4 unique à lui seul",
+      "Réserver le débit du LSP",
+      "Indiquer le fond de pile"
     ],
     "correct": 0,
-    "explanation": "L'executor mono-thread traite les tâches séquentiellement.",
-    "courseSection": "ch10",
-    "detail": "Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
+    "explanation": "Le RT est une communauté étendue contrôlant la distribution de routes dans les VRF.",
+    "detail": "Le RT (Route Target), communauté étendue, définit la politique d'export et d'import des routes vers les VRF. Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-094",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Que fait submit sur ExecutorService ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Une route possède RD 100:1 et RT 200:2. VRF A importe uniquement 200:1. L'importe-t-elle ?",
     "options": [
-      "Soumet une tâche et retourne un Future",
-      "Exécute forcément sur le thread appelant",
-      "Ferme le pool",
-      "Crée un objet JSON"
+      "Oui si le label est pair",
+      "Non",
+      "Oui grâce au RD",
+      "Oui pour toute annonce BGP"
     ],
-    "correct": 0,
-    "explanation": "Future permet de récupérer ou suivre le résultat.",
-    "courseSection": "ch10",
-    "detail": "ExecutorService gère des threads et planifie les tâches. Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
+    "correct": 1,
+    "explanation": "Le RT d'import ne correspond pas ; le RD n'est pas une règle d'import.",
+    "detail": "Le RD (Route Distinguisher) enrichit le préfixe VPNv4 pour distinguer les routes BGP ; il ne décide pas de l'import. Le RT (Route Target), communauté étendue, définit la politique d'export et d'import des routes vers les VRF.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-095",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Que fait Future.get() avant la fin d’une tâche ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Une route peut-elle porter plusieurs RT ?",
     "options": [
-      "Peut bloquer",
-      "Renvoie toujours 0",
-      "Annule la tâche",
-      "Ignore le calcul"
+      "Non, seule la VRF a un RT",
+      "Oui, mais seulement sans RD",
+      "Oui",
+      "Non, un RT est forcément un préfixe"
     ],
-    "correct": 0,
-    "explanation": "get attend le résultat si nécessaire.",
-    "courseSection": "ch10",
-    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
+    "correct": 2,
+    "explanation": "Plusieurs communautés peuvent autoriser des imports dans plusieurs VRF.",
+    "detail": "Plusieurs RT peuvent autoriser des services partagés. Le RT (Route Target), communauté étendue, définit la politique d'export et d'import des routes vers les VRF.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-096",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quel appel lance réellement un Thread séparé ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Quel next hop MP-BGP le PE distant annonce-t-il dans le modèle du cours ?",
     "options": [
-      "start()",
-      "run() direct",
-      "join()",
-      "toString()"
+      "L'adresse MAC du CE",
+      "Le RD seul",
+      "Le label entrant du premier P",
+      "Sa loopback PE"
     ],
-    "correct": 0,
-    "explanation": "start démarre un nouveau thread d’exécution.",
-    "courseSection": "ch10",
-    "detail": "start() demande à la JVM de démarrer un nouveau thread qui exécutera run(). Appeler run() directement est un appel de méthode ordinaire : le code s'exécute dans le thread courant."
+    "correct": 3,
+    "explanation": "La loopback est résolue via le réseau de transport MPLS.",
+    "detail": "Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE. Exemple : A et B utilisent tous deux 172.16.0.0/16 ; les routes entrent dans des tables distinctes.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-097",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quel appel attend la fin d’un Thread ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Que véhicule MP-BGP VPNv4 ici ?",
     "options": [
-      "join()",
-      "start()",
-      "sleep() uniquement",
-      "notifyAll()"
+      "Préfixe avec RD, RT, next hop et label VPN",
+      "Uniquement les coûts CSPF",
+      "Les MAC sources de VPLS exclusivement",
+      "La mesure de débit de chaque LSP"
     ],
     "correct": 0,
-    "explanation": "join bloque le thread appelant jusqu’à la fin.",
-    "courseSection": "ch10",
-    "detail": "join() bloque le thread appelant jusqu'à la terminaison du thread visé (ou interruption/expiration selon la variante). start() lance le thread et ne signifie pas que son calcul est déjà fini."
+    "explanation": "Ces attributs permettent de distinguer, distribuer et atteindre la route du client.",
+    "detail": "Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE. Le RD (Route Distinguisher) enrichit le préfixe VPNv4 pour distinguer les routes BGP ; il ne décide pas de l'import.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-098",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Que fait shutdown sur un ExecutorService ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Que faut-il construire d'abord pour atteindre les loopbacks des PE ?",
     "options": [
-      "Refuse les nouvelles tâches et laisse finir celles soumises",
-      "Tue toujours instantanément toutes les tâches",
-      "Redémarre le pool",
-      "Annule automatiquement tous les Futures"
+      "Un unique RD mondial",
+      "IGP et LDP de transport",
+      "Les routes DHCP des CE",
+      "Les pseudowires obligatoirement"
     ],
-    "correct": 0,
-    "explanation": "Il engage un arrêt ordonné.",
-    "courseSection": "ch10",
-    "detail": "Future.get() bloque si le résultat n’est pas encore disponible. shutdown refuse les nouvelles tâches mais laisse terminer les tâches soumises."
+    "correct": 1,
+    "explanation": "Les routes internes et les bindings LDP constituent le transport sur lequel repose l'IP-VPN.",
+    "detail": "Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE. Les P n'ont besoin que des routes de transport et labels correspondants, pas des routes privées.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-099",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Pourquoi compteur++ simultané peut-il être incorrect ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "À l'arrivée d'une annonce CE, comment le PE choisit-il sa VRF ?",
     "options": [
-      "Lecture et écriture ne forment pas nécessairement une opération atomique",
-      "Java interdit int aux threads",
-      "Les threads ne partagent jamais d’objet",
-      "Le compteur devient String"
+      "Par le TTL",
+      "Par le plus petit numéro d'AS",
+      "Par l'interface associée à ce CE",
+      "Par le plus grand label du P"
     ],
-    "correct": 0,
-    "explanation": "Une concurrence peut perdre une mise à jour.",
-    "courseSection": "ch10",
-    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
+    "correct": 2,
+    "explanation": "L'association interface–VRF fournit le contexte de routage client.",
+    "detail": "Chaque PE possède une VRF par VPN concerné, associée à l'interface du CE. Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-100",
-    "chapter": "Threads, executors, Runnable et Callable",
-    "question": "Quel outil peut fournir un incrément atomique ?",
+    "chapter": "IP-VPN : VRF, RD, RT, MP-BGP",
+    "question": "Les routeurs P doivent-ils importer les routes VPNv4 de chaque client ?",
     "options": [
-      "AtomicInteger",
-      "StringBuilder",
-      "ArrayList",
-      "Scanner"
+      "Oui, toutes",
+      "Oui, mais seulement les routes privées",
+      "Oui, pour choisir le RT",
+      "Non, le transport vers les PE leur suffit"
     ],
-    "correct": 0,
-    "explanation": "AtomicInteger fournit des opérations atomiques.",
-    "courseSection": "ch10",
-    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
+    "correct": 3,
+    "explanation": "Le cœur MPLS ne maintient pas une VRF par entreprise pour ce service.",
+    "detail": "Plan de contrôle en cinq étapes : IGP et LDP construisent les LSP entre loopbacks PE ; configurer VRF, RD, RT, label VPN et interface ; apprendre les routes du CE (statique, RIP, OSPF) ; échanger avec MP-BGP les routes VPNv4, RT, next hop PE et labels VPN ; importer les routes dans les VRF correspondantes, puis les annoncer aux CE. Le RD (Route Distinguisher) enrichit le préfixe VPNv4 pour distinguer les routes BGP ; il ne décide pas de l'import.",
+    "courseSection": "ch10"
   },
   {
     "id": "r307-101",
-    "chapter": "JDBC et SQLite",
-    "question": "Que signifie JDBC ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Dans la pile [21,410], lequel est le label VPN ?",
     "options": [
-      "Java Database Connectivity",
-      "Java Data Binary Compilation",
-      "Java Desktop Basic Control",
-      "Java Docker Build Connection"
+      "410",
+      "21",
+      "Les deux",
+      "Aucun"
     ],
     "correct": 0,
-    "explanation": "JDBC fournit l’accès à des bases de données.",
-    "courseSection": "ch11",
-    "detail": "JDBC signifie Java Database Connectivity. Le package java.sql fournit Connection, PreparedStatement et ResultSet."
+    "explanation": "Le label de transport est extérieur ; le label VPN est intérieur.",
+    "detail": "Exemple dérivé du TD 5 : PE1→PE2 label transport 12 ; PE1→PE3 label 13 ; PE2→PE1 21 ; PE2→PE3 23 ; PE3→PE1 31 ; PE3→PE2 32. Route du site A de PE3 dans VRF A de PE1 : next hop 3.3.3.3, label VPN 410 ; résoudre next hop dans la FLIB pour obtenir 13.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-102",
-    "chapter": "JDBC et SQLite",
-    "question": "Quel objet représente une connexion SQL ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Dans quel ordre le PE ingress pousse-t-il les deux labels ?",
     "options": [
-      "Connection",
-      "ResultSet",
-      "Scanner",
-      "JSONObject"
+      "VPN uniquement",
+      "VPN puis transport",
+      "Transport puis VPN",
+      "Deux fois transport"
     ],
-    "correct": 0,
-    "explanation": "Connection permet de communiquer avec la base.",
-    "courseSection": "ch11",
-    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
+    "correct": 1,
+    "explanation": "Le second push place le transport au sommet pour que le cœur puisse le lire.",
+    "detail": "Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport. Route du site A de PE3 dans VRF A de PE1 : next hop 3.3.3.3, label VPN 410 ; résoudre next hop dans la FLIB pour obtenir 13.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-103",
-    "chapter": "JDBC et SQLite",
-    "question": "Quelle classe prépare une requête avec paramètres ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "R2 reçoit [21,410] et swap 21→31. Sortie ?",
     "options": [
-      "PreparedStatement",
-      "StringBuilder seul",
-      "ObjectInputStream",
-      "Thread"
+      "[410,31]",
+      "[31]",
+      "[31,410]",
+      "[21,31]"
     ],
-    "correct": 0,
-    "explanation": "PreparedStatement associe SQL et paramètres.",
-    "courseSection": "ch11",
-    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
+    "correct": 2,
+    "explanation": "Le P ne modifie que le label de transport, laissant le service VPN intact.",
+    "detail": "Exemple dérivé du TD 5 : PE1→PE2 label transport 12 ; PE1→PE3 label 13 ; PE2→PE1 21 ; PE2→PE3 23 ; PE3→PE1 31 ; PE3→PE2 32. Après PHP, le PE egress reçoit le label VPN, l'utilise pour identifier la VRF (modèle du cours), puis achemine par IP vers le CE.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-104",
-    "chapter": "JDBC et SQLite",
-    "question": "À quel indice commence setString pour les paramètres JDBC ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Après PHP sur [31,410], que reçoit le PE egress ?",
     "options": [
-      "1",
-      "0",
-      "-1",
-      "2"
+      "[31]",
+      "[31,410]",
+      "IP sans aucun label",
+      "[410]"
     ],
-    "correct": 0,
-    "explanation": "JDBC numérote les paramètres à partir de 1.",
-    "courseSection": "ch11",
-    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+    "correct": 3,
+    "explanation": "Le pop retire seulement le sommet ; le PE utilise ensuite le label VPN.",
+    "detail": "Après PHP, le PE egress reçoit le label VPN, l'utilise pour identifier la VRF (modèle du cours), puis achemine par IP vers le CE. Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-105",
-    "chapter": "JDBC et SQLite",
-    "question": "Quelle méthode utiliser pour INSERT ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "PE1→PE3 transport 13, PE3 VRF A 410. Site A distant : pile ?",
     "options": [
-      "executeUpdate",
-      "executeQuery uniquement",
-      "readLine",
-      "next"
+      "[13,410]",
+      "[410,13]",
+      "[13,128]",
+      "[31,410]"
     ],
     "correct": 0,
-    "explanation": "executeUpdate renvoie le nombre de lignes affectées.",
-    "courseSection": "ch11",
-    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+    "explanation": "Le transport mène à PE3 ; le label VPN est celui annoncé par PE3 pour A.",
+    "detail": "Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport. Exemple dérivé du TD 5 : PE1→PE2 label transport 12 ; PE1→PE3 label 13 ; PE2→PE1 21 ; PE2→PE3 23 ; PE3→PE1 31 ; PE3→PE2 32.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-106",
-    "chapter": "JDBC et SQLite",
-    "question": "Quelle méthode retourne un ResultSet pour SELECT ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Retour PE3→PE1 transport 31, PE1 VRF A 128. Pile ?",
     "options": [
-      "executeQuery",
-      "executeUpdate",
-      "writeObject",
-      "setString"
+      "[31,410]",
+      "[31,128]",
+      "[13,410]",
+      "[128,31]"
     ],
-    "correct": 0,
-    "explanation": "executeQuery retourne les lignes sélectionnées.",
-    "courseSection": "ch11",
-    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+    "correct": 1,
+    "explanation": "Le sens du transport et le PE qui attribue le label VPN ont changé.",
+    "detail": "Exemple dérivé du TD 5 : PE1→PE2 label transport 12 ; PE1→PE3 label 13 ; PE2→PE1 21 ; PE2→PE3 23 ; PE3→PE1 31 ; PE3→PE2 32. Pour remplir un exercice, commencer par les routes de transport, ensuite VRF locales puis distantes, et vérifier chaque sens en traçant la pile.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-107",
-    "chapter": "JDBC et SQLite",
-    "question": "Où se trouve initialement le curseur du ResultSet ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "PE1→PE3 transport 13, PE3 B=420. Site B distant : pile ?",
     "options": [
-      "Avant la première ligne",
-      "Sur la première ligne",
-      "Sur la dernière ligne",
-      "Sur la ligne zéro non lue"
+      "[420,13]",
+      "[31,64]",
+      "[13,420]",
+      "[13,410]"
     ],
-    "correct": 0,
-    "explanation": "Il faut appeler next() avant de lire.",
-    "courseSection": "ch11",
-    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
+    "correct": 2,
+    "explanation": "Les VPN partagent le tunnel extérieur mais utilisent des labels intérieurs distincts.",
+    "detail": "Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport. Push intérieur VPN puis extérieur transport.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-108",
-    "chapter": "JDBC et SQLite",
-    "question": "Que renvoie rs.next() quand il n’y a plus de ligne ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Dans l'IP-VPN du cours, quel élément indique au PE egress la VRF à consulter ?",
     "options": [
-      "false",
-      "true",
-      "null",
-      "0"
+      "Le TOS seul",
+      "Le RT du paquet IP",
+      "Le RD dans l'en-tête MPLS",
+      "Le label VPN à l'arrivée"
     ],
-    "correct": 0,
-    "explanation": "Le booléen indique si une ligne est disponible.",
-    "courseSection": "ch11",
-    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
+    "correct": 3,
+    "explanation": "Le label intérieur désigne le contexte de service ; RD et RT servent au contrôle.",
+    "detail": "Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport. Après PHP, le PE egress reçoit le label VPN, l'utilise pour identifier la VRF (modèle du cours), puis achemine par IP vers le CE.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-109",
-    "chapter": "JDBC et SQLite",
-    "question": "Pourquoi utiliser des paramètres plutôt que concaténer une saisie dans SQL ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Quel équipement route le paquet IP final vers le CE distant ?",
     "options": [
-      "Séparer données et code SQL et prévenir les injections",
-      "Rendre toute base gratuite",
-      "Rendre le SQL statique",
-      "Supprimer les contraintes relationnelles"
+      "Le PE egress",
+      "Le premier P du cœur",
+      "Le route reflector nécessairement",
+      "L'IXP"
     ],
     "correct": 0,
-    "explanation": "La requête paramétrée traite les saisies comme des données.",
-    "courseSection": "ch11",
-    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
+    "explanation": "Après traitement du label VPN, le PE utilise la VRF et son interface cliente.",
+    "detail": "Le CE effectue un routage IP normal ; le PE ingress identifie la VRF par son interface entrante, choisit la route distante et son label VPN annoncé par le PE egress, puis résout la loopback du PE distant dans la FLIB de transport. Après PHP, le PE egress reçoit le label VPN, l'utilise pour identifier la VRF (modèle du cours), puis achemine par IP vers le CE.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-110",
-    "chapter": "JDBC et SQLite",
-    "question": "Quel préfixe d’URL correspond à SQLite avec JDBC ?",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Quelle première action pour remplir les tables du TD IP-VPN ?",
     "options": [
-      "jdbc:sqlite:",
-      "http:sqlite:",
-      "sql://java",
-      "file:jdbc:"
+      "Ajouter un NAT global",
+      "Établir les chemins de transport et next hops vers les loopbacks PE",
+      "Attribuer au hasard tous les labels sortants sans vérification",
+      "Supprimer les VRF locales"
     ],
-    "correct": 0,
-    "explanation": "Le pilote SQLite JDBC interprète ce schéma.",
-    "courseSection": "ch11",
-    "detail": "Pour SQLite, l’URL suit généralement la forme jdbc:sqlite:fichier.db."
+    "correct": 1,
+    "explanation": "Une fois le transport établi, les VRF et labels VPN peuvent résoudre les destinations distantes.",
+    "detail": "Route du site A de PE3 dans VRF A de PE1 : next hop 3.3.3.3, label VPN 410 ; résoudre next hop dans la FLIB pour obtenir 13. Pour remplir un exercice, commencer par les routes de transport, ensuite VRF locales puis distantes, et vérifier chaque sens en traçant la pile.",
+    "courseSection": "ch11"
   },
   {
     "id": "r307-111",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel pattern cherche à garantir une seule instance d’une classe ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Que fournit VPLS ?",
     "options": [
-      "Singleton",
-      "Décorateur",
-      "Fabrique",
-      "Adaptateur"
+      "Un circuit physique dédié par hôte",
+      "Un protocole IGP",
+      "Un service multipoint Ethernet de niveau 2",
+      "Un service de routage IP de niveau 3 uniquement"
     ],
-    "correct": 0,
-    "explanation": "Singleton contrôle la création de son instance.",
-    "courseSection": "ch12",
-    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
+    "correct": 2,
+    "explanation": "Les sites du client ont l'impression d'être dans un même LAN.",
+    "detail": "VPLS fournit un service multipoint de niveau 2 : tous les sites apparaissent comme un LAN. Le WAN Ethernet peut prolonger Ethernet natif dans un réseau métropolitain (Provider Bridged Networks) ou utiliser MPLS.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-112",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel modificateur de constructeur est courant dans un Singleton ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Dans VPLS, quel équipement apprend les MAC des clients par instance ?",
     "options": [
-      "private",
-      "public",
-      "protected nécessairement",
-      "abstract"
+      "P",
+      "Serveur DNS",
+      "IGP",
+      "PE"
     ],
-    "correct": 0,
-    "explanation": "private empêche l’instanciation directe extérieure.",
-    "courseSection": "ch12",
-    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
+    "correct": 3,
+    "explanation": "Le bord opérateur effectue l'apprentissage Ethernet, le cœur commute les labels.",
+    "detail": "Le PE apprend les MAC source par instance VPLS, commute sur MAC destination et diffuse les destinations inconnues ou broadcasts aux ports appropriés. Le WAN Ethernet peut prolonger Ethernet natif dans un réseau métropolitain (Provider Bridged Networks) ou utiliser MPLS.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-113",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel membre permet souvent d’accéder à l’instance singleton ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Quel champ sert à apprendre une entrée MAC ?",
     "options": [
-      "Une méthode static getInstance()",
-      "Un constructeur public",
-      "Une constante locale",
-      "Un attribut public mutable de chaque objet"
+      "MAC source de la trame reçue",
+      "MAC destination seule",
+      "RD BGP",
+      "TTL MPLS"
     ],
     "correct": 0,
-    "explanation": "La méthode retourne l’instance commune.",
-    "courseSection": "ch12",
-    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
+    "explanation": "Comme un switch, le PE associe la MAC source au port ou pseudowire d'arrivée.",
+    "detail": "Le split horizon évite de retransmettre une trame reçue d'un pseudowire vers les autres pseudowires du même maillage. VPLS fournit un service multipoint de niveau 2 : tous les sites apparaissent comme un LAN.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-114",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel pattern choisit une classe concrète à instancier selon un paramètre ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Que fait VPLS pour une destination MAC inconnue ?",
     "options": [
-      "Fabrique",
-      "Singleton",
-      "Décorateur",
-      "Observer"
+      "Abandonne toujours",
+      "Diffuse vers les sorties appropriées de l'instance",
+      "Toutes les VRF reçoivent la trame",
+      "Calcule un RD"
     ],
-    "correct": 0,
-    "explanation": "La Fabrique centralise la création d’objets.",
-    "courseSection": "ch12",
-    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite)."
+    "correct": 1,
+    "explanation": "L'inconnu unicast est diffusé dans le domaine Ethernet selon les règles de commutation.",
+    "detail": "Le PE apprend les MAC source par instance VPLS, commute sur MAC destination et diffuse les destinations inconnues ou broadcasts aux ports appropriés. Choix : L3 pour déléguer le routage, L2 pour maintenir un domaine Ethernet sous contrôle client ; les deux peuvent coexister.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-115",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Que retourne typiquement une Fabrique de matériels ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Un IP-VPN L3 sans route applicable fait quoi ?",
     "options": [
-      "Un type commun Materiel",
-      "Toujours Switch quelle que soit l’entrée",
-      "Un int obligatoire",
-      "Une classe non instanciée systématiquement"
+      "Apprend une MAC de destination inconnue à la place",
+      "Crée un pseudowire",
+      "Rejette le paquet",
+      "Diffuse le paquet IP sur tous les VPN"
     ],
-    "correct": 0,
-    "explanation": "Le client manipule l’abstraction.",
-    "courseSection": "ch12",
-    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
+    "correct": 2,
+    "explanation": "Le transfert L3 exige une route applicable, contrairement au flooding Ethernet.",
+    "detail": "IP-VPN, à l'inverse, a des VRF de routes IP et rejette un paquet sans route applicable. Le cœur P transporte par labels, sans apprendre les MAC clientes.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-116",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel pattern ajoute des comportements par enveloppement ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Trois PE en maillage complet : combien de paires de pseudowires ?",
     "options": [
-      "Décorateur",
-      "Singleton",
-      "Fabrique",
-      "Héritage simple exclusivement"
+      "6",
+      "2",
+      "9",
+      "3"
     ],
-    "correct": 0,
-    "explanation": "Le décorateur délègue à l’objet enveloppé.",
-    "courseSection": "ch12",
-    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
+    "correct": 3,
+    "explanation": "3×2/2=3 paires, correspondant à 6 directions.",
+    "detail": "Dans le modèle VPLS du CM, les PE d'une instance sont connectés en maillage complet de pseudowires bidirectionnels. Pour n PE, n(n−1)/2 paires de pseudowires (n(n−1) sens).",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-117",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Quel contrat respecte généralement l’objet décoré et son décorateur ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Cinq PE dans une instance VPLS : combien de paires de pseudowires ?",
     "options": [
-      "La même interface",
-      "Deux packages sans rapport",
-      "Une seule classe finale différente",
-      "Un constructeur static"
+      "10",
+      "20",
+      "5",
+      "25"
     ],
     "correct": 0,
-    "explanation": "Le décorateur est substituable au composant.",
-    "courseSection": "ch12",
-    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
+    "explanation": "5×4/2=10 paires ; chaque paire relie deux PE distincts.",
+    "detail": "Dans le modèle VPLS du CM, les PE d'une instance sont connectés en maillage complet de pseudowires bidirectionnels. Le PE apprend les MAC source par instance VPLS, commute sur MAC destination et diffuse les destinations inconnues ou broadcasts aux ports appropriés.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-118",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Pourquoi préférer des décorateurs pour des options combinables ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Pourquoi le split horizon est-il utile avec un maillage VPLS ?",
     "options": [
-      "Éviter une classe par combinaison",
-      "Interdire la composition",
-      "Éliminer le polymorphisme",
-      "Partager toutes les valeurs en static"
+      "Chiffrer les trames",
+      "Éviter les boucles entre pseudowires",
+      "Créer un RD distinct",
+      "Changer le coût OSPF"
     ],
-    "correct": 0,
-    "explanation": "On peut composer des comportements à l’exécution.",
-    "courseSection": "ch12",
-    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets. Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat. Plusieurs décorateurs sont combinables dynamiquement ; cela évite la prolifération de sous-classes pour chaque combinaison."
+    "correct": 1,
+    "explanation": "En interdisant le renvoi PW vers PW du même maillage, on évite la rediffusion cyclique.",
+    "detail": "Le split horizon évite de retransmettre une trame reçue d'un pseudowire vers les autres pseudowires du même maillage. Dans le modèle VPLS du CM, les PE d'une instance sont connectés en maillage complet de pseudowires bidirectionnels.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-119",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Un Singleton est-il nécessaire pour chaque classe métier ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "En VPLS, qui conserve le contrôle du routage IP ?",
     "options": [
-      "Non",
-      "Oui",
-      "Seulement si elle implémente une interface",
-      "Toujours si elle possède un constructeur"
+      "Le CDN",
+      "Le route reflector uniquement",
+      "L'entreprise cliente",
+      "Le cœur P uniquement"
     ],
-    "correct": 0,
-    "explanation": "Il faut utiliser le pattern lorsqu’une instance unique est un besoin réel.",
-    "courseSection": "ch12",
-    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
+    "correct": 2,
+    "explanation": "L'opérateur fournit une connectivité de couche 2 ; le client décide de sa couche 3.",
+    "detail": "Le client garde le contrôle de son routage IP. Choix : L3 pour déléguer le routage, L2 pour maintenir un domaine Ethernet sous contrôle client ; les deux peuvent coexister.",
+    "courseSection": "ch12"
   },
   {
     "id": "r307-120",
-    "chapter": "Design patterns : Singleton, Fabrique, Décorateur",
-    "question": "Une fabrique remplace-t-elle le constructeur de tous les objets ?",
+    "chapter": "Ethernet WAN, VPLS et synthèse",
+    "question": "Quel service choisir pour déléguer le routage IP entre nombreux sites ?",
     "options": [
-      "Non, elle choisit et appelle leur construction",
-      "Oui, new devient interdit",
-      "Oui, les objets n’ont plus d’état",
-      "Non, elle n’est qu’une collection"
+      "VPLS obligatoirement",
+      "Une liaison Ethernet sans routeur obligatoirement",
+      "Un IXP personnel",
+      "IP-VPN L3"
     ],
-    "correct": 0,
-    "explanation": "La fabrique encapsule la décision de création.",
-    "courseSection": "ch12",
-    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
-  },
-  {
-    "id": "r307-121",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quel attribut identifie un matériel de façon unique dans le TD ?",
-    "options": [
-      "Numéro de série",
-      "Marque",
-      "Nom de classe",
-      "Quantité de RAM"
-    ],
-    "correct": 0,
-    "explanation": "Le numéro de série distingue les équipements.",
-    "courseSection": "ch13",
-    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
-  },
-  {
-    "id": "r307-122",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Un switch nécessite surtout quelle information spécifique ?",
-    "options": [
-      "Nombre de ports",
-      "Batterie",
-      "Auteur",
-      "État d’emprunt"
-    ],
-    "correct": 0,
-    "explanation": "Il s’agit du caractère propre du switch dans le TD.",
-    "courseSection": "ch13",
-    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
-  },
-  {
-    "id": "r307-123",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quel attribut justifie la spécialisation Portable par rapport à un ordinateur fixe ?",
-    "options": [
-      "Batterie",
-      "Nombre de livres",
-      "Numéro de série uniquement",
-      "Titre"
-    ],
-    "correct": 0,
-    "explanation": "Le portable ajoute une batterie.",
-    "courseSection": "ch13",
-    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
-  },
-  {
-    "id": "r307-124",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Pourquoi rendre Materiel abstraite dans le TD ?",
-    "options": [
-      "Interdire les équipements génériques non spécialisés",
-      "Empêcher l’héritage",
-      "Interdire ses constructeurs",
-      "Garantir un seul matériel"
-    ],
-    "correct": 0,
-    "explanation": "Le type commun reste utilisable comme référence.",
-    "courseSection": "ch13",
-    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
-  },
-  {
-    "id": "r307-125",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quel choix représente plusieurs exemplaires d’un même livre ?",
-    "options": [
-      "Livre contenant une collection d’Exemplaire",
-      "Chaque Livre possède le même emplacement global",
-      "Un singleton Exemplaire",
-      "Une classe par exemplaire imprimé"
-    ],
-    "correct": 0,
-    "explanation": "L’exemplaire porte l’état et l’emplacement.",
-    "courseSection": "ch13",
-    "detail": "Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
-  },
-  {
-    "id": "r307-126",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Où stocker l’état de prêt lorsqu’un livre a plusieurs exemplaires ?",
-    "options": [
-      "Dans chaque Exemplaire",
-      "Dans un champ static de Livre",
-      "Uniquement dans le nom du livre",
-      "Dans la classe Auteur"
-    ],
-    "correct": 0,
-    "explanation": "Chaque copie peut avoir son état propre.",
-    "courseSection": "ch13",
-    "detail": "Le TD bibliothèque demande des types de livres (roman, BD, journal), possibilité de prêt, plusieurs exemplaires par livre et persistance JSON/sérialisation. Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
-  },
-  {
-    "id": "r307-127",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quelle méthode permet de tester un type concret exact ?",
-    "options": [
-      "getClass()",
-      "instanceof dans tous les cas",
-      "equals sur le nom de série",
-      "toString obligatoirement"
-    ],
-    "correct": 0,
-    "explanation": "getClass renvoie la classe d’exécution exacte.",
-    "courseSection": "ch13",
-    "detail": "getClass() retourne la classe réelle à l'exécution. Pour vérifier exactement Switch, on peut comparer m.getClass() == Switch.class ; instanceof accepte aussi les sous-classes compatibles."
-  },
-  {
-    "id": "r307-128",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Pourquoi mémoriser les machines déjà visitées lors d’une recherche de connexions ?",
-    "options": [
-      "Éviter les parcours cycliques et doublons",
-      "Augmenter artificiellement le nombre de machines",
-      "Supprimer les connexions",
-      "Rendre les classes statiques"
-    ],
-    "correct": 0,
-    "explanation": "Un graphe peut comporter des cycles.",
-    "courseSection": "ch13",
-    "detail": "Pour gérer des machines connectées, un graphe représente les relations ; un parcours récursif doit mémoriser les nœuds déjà visités pour éviter les cycles."
-  },
-  {
-    "id": "r307-129",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quel modèle facilite les liens entre plusieurs matériels ?",
-    "options": [
-      "Une collection de voisins par machine",
-      "Une seule variable static voisine pour toutes",
-      "Un fichier CSS",
-      "Un nombre de ports sans référence"
-    ],
-    "correct": 0,
-    "explanation": "Les relations sont représentées explicitement.",
-    "courseSection": "ch13",
-    "detail": "Une collection de voisins représente la relation entre les équipements sans imposer que l'un hérite de l'autre. On peut ajouter plusieurs liens, parcourir les voisins et contrôler les doublons."
-  },
-  {
-    "id": "r307-130",
-    "chapter": "TD de synthèse : parc et bibliothèque",
-    "question": "Quel test est essentiel après avoir implémenté la sauvegarde ?",
-    "options": [
-      "Créer un parc, l’enregistrer, le recharger et vérifier le contenu",
-      "Vérifier seulement que main compile",
-      "Supprimer la collection",
-      "Afficher une chaîne vide"
-    ],
-    "correct": 0,
-    "explanation": "Un aller-retour vérifie la persistance.",
-    "courseSection": "ch13",
-    "detail": "Le test aller-retour vérifie que les informations sauvegardées suffisent à reconstruire les objets et leur état. Vérifier notamment marques, numéros de série, types et associations après le chargement."
+    "correct": 3,
+    "explanation": "L'IP-VPN permet au PE de gérer les routes des sites client dans une VRF.",
+    "detail": "Choix : L3 pour déléguer le routage, L2 pour maintenir un domaine Ethernet sous contrôle client ; les deux peuvent coexister. VPLS fournit un service multipoint de niveau 2 : tous les sites apparaissent comme un LAN.",
+    "courseSection": "ch12"
   }
 ];
