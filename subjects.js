@@ -11,6 +11,15 @@ window.SUBJECTS = [
     ]
   },
   {
+    "id": "r306",
+    "title": "R306 — Télécommunications optiques",
+    "description": "Fibre optique, épissurage, connecteurs, photométrie et lecture de traces OTDR.",
+    "status": "ready",
+    "sources": [
+      "R306.pdf"
+    ]
+  },
+  {
     "id": "r307",
     "title": "R307 — Java",
     "description": "Programmation Java et orientée objet.",

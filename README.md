@@ -15,6 +15,6 @@ Hub statique de révision, compatible GitHub Pages et téléphone, sans installa
 
 ## Contribuer
 
-Consulter CONTRIBUTING.md et AGENTS.md. R303 (Windows Server) : 12 chapitres, 120 questions, 3 PDF. R307 (Java) : 13 chapitres, 130 questions, 4 PDF. R308 (JavaFX) : 11 chapitres, 121 questions, 3 PDF. R319 : 10 chapitres, 124 questions, 1 PDF. Les quatre matières sont fondées sur leurs supports originaux.
+Consulter CONTRIBUTING.md et AGENTS.md. R303 (Windows Server) : 12 chapitres, 120 questions, 3 PDF. R306 (Télécommunications optiques) : 10 chapitres, 120 questions, 1 PDF. R307 (Java) : 13 chapitres, 130 questions, 4 PDF. R308 (JavaFX) : 11 chapitres, 121 questions, 3 PDF. R319 : 10 chapitres, 124 questions, 1 PDF. Le PDF R306 regroupe les pages filmées des deux supports de cours.
 
 GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root).
