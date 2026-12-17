@@ -1798,5 +1798,149 @@ window.QUESTIONS = [
     "explanation": "Une courbure peut provoquer davantage de pertes aux grandes longueurs d’onde. Vérifier le cheminement avant de conclure.",
     "detail": "Pour retrouver la position sur le câble, retirer la longueur de la bobine amorce si l’origine est le port OTDR. Pour mesurer une section, soustraire les abscisses des deux événements. Une perte apparente négative sur une soudure peut venir d’une différence de rétrodiffusion. La moyenne algébrique des mesures dans les deux sens en réduit l’effet.",
     "courseSection": "ch10"
+  },
+  {
+    "id": "r306-vis-fiber",
+    "chapter": "Fibre et guidage",
+    "question": "Sur la coupe, quelle zone correspond au cœur ?",
+    "options": [
+      "La zone centrale A",
+      "La couche B",
+      "Le revêtement C",
+      "L'espace extérieur"
+    ],
+    "correct": 0,
+    "explanation": "La zone centrale guidante a un indice supérieur à celui de la gaine B. Le revêtement C protège mécaniquement.",
+    "courseSection": "ch1",
+    "detail": "Le cœur d'indice supérieur guide la lumière ; la gaine optique entoure le cœur.",
+    "image": "assets/visuals/r306/fiber.png",
+    "imageAlt": "Guidage dans une fibre optique. Coupe circulaire : zone centrale A, gaine B autour du cœur, revêtement extérieur C.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-loss",
+    "chapter": "Atténuation et bilan de liaison",
+    "question": "Quelle puissance reçoit le récepteur dans cet exemple ?",
+    "options": [
+      "−5,4 dBm",
+      "−3,4 dBm",
+      "+1,4 dBm",
+      "−2,4 dBm"
+    ],
+    "correct": 0,
+    "explanation": "Les pertes valent 2,0 + 1,0 + 0,4 = 3,4 dB. Retrancher ces pertes de −2 dBm.",
+    "courseSection": "ch7",
+    "detail": "Les pertes en dB se cumulent ; les niveaux absolus s'expriment en dBm.",
+    "image": "assets/visuals/r306/loss.png",
+    "imageAlt": "Bilan optique d'une liaison. Émetteur ; −2 dBm ; Fibre ; 2 ; 0 dB de perte ; Connecteurs ; 1 ; 0 dB de perte ; Soudures ; 0 ; 4 dB de perte ; Récepteur ; P reçue = ?",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-otdr",
+    "chapter": "Réflectométrie et événements",
+    "question": "Quel événement montre clairement une réflexion avec perte d'insertion ?",
+    "options": [
+      "B",
+      "A",
+      "C uniquement",
+      "A et C seulement"
+    ],
+    "correct": 0,
+    "explanation": "B présente un pic suivi d'une marche. Le pic correspond à une réflexion, la marche à une perte.",
+    "courseSection": "ch8",
+    "detail": "Trace schématique : pente, événement non réfléchissant, événement réfléchissant et fin de fibre.",
+    "image": "assets/visuals/r306/otdr.png",
+    "imageAlt": "Exemple de trace OTDR. Trace de puissance en fonction de la distance : A est une marche sans pic, B un pic suivi d'une marche, C la chute finale.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-distance",
+    "chapter": "Distances et lecture de traces",
+    "question": "À quelle distance du début de la liaison se situe le défaut ?",
+    "options": [
+      "2 000 m",
+      "2 400 m",
+      "400 m",
+      "2 600 m"
+    ],
+    "correct": 0,
+    "explanation": "L'abscisse de défaut est 2 400 m depuis l'appareil ; la bobine amorce occupe les 400 premiers mètres.",
+    "courseSection": "ch10",
+    "detail": "Les positions dans la liaison se mesurent après soustraction de l'amorce.",
+    "image": "assets/visuals/r306/distance.png",
+    "imageAlt": "Mesure de distance OTDR. OTDR ; Origine 0 m ; Amorce ; 400 m ; Liaison ; Défaut à 2 400 m depuis OTDR ; Fin ; 3 000 m depuis OTDR",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-pdf-cliveuse",
+    "chapter": "Préparer les extrémités",
+    "question": "Quel outil représenté permet de produire une extrémité de fibre nette avant fusion ?",
+    "options": [
+      "La cliveuse",
+      "Le photomètre",
+      "Le réflectomètre",
+      "Le connecteur SC"
+    ],
+    "correct": 0,
+    "explanation": "La cliveuse réalise une coupure contrôlée et aussi perpendiculaire que possible : un clivage médiocre augmente les pertes.",
+    "courseSection": "ch2",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R306.pdf, page 7, ou le chapitre lié.",
+    "image": "assets/visuals/r306/pdf-cliveuse.jpg",
+    "imageAlt": "Clivage de la fibre. Les photographies illustrent la cliveuse et la qualité de l’extrémité préparée.",
+    "imageCaption": "Extrait du support (page 7) — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-pdf-fusion",
+    "chapter": "Fusion et protection",
+    "question": "Dans cette séquence, quel phénomène intervient à la troisième étape ?",
+    "options": [
+      "Un arc électrique qui fusionne les extrémités",
+      "Un test DHCP",
+      "Le sertissage d’un RJ45",
+      "L’injection d’un signal de référence permanent"
+    ],
+    "correct": 0,
+    "explanation": "L’arc électrique chauffe les extrémités alignées et permet leur fusion.",
+    "courseSection": "ch3",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R306.pdf, page 9, ou le chapitre lié.",
+    "image": "assets/visuals/r306/pdf-fusion.jpg",
+    "imageAlt": "Étapes de la soudeuse. La séquence montre l’insertion des deux fibres, leur alignement et l’arc électrique.",
+    "imageCaption": "Extrait du support (page 9) — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-pdf-connecteurs",
+    "chapter": "Connecteurs et propreté",
+    "question": "Quel type de polissage illustré utilise une surface inclinée pour limiter les réflexions de retour ?",
+    "options": [
+      "APC",
+      "UPC",
+      "RJ45",
+      "Fusion"
+    ],
+    "correct": 0,
+    "explanation": "Le polissage APC incline la surface de contact afin que la lumière réfléchie revienne moins dans le cœur de la fibre.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R306.pdf, page 13, ou le chapitre lié.",
+    "image": "assets/visuals/r306/pdf-connecteurs.jpg",
+    "imageAlt": "Connecteurs optiques. Le support présente différents connecteurs, leur anatomie et le polissage APC.",
+    "imageCaption": "Extrait du support (page 13) — cliquer pour agrandir."
+  },
+  {
+    "id": "r306-vis-pdf-photometre",
+    "chapter": "Photométrie et référence",
+    "question": "D’après les illustrations, comment mesure-t-on une perte sur la liaison ?",
+    "options": [
+      "Avec une source lumineuse et un photomètre à l’autre extrémité",
+      "Avec un commutateur Ethernet seul",
+      "Avec une cliveuse seule",
+      "Avec une mesure de tension électrique"
+    ],
+    "correct": 0,
+    "explanation": "La source injecte une puissance optique connue, le récepteur mesure celle reçue : la différence après référence donne la perte en dB.",
+    "courseSection": "ch6",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R306.pdf, page 21, ou le chapitre lié.",
+    "image": "assets/visuals/r306/pdf-photometre.jpg",
+    "imageAlt": "Mesure photométrique en pratique. Les photos montrent les raccordements et les appareils utilisés pendant la mesure.",
+    "imageCaption": "Extrait du support (page 21) — cliquer pour agrandir."
   }
 ];

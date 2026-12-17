@@ -29,3 +29,11 @@
 .review-item[open] .correction{margin-top:12px}
 @media (prefers-color-scheme:dark){#quiz .option.correct{background:#163d30;color:#a6e8bd;border-color:#77d6a5}#quiz .option.wrong{background:#482a32;color:#ffc1c1;border-color:#ff9b9b}.correction{--feedback-accent:#77d6a5;--feedback-bg:#17382e}.correction-bad{--feedback-accent:#ff9b9b;--feedback-bg:#392830}.correction-answer{border-color:#77d6a5}}
 @media(max-width:500px){.correction{padding:16px 14px}.correction-answer{padding:12px}.quiz-next{width:100%}.review-item{padding:9px}}
+
+/* Figures de cours et questions visuelles : images adaptatives, agrandissement natif. */
+.course-figure,.quiz-figure{margin:1.35rem 0;padding:clamp(.65rem,2vw,1.15rem);border:1px solid #879bb044;border-radius:14px;background:rgba(127,153,179,.07);min-width:0}
+.course-figure>a,.quiz-figure>a{display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:zoom-in}
+.course-figure img,.quiz-figure img{display:block;max-width:100%;height:auto;max-height:740px;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 2px 12px #142b4714}
+.course-figure figcaption,.quiz-figure figcaption{font-size:.92rem;line-height:1.55;margin-top:.7rem;overflow-wrap:anywhere}
+.quiz-figure img{max-height:530px}
+@media(max-width:600px){.course-figure,.quiz-figure{margin:1rem 0;padding:.5rem}.course-figure figcaption,.quiz-figure figcaption{font-size:.85rem}}

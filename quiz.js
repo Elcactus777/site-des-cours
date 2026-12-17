@@ -38,6 +38,7 @@
     }
     const bar = el("div", undefined, "toolbar"), chapter = el("select"), amount = el("select");
     const l1 = el("label", "Chapitre"), l2 = el("label", "Nombre de questions");
+    const mode = el("select"), l3 = el("label", "Type de questions");
     const option = (select, text, value) => {
       const o = el("option", text);
       o.value = value;
@@ -47,11 +48,18 @@
     [...new Set(bank.map(q => q.chapter))].forEach(ch => option(chapter, ch, ch));
     [[10, "10 questions"], [20, "20 questions"], [40, "40 questions"], [0, "Toutes les questions"]].forEach(([v, t]) => option(amount, t, v));
     l1.append(chapter); l2.append(amount); bar.append(l1, l2);
+    option(mode, "Toutes les questions", "all");
+    if (bank.some(q => q.image)) {
+      option(mode, "Questions avec image (" + bank.filter(q => q.image).length + ")", "image");
+      l3.append(mode); bar.append(l3);
+    }
+    const notice = el("p", "", "notice"); notice.hidden = true; notice.setAttribute("role", "status");
     root.append(bar, el("p", "Meilleur résultat sur cet appareil : " + best + " %", "muted"),
       button("Commencer", () => {
-        const pool = bank.filter(q => !chapter.value || q.chapter === chapter.value);
+        const pool = bank.filter(q => (!chapter.value || q.chapter === chapter.value) && (mode.value !== "image" || q.image));
+        if (!pool.length) { notice.textContent = "Aucune question avec image dans ce chapitre. Choisis un autre chapitre ou toutes les questions."; notice.hidden = false; return; }
         begin(shuffled(pool).slice(0, Number(amount.value) || pool.length));
-      }));
+      }), notice);
   }
   function begin(items) {
     queue = items; i = score = 0; answers = []; show(true);
@@ -82,6 +90,13 @@
     }
     return box;
   }
+  function questionFigure(q) {
+    const fig = el("figure", undefined, "quiz-figure");
+    const link = el("a"); link.href = q.image; link.target = "_blank"; link.rel = "noopener";
+    link.setAttribute("aria-label", "Ouvrir l’image en grand");
+    const img = el("img"); img.src = q.image; img.alt = q.imageAlt || "Illustration de la question"; img.loading = "lazy"; img.decoding = "async";
+    link.append(img); fig.append(link, el("figcaption", q.imageCaption || "Cliquer sur l’image pour l’agrandir.")); return fig;
+  }
   function show(focus = false) {
     if (i >= queue.length) { result(); return; }
     clear(); locked = false;
@@ -90,6 +105,7 @@
     const question = el("h2", q.question, "question");
     question.tabIndex = -1;
     root.append(el("p", q.chapter + " · Question " + (i + 1) + "/" + queue.length + " · Score " + score, "muted"), prog, question);
+    if (q.image) root.append(questionFigure(q));
     const opts = el("div", undefined, "options");
     const feedback = el("div", undefined, "feedback");
     feedback.hidden = true;
@@ -149,7 +165,9 @@
       const item = el("details", undefined, "review-item");
       const ok = selected === q.correct;
       const summary = el("summary", (ok ? "✓ " : "✕ ") + q.question, ok ? "review-good" : "review-bad");
-      item.append(summary, correction(q, selected));
+      item.append(summary);
+      if (q.image) item.append(questionFigure(q));
+      item.append(correction(q, selected));
       review.append(item);
     }
     root.append(review);

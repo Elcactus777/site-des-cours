@@ -1948,5 +1948,149 @@ window.QUESTIONS = [
     "explanation": "Un aller-retour vérifie la persistance.",
     "courseSection": "ch13",
     "detail": "Le test aller-retour vérifie que les informations sauvegardées suffisent à reconstruire les objets et leur état. Vérifier notamment marques, numéros de série, types et associations après le chargement."
+  },
+  {
+    "id": "r308-vis-references",
+    "chapter": "Types, références, tableaux et contrôle",
+    "question": "Après b = a, puis b.age = 21, quelle valeur lit a.age ?",
+    "options": [
+      "21",
+      "20",
+      "null",
+      "Erreur de compilation"
+    ],
+    "correct": 0,
+    "explanation": "Les deux variables pointent vers le même objet ; modifier celui-ci par b modifie l'état observé via a.",
+    "courseSection": "ch3",
+    "detail": "Deux variables peuvent référencer la même instance ; une copie de référence n'est pas un clonage.",
+    "image": "assets/visuals/r308/references.png",
+    "imageAlt": "Références Java et objet partagé. Variables a et b pointant toutes deux vers la même instance après affectation b = a.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-inheritance",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Si Animal x = new Chat(); puis x.parler(), quelle méthode s'exécute ?",
+    "options": [
+      "Chat.parler()",
+      "Animal.parler() systématiquement",
+      "Chien.parler()",
+      "Aucune, type incompatible"
+    ],
+    "correct": 0,
+    "explanation": "Le dispatch dynamique choisit la redéfinition selon le type réel de l'objet (Chat), pas seulement le type déclaré Animal.",
+    "courseSection": "ch5",
+    "detail": "Les classes filles redéfinissent une méthode d'instance de la classe mère.",
+    "image": "assets/visuals/r308/inheritance.png",
+    "imageAlt": "Héritage et polymorphisme. Animal : parler() ; Chien : parler() → « Wouf » ; Chat : parler() → « Miaou »",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-collections",
+    "chapter": "Collections, String et recherche",
+    "question": "Quelle structure du schéma représente directement la fréquence d'apparition de chaque lettre ?",
+    "options": [
+      "Map<String,Integer>",
+      "List<String> seule",
+      "Set<String> seul",
+      "String seul"
+    ],
+    "correct": 0,
+    "explanation": "Les valeurs de la Map représentent les compteurs associés aux clés A et B. Une liste brute ne code pas directement cette association.",
+    "courseSection": "ch7",
+    "detail": "Une liste conserve des occurrences ; un ensemble évite les doublons ; une map associe une clé à une valeur.",
+    "image": "assets/visuals/r308/collections.png",
+    "imageAlt": "Liste, ensemble et association. Structure ; Contenu ; List<String> ; A ;  B ;  A ; Set<String> ; A ; B ; Map<String ; Integer> ; A → 2 ; B → 1",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-threads",
+    "chapter": "Threads, executors, Runnable et Callable",
+    "question": "Quel objet du schéma permet au thread appelant de récupérer la valeur calculée ?",
+    "options": [
+      "Future",
+      "Callable uniquement",
+      "String",
+      "ExecutorService.shutdown()"
+    ],
+    "correct": 0,
+    "explanation": "Future représente le résultat futur d'une tâche. get peut bloquer jusqu'à achèvement ou signaler une exception.",
+    "courseSection": "ch10",
+    "detail": "Une tâche Callable peut renvoyer une valeur ; Future permet de récupérer son résultat.",
+    "image": "assets/visuals/r308/threads.png",
+    "imageAlt": "Exécution de tâches Java. Thread appelant ; submit(Callable) ; ExecutorService ; File d'attente + workers ; Callable ; Calcul du résultat ; Future ; Résultat / exception",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-jdbc",
+    "chapter": "JDBC et SQLite",
+    "question": "Dans le schéma, où lit-on les colonnes renvoyées par un SELECT ?",
+    "options": [
+      "ResultSet",
+      "Connection",
+      "PreparedStatement seul",
+      "close()"
+    ],
+    "correct": 0,
+    "explanation": "ResultSet donne accès au curseur et aux valeurs des lignes ; next() le fait avancer.",
+    "courseSection": "ch11",
+    "detail": "La requête est préparée et exécutée, puis les lignes sont parcourues.",
+    "image": "assets/visuals/r308/jdbc.png",
+    "imageAlt": "Cycle d'une requête SQL paramétrée. Connection ; Connexion DB ; PreparedStatement ; SQL + paramètres ; executeQuery() ; SELECT ; ResultSet ; Parcourir next() ; close() ; Libérer ressources",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-pdf-classe-objets",
+    "chapter": "Constructeurs, this, static et final",
+    "question": "Sur la figure, les trois maisons correspondent à quoi en Java ?",
+    "options": [
+      "Trois instances d’une même classe",
+      "Trois superclasses différentes",
+      "Trois méthodes statiques",
+      "Trois packages"
+    ],
+    "correct": 0,
+    "explanation": "Une classe décrit un modèle ; plusieurs appels de constructeur produisent des objets distincts.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours-v2.pdf, page 44, ou le chapitre lié.",
+    "image": "assets/visuals/r308/pdf-classe-objets.jpg",
+    "imageAlt": "Classe et instances. Une classe est comparée à un modèle dont plusieurs objets peuvent être construits.",
+    "imageCaption": "Extrait du support (page 44) — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-pdf-redefinition",
+    "chapter": "Héritage, abstraction et polymorphisme",
+    "question": "Dans le code de l’image, pourquoi la méthode x() de B redéfinit-elle celle de A ?",
+    "options": [
+      "Même nom et même liste de paramètres",
+      "Deux paramètres supplémentaires",
+      "Même type de retour uniquement",
+      "B n’hérite pas de A"
+    ],
+    "correct": 0,
+    "explanation": "La redéfinition conserve la signature d’une méthode héritée ; une signature différente constitue une surcharge.",
+    "courseSection": "ch5",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours-v2.pdf, page 52, ou le chapitre lié.",
+    "image": "assets/visuals/r308/pdf-redefinition.jpg",
+    "imageAlt": "Redéfinition et surcharge. L’exemple oppose une même signature dans une sous-classe à deux signatures distinctes.",
+    "imageCaption": "Extrait du support (page 52) — cliquer pour agrandir."
+  },
+  {
+    "id": "r308-vis-pdf-serialisation",
+    "chapter": "JSON et sérialisation des objets",
+    "question": "Quel appel visible dans l’extrait lit l’objet sérialisé ?",
+    "options": [
+      "readObject()",
+      "writeObject()",
+      "println()",
+      "start()"
+    ],
+    "correct": 0,
+    "explanation": "ObjectInputStream.readObject() reconstruit l’objet depuis le flux ; un cast peut être nécessaire.",
+    "courseSection": "ch9",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours-partie2.pdf, page 21, ou le chapitre lié.",
+    "image": "assets/visuals/r308/pdf-serialisation.jpg",
+    "imageAlt": "Désérialisation. L’exemple lit un objet précédemment sérialisé via un flux d’objets.",
+    "imageCaption": "Extrait du support (page 21) — cliquer pour agrandir."
   }
 ];

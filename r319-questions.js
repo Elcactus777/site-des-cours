@@ -1858,5 +1858,149 @@ window.QUESTIONS = [
     "explanation": "Elle affiche les services et les répliques en cours par rapport à l’objectif.",
     "courseSection": "ch10",
     "detail": "Dans un Swarm, docker service create décrit un état souhaité : l’image, la commande, le nombre de tâches et leurs contraintes."
+  },
+  {
+    "id": "r319-vis-hypervisor",
+    "chapter": "Hyperviseur et CPU",
+    "question": "Quel empilement est celui de l'hyperviseur hébergé ?",
+    "options": [
+      "À droite",
+      "À gauche",
+      "Les deux",
+      "Aucun"
+    ],
+    "correct": 0,
+    "explanation": "Le type 2 s'appuie sur un OS hôte avant le niveau hyperviseur ; c'est l'empilement de droite.",
+    "courseSection": "ch1",
+    "detail": "Un hyperviseur de type 1 s'exécute au-dessus du matériel ; un type 2 s'appuie sur un OS hôte.",
+    "image": "assets/visuals/r319/hypervisor.png",
+    "imageAlt": "Hyperviseur de type 1 et type 2. VM A ; VM B ; Hyperviseur type 1 ; Matériel ; VM A ; VM B ; Hyperviseur type 2 ; OS hôte ; Matériel",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-vm-container",
+    "chapter": "VM et conteneurs",
+    "question": "Dans quel cas les applications partagent-elles directement le même noyau hôte ?",
+    "options": [
+      "Conteneurs à droite",
+      "VM à gauche",
+      "Les deux architectures",
+      "Ni l'une ni l'autre"
+    ],
+    "correct": 0,
+    "explanation": "Les conteneurs isolent des processus mais partagent le noyau de leur hôte. Les VM virtualisent des machines avec leurs propres noyaux.",
+    "courseSection": "ch4",
+    "detail": "Les VM ont des OS invités distincts ; les conteneurs partagent le noyau hôte.",
+    "image": "assets/visuals/r319/vm-container.png",
+    "imageAlt": "Machines virtuelles et conteneurs. App A ; App B ; OS invité A ; OS invité B ; Hyperviseur ; Matériel ; App A ; App B ; Conteneur A ; Conteneur B ; Noyau OS hôte ; Matériel",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-namespaces",
+    "chapter": "Namespaces",
+    "question": "Les deux PID 1 de ce schéma désignent-ils nécessairement le même processus noyau ?",
+    "options": [
+      "Non, chaque namespace présente sa propre vue",
+      "Oui, les PID sont universels",
+      "Oui, le noyau est commun",
+      "Non, car chaque conteneur a son propre noyau"
+    ],
+    "correct": 0,
+    "explanation": "Le namespace PID virtualise les identifiants visibles ; le noyau commun peut identifier les processus différemment dans son espace global.",
+    "courseSection": "ch5",
+    "detail": "Des namespaces PID distincts peuvent présenter des numéros identiques à des processus différents.",
+    "image": "assets/visuals/r319/namespaces.png",
+    "imageAlt": "Espaces de noms de processus. PID 1 : app A ; PID 2 : worker ; Namespace PID A ; Noyau commun ; PID 1 : app B ; PID 2 : worker ; Namespace PID B ; Noyau commun",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-docker-layers",
+    "chapter": "Images et Dockerfile",
+    "question": "Si A écrit un fichier dans sa couche propre, que voit B sans volume partagé ?",
+    "options": [
+      "B ne voit pas automatiquement le fichier",
+      "B voit immédiatement le fichier",
+      "L'image de base change",
+      "Tous les conteneurs sont recréés"
+    ],
+    "correct": 0,
+    "explanation": "La couche d'écriture est propre au conteneur. L'image partagée reste en lecture seule.",
+    "courseSection": "ch8",
+    "detail": "Les couches d'image en lecture seule peuvent être partagées ; chaque conteneur a sa couche d'écriture.",
+    "image": "assets/visuals/r319/docker-layers.png",
+    "imageAlt": "Couches d'image et conteneur. Écriture conteneur A ; Image : application ; Image : dépendances ; Image : base ; Écriture conteneur B ; Image : application ; Image : dépendances ; Image : base",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-volume",
+    "chapter": "Réseaux et volumes",
+    "question": "Le conteneur A est supprimé puis recréé en montant le même volume. Que deviennent les données du volume ?",
+    "options": [
+      "Elles restent accessibles si le volume n'a pas été supprimé",
+      "Elles disparaissent nécessairement",
+      "Elles sont intégrées à l'image",
+      "Elles sont copiées vers B automatiquement sans montage"
+    ],
+    "correct": 0,
+    "explanation": "La suppression du conteneur n'efface pas en principe un volume nommé conservé ; le remonter rend les fichiers accessibles.",
+    "courseSection": "ch9",
+    "detail": "Un volume nommé est indépendant de la couche d'écriture d'un conteneur.",
+    "image": "assets/visuals/r319/volume.png",
+    "imageAlt": "Persistance Docker. Deux conteneurs A et B montent le même volume nommé sur /data.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-pdf-vmx",
+    "chapter": "Hyperviseur et CPU",
+    "question": "Dans la figure, quelle commande active le mode VMX ?",
+    "options": [
+      "VMXON",
+      "VMXOFF",
+      "readObject",
+      "docker pull"
+    ],
+    "correct": 0,
+    "explanation": "VMXON active le fonctionnement VMX ; VMLAUNCH/VMRESUME transfèrent ensuite l’exécution à un invité.",
+    "courseSection": "ch1",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R319.pdf, page 5, ou le chapitre lié.",
+    "image": "assets/visuals/r319/pdf-vmx.jpg",
+    "imageAlt": "Transitions du mode VMX. Les flèches représentent le passage entre l’hyperviseur VMM et les systèmes invités.",
+    "imageCaption": "Extrait du support (page 5) — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-pdf-xen",
+    "chapter": "Entrées-sorties",
+    "question": "Dans cette architecture Xen, quel domaine héberge les pilotes back-end pour les accès matériels ?",
+    "options": [
+      "Dom0",
+      "Chaque application seule",
+      "Le BIOS uniquement",
+      "Un namespace UTS"
+    ],
+    "correct": 0,
+    "explanation": "Dom0 est le domaine privilégié qui fournit notamment des services d’E/S aux domaines invités.",
+    "courseSection": "ch3",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R319.pdf, page 13, ou le chapitre lié.",
+    "image": "assets/visuals/r319/pdf-xen.jpg",
+    "imageAlt": "Architecture Xen. La figure montre l’hyperviseur, le domaine privilégié et les machines invitées.",
+    "imageCaption": "Extrait du support (page 13) — cliquer pour agrandir."
+  },
+  {
+    "id": "r319-vis-pdf-vm-container",
+    "chapter": "VM et conteneurs",
+    "question": "Dans la partie conteneurs de la figure, quelle couche est partagée ?",
+    "options": [
+      "Le système d’exploitation de l’hôte",
+      "Un OS invité différent pour chaque conteneur",
+      "Un hyperviseur obligatoire par application",
+      "Le code applicatif de tous les conteneurs"
+    ],
+    "correct": 0,
+    "explanation": "Les conteneurs partagent le noyau hôte, alors que chaque VM dispose normalement de son propre OS invité.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter R319.pdf, page 21, ou le chapitre lié.",
+    "image": "assets/visuals/r319/pdf-vm-container.jpg",
+    "imageAlt": "Comparatif VM et conteneurs. Les deux architectures présentent les couches partagées et les couches propres à chaque environnement.",
+    "imageCaption": "Extrait du support (page 21) — cliquer pour agrandir."
   }
 ];

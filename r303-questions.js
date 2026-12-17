@@ -1798,5 +1798,149 @@ window.QUESTIONS = [
     "explanation": "Le fichier de réponses doit renseigner les composants de première configuration.",
     "courseSection": "ch12",
     "detail": "Pour automatiser la première configuration après installation, compléter la phase OOBE, pas seulement windowsPE."
+  },
+  {
+    "id": "r303-vis-ad-tree",
+    "chapter": "AD DS, forêt et objets LDAP",
+    "question": "Sur le schéma, Alice et Bob sont-ils dans le même domaine ?",
+    "options": [
+      "Non, les objets sont dans deux domaines distincts de la même forêt.",
+      "Oui, même OU",
+      "Oui, même domaine",
+      "Non, deux forêts distinctes"
+    ],
+    "correct": 0,
+    "explanation": "Alice se trouve dans lab.example, Bob dans annexe.lab.example. Ils partagent la forêt, pas leur domaine.",
+    "courseSection": "ch2",
+    "detail": "Une forêt peut rassembler plusieurs domaines ; les OU organisent les objets dans chaque domaine.",
+    "image": "assets/visuals/r303/ad-tree.png",
+    "imageAlt": "Structure Active Directory. Forêt lab.example ; Domaine lab.example ; OU Etudiants ; Alice ; Groupe TD1 ; OU Serveurs ; SRV-FIC ; SRV-DNS ; Domaine annexe.lab.example ; OU Utilisateurs ; Bob",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-smb-ntfs",
+    "chapter": "Partages SMB, ACL NTFS et droits effectifs",
+    "question": "Quel droit effectif Bob possède-t-il via SMB ?",
+    "options": [
+      "Lecture",
+      "Contrôle total",
+      "Modification",
+      "Aucun"
+    ],
+    "correct": 0,
+    "explanation": "Le droit de partage ne permet pas de dépasser les droits NTFS ; Bob a uniquement Lecture au niveau NTFS.",
+    "courseSection": "ch5",
+    "detail": "Pour un accès réseau, croiser les permissions SMB et NTFS (ici aucun refus explicite).",
+    "image": "assets/visuals/r303/smb-ntfs.png",
+    "imageAlt": "Calcul des droits via le réseau. Identité ; Partage SMB ; NTFS ; Alice ; Lecture ; Modification ; Bob ; Contrôle total ; Lecture ; Chloé ; Modification ; Modification",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-gpo-flow",
+    "chapter": "GPO : structure, liaison, filtrage et boucle de rappel",
+    "question": "Deux GPO fixent le même paramètre : Domaine = A, OU Enfant = B. Sans exception, quelle valeur gagne ?",
+    "options": [
+      "B",
+      "A",
+      "A et B simultanément",
+      "Aucune"
+    ],
+    "correct": 0,
+    "explanation": "Le traitement de l'OU enfant arrive après celui du domaine ; dans ce cas ordinaire, B prend le dessus.",
+    "courseSection": "ch8",
+    "detail": "Cas ordinaire sans filtrage, blocage ni lien imposé : les paramètres conflictuels sont généralement traités dans cet ordre.",
+    "image": "assets/visuals/r303/gpo-flow.png",
+    "imageAlt": "Ordre de traitement des stratégies. Local ; Stratégie de la machine ; Site ; Site AD ; Domaine ; GPO du domaine ; OU Parent ; GPO liée ; OU Enfant ; GPO liée",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-dfs",
+    "chapter": "DFS : espace de noms, réplication et haute disponibilité",
+    "question": "Sur le schéma, quelle cible alternative peut servir le dossier Cours si SRV1 est indisponible ?",
+    "options": [
+      "SRV2\\Cours",
+      "SRV3\\Projets",
+      "lab.example seul",
+      "Aucune cible"
+    ],
+    "correct": 0,
+    "explanation": "Le dossier Cours a deux cibles. La disponibilité des données dépend aussi de la réplication et de la configuration DFS.",
+    "courseSection": "ch10",
+    "detail": "Le chemin logique est séparé des serveurs qui hébergent les cibles de dossier.",
+    "image": "assets/visuals/r303/dfs.png",
+    "imageAlt": "Espace de noms et cibles DFS. \\\\\\\\lab.example\\\\Docs ; \\\\Cours ; SRV1\\\\Cours ; SRV2\\\\Cours ; \\\\Projets ; SRV3\\\\Projets",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-profile",
+    "chapter": "Homes, profils locaux, itinérants et redirection",
+    "question": "La même personne ouvre ensuite une session sur PC B. Quel élément peut lui restituer ses paramètres de profil ?",
+    "options": [
+      "Le profil itinérant",
+      "Uniquement le partage home",
+      "Le nom du PC A",
+      "Le contrôleur de domaine sans profil"
+    ],
+    "correct": 0,
+    "explanation": "Le profil itinérant transporte des paramètres de session ; le home est un stockage de documents, pas automatiquement un profil.",
+    "courseSection": "ch6",
+    "detail": "Un profil itinérant peut synchroniser des paramètres entre sessions ; le dossier home est un espace de fichiers distinct.",
+    "image": "assets/visuals/r303/profile.png",
+    "imageAlt": "Profil local, itinérant et home. PC A ; Session de Léa ; Serveur ; Profil itinérant + home ; PC B ; Nouvelle session de Léa",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-pdf-client-serveur",
+    "chapter": "Architecture client-serveur et Windows Server",
+    "question": "Dans la figure, quel groupe représente les machines qui demandent les services ?",
+    "options": [
+      "Les postes en bas, reliés au bloc serveur",
+      "Les serveurs du bloc supérieur",
+      "Uniquement le serveur de fichiers",
+      "Le personnage seul"
+    ],
+    "correct": 0,
+    "explanation": "Les postes en bas sont les clients ; ils accèdent aux différents rôles du bloc serveur par le réseau.",
+    "courseSection": "ch1",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter BUT2_Windows_Server_2026.pdf, page 15, ou le chapitre lié.",
+    "image": "assets/visuals/r303/pdf-client-serveur.jpg",
+    "imageAlt": "Architecture client-serveur. Les postes clients sollicitent des services hébergés par des serveurs distincts.",
+    "imageCaption": "Extrait du support (page 15) — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-pdf-partitions",
+    "chapter": "AD DS, forêt et objets LDAP",
+    "question": "Dans le schéma, quelle partition contient la définition des classes et attributs ?",
+    "options": [
+      "Schéma",
+      "Configuration",
+      "Domaine",
+      "Aucune"
+    ],
+    "correct": 0,
+    "explanation": "Le schéma définit les types d’objets et attributs ; la configuration décrit la forêt et la partition de domaine stocke ses objets.",
+    "courseSection": "ch2",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter BUT2_Windows_Server_2026.pdf, page 23, ou le chapitre lié.",
+    "image": "assets/visuals/r303/pdf-partitions.jpg",
+    "imageAlt": "Partitions d’annuaire. Les partitions schéma, configuration et domaine contiennent des informations différentes.",
+    "imageCaption": "Extrait du support (page 23) — cliquer pour agrandir."
+  },
+  {
+    "id": "r303-vis-pdf-ldap-arbre",
+    "chapter": "AD DS, forêt et objets LDAP",
+    "question": "Dans cet arbre, que représente une entrée préfixée par OU ?",
+    "options": [
+      "Une unité d’organisation",
+      "Un contrôleur DNS",
+      "Une partition disque",
+      "Un compte ordinateur nécessairement"
+    ],
+    "correct": 0,
+    "explanation": "Une OU structure l’annuaire et permet de déléguer des permissions ou de lier des GPO.",
+    "courseSection": "ch2",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter BUT2_Windows_Server_2026.pdf, page 28, ou le chapitre lié.",
+    "image": "assets/visuals/r303/pdf-ldap-arbre.jpg",
+    "imageAlt": "Arbre LDAP du support. L’arbre représente un domaine, ses unités d’organisation et les entrées d’utilisateurs.",
+    "imageCaption": "Extrait du support (page 28) — cliquer pour agrandir."
   }
 ];

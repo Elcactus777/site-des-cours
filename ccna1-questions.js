@@ -2218,5 +2218,95 @@ window.QUESTIONS = [
     "explanation": "Persister la configuration validée permet de retrouver le réseau après un redémarrage.",
     "detail": "Une modification réussie doit être sauvegardée si elle doit persister au redémarrage. Documenter et sauvegarder ; les réponses doivent pouvoir revenir.",
     "courseSection": "ch17"
+  },
+  {
+    "id": "ccna1-vis-encap",
+    "chapter": "Modèles OSI et TCP/IP",
+    "question": "À quel niveau du schéma apparaissent les adresses IP source et destination ?",
+    "options": [
+      "Réseau",
+      "Application",
+      "Transport",
+      "Liaison seulement"
+    ],
+    "correct": 0,
+    "explanation": "IP identifie les réseaux et extrémités en couche 3 ; les ports TCP relèvent du transport et les MAC de la liaison.",
+    "courseSection": "ch3",
+    "detail": "Chaque niveau ajoute son en-tête ; la couche liaison ajoute aussi un contrôle de trame.",
+    "image": "assets/visuals/ccna1/encap.png",
+    "imageAlt": "Encapsulation d'un paquet. Application ; Données ; Transport ; TCP + données ; Réseau ; IP + TCP + données ; Liaison ; Ethernet + IP + TCP + données",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna1-vis-switch",
+    "chapter": "Commutation Ethernet et table MAC",
+    "question": "Une trame de VLAN 10 arrive sur F0/1 vers AA:AA:AA:AA:AA:03. Vers quel port est-elle transmise ?",
+    "options": [
+      "F0/3",
+      "F0/2",
+      "F0/4",
+      "Tous les ports"
+    ],
+    "correct": 0,
+    "explanation": "La destination connue dans VLAN 10 pointe vers F0/3. Le switch ne diffuse pas une destination unicast connue.",
+    "courseSection": "ch7",
+    "detail": "Exemple de table MAC simplifiée ; chaque entrée associe VLAN, adresse et port.",
+    "image": "assets/visuals/ccna1/switch.png",
+    "imageAlt": "Commutation : table MAC et ports. VLAN ; MAC ; Port ; 10 ; AA:AA:AA:AA:AA:01 ; F0/1 ; 10 ; AA:AA:AA:AA:AA:02 ; F0/2 ; 10 ; AA:AA:AA:AA:AA:03 ; F0/3 ; 20 ; AA:AA:AA:AA:AA:04 ; F0/4",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna1-vis-arp",
+    "chapter": "Résolution d'adresses ARP et NDP",
+    "question": "PC-A veut joindre PC-B. Quelle adresse IPv4 doit-il résoudre par ARP sur son LAN ?",
+    "options": [
+      "192.168.10.1",
+      "192.168.20.10",
+      "192.168.20.1",
+      "192.168.10.10"
+    ],
+    "correct": 0,
+    "explanation": "PC-B est distant : le prochain saut local est l'interface R1 192.168.10.1. La destination IP finale reste PC-B.",
+    "courseSection": "ch9",
+    "detail": "R1 sépare les réseaux 192.168.10.0/24 et 192.168.20.0/24.",
+    "image": "assets/visuals/ccna1/arp.png",
+    "imageAlt": "Acheminement entre deux LAN. PC-A ; 192.168.10.10/24 ; S1 ; LAN 10 ; R1 ; .10.1 | .20.1 ; S2 ; LAN 20 ; PC-B ; 192.168.20.10/24",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna1-vis-subnet",
+    "chapter": "IPv4, subnetting et VLSM",
+    "question": "Dans quel bloc A/B/C/D se situe 192.168.1.135 ?",
+    "options": [
+      "C",
+      "A",
+      "B",
+      "D"
+    ],
+    "correct": 0,
+    "explanation": "Les blocs /26 commencent à .0, .64, .128 et .192 ; .135 appartient au bloc C (.128–.191).",
+    "courseSection": "ch11",
+    "detail": "Un /24 peut être découpé en quatre blocs /26 de 64 adresses ; les bornes sont affichées.",
+    "image": "assets/visuals/ccna1/subnet.png",
+    "imageAlt": "Découpage CIDR d'un /24. Quatre intervalles d'adresses /26 : A de .0 à .63, B de .64 à .127, C de .128 à .191, D de .192 à .255.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna1-vis-tcp",
+    "chapter": "Transport TCP et UDP",
+    "question": "Si SYN du client a seq=100, quel ACK le serveur annonce-t-il dans le SYN-ACK ?",
+    "options": [
+      "101",
+      "100",
+      "700",
+      "701"
+    ],
+    "correct": 0,
+    "explanation": "Le SYN consomme un numéro de séquence, donc le serveur acquitte 100+1=101.",
+    "courseSection": "ch14",
+    "detail": "Séquence SYN → SYN-ACK → ACK ; les numéros de séquence et d'acquittement évoluent.",
+    "image": "assets/visuals/ccna1/tcp.png",
+    "imageAlt": "Établissement d'une connexion TCP. Client vers serveur SYN seq 100 ; serveur vers client SYN-ACK ; client vers serveur ACK.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
   }
 ];

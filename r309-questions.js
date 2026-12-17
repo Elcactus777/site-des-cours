@@ -1813,5 +1813,149 @@ window.QUESTIONS = [
     "explanation": "La validation protège la cohérence du modèle.",
     "courseSection": "ch11",
     "detail": "À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte."
+  },
+  {
+    "id": "r309-vis-scene-tree",
+    "chapter": "Application, Stage, Scene et graphe de scène",
+    "question": "Le bouton du schéma est enfant direct de quel conteneur ?",
+    "options": [
+      "HBox",
+      "VBox",
+      "Stage",
+      "Scene"
+    ],
+    "correct": 0,
+    "explanation": "HBox est le parent immédiat du bouton, lui-même descendant de VBox ; Stage et Scene ne sont pas des parents Node directs.",
+    "courseSection": "ch2",
+    "detail": "Une scène porte un nœud racine ; les conteneurs structurent les nœuds enfants.",
+    "image": "assets/visuals/r309/scene-tree.png",
+    "imageAlt": "Graphe de scène JavaFX. Stage ; Scene ; VBox (root) ; Label ; HBox ; Button ; TextField",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-layouts",
+    "chapter": "Layouts et contrôles",
+    "question": "Quel conteneur du schéma C convient pour aligner deux libellés et deux champs en deux colonnes ?",
+    "options": [
+      "GridPane",
+      "HBox seul",
+      "VBox seul",
+      "Stage"
+    ],
+    "correct": 0,
+    "explanation": "GridPane dispose les nœuds dans des cellules définies par colonne et ligne ; il convient à un formulaire aligné.",
+    "courseSection": "ch3",
+    "detail": "HBox range horizontalement, VBox verticalement, GridPane par lignes et colonnes.",
+    "image": "assets/visuals/r309/layouts.png",
+    "imageAlt": "Trois dispositions JavaFX. A : composants sur une ligne horizontale ; B : composants sur une colonne verticale ; C : deux lignes et deux colonnes.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-fxml",
+    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
+    "question": "À quel endroit du flux les champs annotés @FXML sont-ils injectés ?",
+    "options": [
+      "Pendant le chargement par FXMLLoader",
+      "Au premier clic seulement",
+      "Dans Stage.show() exclusivement",
+      "Dans le CSS"
+    ],
+    "correct": 0,
+    "explanation": "FXMLLoader associe les fx:id aux champs du contrôleur et appelle initialize après l'injection.",
+    "courseSection": "ch4",
+    "detail": "Le chargeur construit le graphe et injecte les champs du contrôleur avant l'initialisation.",
+    "image": "assets/visuals/r309/fxml.png",
+    "imageAlt": "Ressources FXML et contrôleur. FXML ; fx:id + onAction ; FXMLLoader ; Charge et injecte ; Controller ; @FXML + initialize() ; Scene ; Nœuds affichés",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-events",
+    "chapter": "Événements, lambdas, menus et propagation",
+    "question": "Si un filtre sur la racine consomme l'événement pendant la descente, que se passe-t-il ?",
+    "options": [
+      "Le bouton peut ne pas recevoir l'événement",
+      "Le bouton reçoit toujours l'événement deux fois",
+      "Le thread JavaFX est arrêté",
+      "La scène est supprimée"
+    ],
+    "correct": 0,
+    "explanation": "La consommation arrête la propagation normale. L'événement ne continue pas nécessairement vers le nœud cible.",
+    "courseSection": "ch5",
+    "detail": "Le dispatch événementiel descend vers la cible (filtres), puis remonte (handlers), sauf consommation.",
+    "image": "assets/visuals/r309/events.png",
+    "imageAlt": "Trajet d'un événement JavaFX. Le trajet descend de la racine vers le bouton par les filtres, puis remonte par les gestionnaires.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-fx-thread",
+    "chapter": "JavaFX Application Thread, Task et ExecutorService",
+    "question": "À quel stade mettre à jour les contrôles avec le résultat de Task ?",
+    "options": [
+      "onSucceeded sur le FX Thread",
+      "Directement depuis le worker sans précaution",
+      "Dans le constructeur de Thread avant le calcul",
+      "Uniquement à la fermeture de Stage"
+    ],
+    "correct": 0,
+    "explanation": "Les callbacks du Task pour l'état et le résultat sont adaptés au thread JavaFX ; le calcul long ne doit pas bloquer l'interface.",
+    "courseSection": "ch10",
+    "detail": "Le thread JavaFX doit rester disponible pour le rendu et les interactions.",
+    "image": "assets/visuals/r309/fx-thread.png",
+    "imageAlt": "Travail de fond et interface JavaFX. FX Thread ; Clic / interface ; Executor ; Soumet Task ; Worker ; Calcul long ; FX Thread ; onSucceeded / résultat",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-pdf-swing",
+    "chapter": "Programmation événementielle et IHM",
+    "question": "Dans l’extrait, quelle classe Swing représente la fenêtre principale ?",
+    "options": [
+      "JFrame",
+      "Stage",
+      "Scene",
+      "GridPane"
+    ],
+    "correct": 0,
+    "explanation": "JFrame est une fenêtre Swing, tandis que JavaFX utilise Stage.",
+    "courseSection": "ch1",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours.pdf, page 9, ou le chapitre lié.",
+    "image": "assets/visuals/r309/pdf-swing.jpg",
+    "imageAlt": "Exemple d’une interface Swing. Le code et sa fenêtre illustrative permettent de comparer Swing avec JavaFX.",
+    "imageCaption": "Extrait du support (page 9) — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-pdf-graphe-scene",
+    "chapter": "Application, Stage, Scene et graphe de scène",
+    "question": "Dans cet arbre, quel type de nœud ne possède pas d’enfant ?",
+    "options": [
+      "LeafNode",
+      "Stage",
+      "BranchNode",
+      "Scene"
+    ],
+    "correct": 0,
+    "explanation": "Un nœud feuille n’a pas d’enfant, contrairement aux branches qui structurent une interface.",
+    "courseSection": "ch2",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours.pdf, page 14, ou le chapitre lié.",
+    "image": "assets/visuals/r309/pdf-graphe-scene.jpg",
+    "imageAlt": "Architecture d’une interface JavaFX. La figure présente Stage, Scene et le graphe arborescent des nœuds.",
+    "imageCaption": "Extrait du support (page 14) — cliquer pour agrandir."
+  },
+  {
+    "id": "r309-vis-pdf-scene-builder",
+    "chapter": "FXML, Scene Builder, contrôleurs et ressources",
+    "question": "Quel outil représenté permet de concevoir graphiquement une interface et produire du FXML ?",
+    "options": [
+      "Scene Builder",
+      "JDBC",
+      "Wireshark",
+      "Docker Compose"
+    ],
+    "correct": 0,
+    "explanation": "Scene Builder facilite la conception visuelle d’une interface et la création du document FXML associé.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter cours.pdf, page 11, ou le chapitre lié.",
+    "image": "assets/visuals/r309/pdf-scene-builder.jpg",
+    "imageAlt": "Scene Builder. Capture de l’outil graphique de conception des interfaces JavaFX.",
+    "imageCaption": "Extrait du support (page 11) — cliquer pour agrandir."
   }
 ];

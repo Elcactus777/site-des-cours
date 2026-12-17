@@ -1798,5 +1798,149 @@ window.QUESTIONS = [
     "explanation": "L'IP-VPN permet au PE de gérer les routes des sites client dans une VRF.",
     "detail": "Choix : L3 pour déléguer le routage, L2 pour maintenir un domaine Ethernet sous contrôle client ; les deux peuvent coexister. VPLS fournit un service multipoint de niveau 2 : tous les sites apparaissent comme un LAN.",
     "courseSection": "ch12"
+  },
+  {
+    "id": "r307-vis-flib",
+    "chapter": "Lecture de FLIB et recherche de préfixe",
+    "question": "Un paquet déjà étiqueté 24 a pour IP destination 30.0.5.9. Quel label sortant ?",
+    "options": [
+      "37",
+      "pop",
+      "25",
+      "39"
+    ],
+    "correct": 0,
+    "explanation": "Avec un label entrant, la FLIB sélectionne la ligne 24 : swap vers 37. Le /24 ne remplace pas cette recherche MPLS.",
+    "courseSection": "ch5",
+    "detail": "Un paquet IP non étiqueté est classé par FEC ; un paquet MPLS est traité selon le label de sommet.",
+    "image": "assets/visuals/r307/flib.png",
+    "imageAlt": "Table de commutation MPLS (exemple). Label entrant ; FEC ; Label sortant ; Interface ; 24 ; 30.0.0.0/16 ; 37 (swap) ; e1 ; 25 ; 30.0.5.0/24 ; pop ; e2 ; 26 ; 50.0.0.0/16 ; 39 (swap) ; e1",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-ldp",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "Quel label sortant R1 utilise pour cette FEC ?",
+    "options": [
+      "37",
+      "52",
+      "24",
+      "0"
+    ],
+    "correct": 0,
+    "explanation": "Le label sortant est celui annoncé par R2, next hop IGP ; le label local de R1 n'est pas le label attendu par son voisin.",
+    "courseSection": "ch6",
+    "detail": "Le prochain saut IGP de R1 est R2. Les deux voisins annoncent un label pour la même FEC.",
+    "image": "assets/visuals/r307/ldp.png",
+    "imageAlt": "LDP : choisir le mapping du prochain saut. R1 label local 24, prochain saut IGP R2 mapping 37, R3 mapping 52, FEC 30.0.0.0/16.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-cspf",
+    "chapter": "Traffic engineering : SPF, CSPF et TED",
+    "question": "Un LSP de 0,6 Gbit/s est demandé. Quel chemin CSPF est admissible ?",
+    "options": [
+      "A → C → D",
+      "A → B → D",
+      "Les deux",
+      "Aucun"
+    ],
+    "correct": 0,
+    "explanation": "Le chemin par B est moins coûteux mais sa capacité réservable est inférieure à 0,6 Gbit/s. CSPF garde le chemin par C.",
+    "courseSection": "ch7",
+    "detail": "Les valeurs indiquent coût total et capacité réservable minimale de chaque chemin.",
+    "image": "assets/visuals/r307/cspf.png",
+    "imageAlt": "Deux chemins pour un LSP. A ; Entrée ; B ; Coût total 2 • 0 ; 4 Gbit/s ; C ; Coût total 4 • 0 ; 8 Gbit/s ; D ; Sortie",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-vpn-stack",
+    "chapter": "IP-VPN : pile de labels et tables du TD",
+    "question": "Quel numéro est le label VPN conservé dans le cœur et lu par PE3 ?",
+    "options": [
+      "410",
+      "13",
+      "31",
+      "Aucun"
+    ],
+    "correct": 0,
+    "explanation": "13 et 31 sont des labels de transport successifs. Le label interne 410 identifie le contexte VPN à PE3.",
+    "courseSection": "ch11",
+    "detail": "Les labels sont indiqués sommet extérieur / intérieur, vers le site distant.",
+    "image": "assets/visuals/r307/vpn-stack.png",
+    "imageAlt": "Pile MPLS d'un IP-VPN. CE-A ; IP ; PE1 ; 13 / 410 ; P ; 31 / 410 ; PE3 ; 410 ; CE-A2 ; IP",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-pdf-vc",
+    "chapter": "Circuit virtuel et labels locaux",
+    "question": "Sur la figure, deux flux de couleurs différentes peuvent partager un lien. Comment le commutateur les distingue-t-il ?",
+    "options": [
+      "Par leurs labels associés aux interfaces",
+      "Uniquement par la couleur réelle du câble",
+      "Par leur adresse MAC source exclusivement",
+      "Par le TTL seul"
+    ],
+    "correct": 0,
+    "explanation": "Les associations interface/label permettent de commuter chaque circuit virtuel indépendamment.",
+    "courseSection": "ch3",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter coursR307_2026-2027_anime.pdf, page 64, ou le chapitre lié.",
+    "image": "assets/visuals/r307/pdf-vc.jpg",
+    "imageAlt": "Commutation par circuits virtuels. Les couleurs distinguent plusieurs flux et les tables associent labels d’entrée et de sortie.",
+    "imageCaption": "Extrait du support (page 64) — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-pdf-mpls-domaine",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "À quelle frontière du domaine de la figure ajoute-t-on normalement le premier label ?",
+    "options": [
+      "Au LSR ingress",
+      "Au LSR egress",
+      "Au dernier PC destinataire",
+      "Au serveur DNS"
+    ],
+    "correct": 0,
+    "explanation": "Le LSR ingress classe le paquet dans une FEC et pousse le label du LSP.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter coursR307_2026-2027_anime.pdf, page 71, ou le chapitre lié.",
+    "image": "assets/visuals/r307/pdf-mpls-domaine.jpg",
+    "imageAlt": "Domaine MPLS et LSP. Le schéma distingue le routeur d’entrée, les LSR internes et le routeur de sortie.",
+    "imageCaption": "Extrait du support (page 71) — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-pdf-label-operations",
+    "chapter": "MPLS : architecture, FEC et en-tête",
+    "question": "Dans la ligne SWAP de la figure, quel changement observe-t-on ?",
+    "options": [
+      "Le label du sommet est remplacé",
+      "Une seconde adresse IP est supprimée",
+      "Toute la pile est obligatoirement supprimée",
+      "Le label courant est conservé sans changement"
+    ],
+    "correct": 0,
+    "explanation": "Le swap remplace le label de sommet par le label sortant indiqué dans la FLIB.",
+    "courseSection": "ch4",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter coursR307_2026-2027_anime.pdf, page 75, ou le chapitre lié.",
+    "image": "assets/visuals/r307/pdf-label-operations.jpg",
+    "imageAlt": "PUSH, SWAP et POP. La figure compare les trois opérations et la pile de labels.",
+    "imageCaption": "Extrait du support (page 75) — cliquer pour agrandir."
+  },
+  {
+    "id": "r307-vis-pdf-ldp",
+    "chapter": "Contrôle MPLS : IGP, LDP et construction FLIB",
+    "question": "Dans la figure, que distribue LDP aux voisins pour une FEC ?",
+    "options": [
+      "Une association entre FEC et label",
+      "Une adresse MAC commune à tous les routeurs",
+      "Un mot de passe BGP",
+      "Un câble virtuel dédié"
+    ],
+    "correct": 0,
+    "explanation": "Un LSR annonce son label local pour une FEC ; ses voisins l’utilisent comme label sortant si ce LSR est le prochain saut.",
+    "courseSection": "ch6",
+    "detail": "Pour retrouver ce visuel et son contexte, consulter coursR307_2026-2027_anime.pdf, page 78, ou le chapitre lié.",
+    "image": "assets/visuals/r307/pdf-ldp.jpg",
+    "imageAlt": "Distribution des labels LDP. Exemple de labels annoncés entre LSR voisins pour une même FEC.",
+    "imageCaption": "Extrait du support (page 78) — cliquer pour agrandir."
   }
 ];

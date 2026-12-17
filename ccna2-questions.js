@@ -2158,5 +2158,113 @@ window.QUESTIONS = [
     "explanation": "Une configuration opérationnelle doit être persistée et documentée.",
     "detail": "Documenter et sauvegarder une fois l'état nominal revenu. Vérifier que R1 et R2 connaissent le LAN C, tester ping de PC-A à PC-C puis l'inverse, et documenter la route retour manquante.",
     "courseSection": "ch16"
+  },
+  {
+    "id": "ccna2-vis-vlan-trunk",
+    "chapter": "VLAN, trunks 802.1Q et DTP",
+    "question": "PC-A et PC-C sont VLAN 10. PC-B et PC-D sont VLAN 20. Si le trunk omet 20, quelle paire inter-switch échoue en L2 ?",
+    "options": [
+      "PC-B et PC-D",
+      "PC-A et PC-C",
+      "Les deux paires nécessairement",
+      "Aucune"
+    ],
+    "correct": 0,
+    "explanation": "Le trunk transporte VLAN 10 mais pas VLAN 20 : les trames de B vers D ne traversent pas ce lien.",
+    "courseSection": "ch3",
+    "detail": "Les ports access appartiennent à leur VLAN ; le trunk doit autoriser les VLAN voulus.",
+    "image": "assets/visuals/ccna2/vlan-trunk.png",
+    "imageAlt": "Deux switches et un trunk 802.1Q. PC-A et PC-C VLAN 10 ; PC-B et PC-D VLAN 20 ; le trunk entre S1 et S2 autorise uniquement VLAN 10.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna2-vis-stp-triangle",
+    "chapter": "STP, PVST+ et Rapid STP",
+    "question": "Quel port devient alternate lorsque S3-S1 coûte 19 et les deux autres liens 4 ?",
+    "options": [
+      "S3 vers S1",
+      "S2 vers S1",
+      "S1 vers S2",
+      "S3 vers S2"
+    ],
+    "correct": 0,
+    "explanation": "S3 rejoint S1 via S2 au coût 8, inférieur à 19. Le port direct S3–S1 est alternate.",
+    "courseSection": "ch5",
+    "detail": "S1 a le BID le plus faible, S2 a un BID inférieur à S3. Coûts symétriques indiqués.",
+    "image": "assets/visuals/ccna2/stp-triangle.png",
+    "imageAlt": "Triangle STP : coûts de liens. S1 BID le plus faible, lien S1-S2 coût 4, S2-S3 coût 4, S1-S3 coût 19.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna2-vis-lacp",
+    "chapter": "EtherChannel : LACP et PAgP",
+    "question": "Si le lien physique 2 tombe, quelle capacité physique totale reste disponible (sans min-links supplémentaire) ?",
+    "options": [
+      "1 Gbit/s",
+      "2 Gbit/s",
+      "0 Gbit/s obligatoirement",
+      "4 Gbit/s"
+    ],
+    "correct": 0,
+    "explanation": "Un seul membre 1 Gbit/s reste. L'agrégat peut fonctionner en mode dégradé et garder son interface logique.",
+    "courseSection": "ch6",
+    "detail": "Deux liens physiques de 1 Gbit/s, LACP active/passive. Le port-channel reste une interface logique.",
+    "image": "assets/visuals/ccna2/lacp.png",
+    "imageAlt": "EtherChannel entre deux switches. S1 LACP active et S2 LACP passive sont liés par deux liens à 1 Gbit/s dans Port-channel 1.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna2-vis-dhcp-relay",
+    "chapter": "DHCPv4 : serveur, relais et dépannage",
+    "question": "Où configurer ip helper-address 192.168.30.5 dans cette topologie ?",
+    "options": [
+      "R1, G0/0.10",
+      "Sur le PC",
+      "Sur le port console du routeur",
+      "Sur chaque port access du switch"
+    ],
+    "correct": 0,
+    "explanation": "Le relais reçoit le broadcast côté client et transmet vers le serveur central en utilisant le contexte du sous-réseau.",
+    "courseSection": "ch7",
+    "detail": "Le relais s'applique sur l'interface L3 du réseau client.",
+    "image": "assets/visuals/ccna2/dhcp-relay.png",
+    "imageAlt": "DHCPv4 : serveur central et relais. PC ; VLAN 10 ; R1 ; G0/0.10 : .10.1 ; Réseau IP ; Transit ; Serveur DHCP ; 192.168.30.5",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna2-vis-hsrp",
+    "chapter": "FHRP : passerelle redondante HSRP",
+    "question": "Quel paramètre la station doit-elle conserver après la panne de R1 ?",
+    "options": [
+      "Passerelle 192.168.10.254",
+      "Passerelle 192.168.10.1",
+      "Passerelle 192.168.10.2",
+      "Changer son masque en /30"
+    ],
+    "correct": 0,
+    "explanation": "HSRP maintient l'adresse de passerelle virtuelle ; R2 reprend la fonction Active.",
+    "courseSection": "ch9",
+    "detail": "R1 priorité 120, R2 priorité 100, VIP 192.168.10.254.",
+    "image": "assets/visuals/ccna2/hsrp.png",
+    "imageAlt": "Passerelle virtuelle HSRP. R1 priorité 120, R2 priorité 100, VIP 192.168.10.254, PC 192.168.10.10.",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
+  },
+  {
+    "id": "ccna2-vis-routing",
+    "chapter": "Concepts de routage : RIB, FIB et décision",
+    "question": "Quelle route est choisie pour 10.10.5.72 ?",
+    "options": [
+      "10.10.5.0/24 via 10.0.0.4",
+      "10.0.0.0/8 via 10.0.0.2",
+      "10.10.0.0/16 via 10.0.0.3",
+      "Défaut via 10.0.0.1"
+    ],
+    "correct": 0,
+    "explanation": "Le /24 est le préfixe correspondant le plus long. L'AD compare les sources de routes d'un même préfixe, pas les longueurs distinctes.",
+    "courseSection": "ch14",
+    "detail": "Les routes affichées sont déjà installées. La longueur du préfixe sélectionne le transfert.",
+    "image": "assets/visuals/ccna2/routing.png",
+    "imageAlt": "Longest prefix match. Préfixe ; AD ; Next hop ; 0.0.0.0/0 ; 1 ; 10.0.0.1 ; 10.0.0.0/8 ; 1 ; 10.0.0.2 ; 10.10.0.0/16 ; 110 ; 10.0.0.3 ; 10.10.5.0/24 ; 120 ; 10.0.0.4",
+    "imageCaption": "Schéma d’entraînement — cliquer pour agrandir."
   }
 ];
