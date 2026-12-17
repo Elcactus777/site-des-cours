@@ -1,0 +1,18 @@
+# Contribuer
+
+1. Créer une branche ou un fork et proposer une pull request.
+2. Choisir un identifiant unique, en minuscules sans espaces (ex. r320).
+3. Copier les quatre fichiers d'une matière : rXXX-cours.html, rXXX-quiz.html, rXXX-questions.js, rXXX-sources.html. Adapter id, titres, liens et data-subject.
+4. Ajouter une entrée à subjects.js : id, title, description, status (pending ou ready), sources (noms des fichiers).
+5. Rédiger le cours à partir des supports et lier les documents originaux autorisés à la diffusion depuis la page sources.
+6. Rédiger au moins 120 questions distinctes et vérifiées, classées par chapitre, dans rXXX-questions.js :
+
+```js
+window.QUESTIONS = [
+  { id: "r307-001", chapter: "Classes", question: "Quel mot-clé instancie un objet en Java ?", options: ["new", "class", "extends", "void"], correct: 0, explanation: "new crée une instance." }
+];
+```
+
+correct est l'index de la bonne réponse (commence à 0). Les options sont mélangées par le moteur. Explication pédagogique obligatoire. Éviter les doublons, ambiguïtés et questions hors programme. Ne pas publier des documents propriétaires ou personnels sans autorisation. Passer status à ready uniquement quand le cours, les sources et 120 questions sont prêts.
+
+7. Vérifier les liens et tester sur téléphone. Garder les chemins relatifs. Ne modifier le moteur commun que si nécessaire.
