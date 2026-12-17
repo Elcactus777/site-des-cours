@@ -10,7 +10,9 @@ window.QUESTIONS = [
       "Interdire les interactions utilisateur"
     ],
     "correct": 0,
-    "explanation": "Le programme déclenche des traitements en réponse aux événements."
+    "explanation": "Le programme déclenche des traitements en réponse aux événements.",
+    "courseSection": "ch1",
+    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau)."
   },
   {
     "id": "r308-002",
@@ -23,7 +25,9 @@ window.QUESTIONS = [
       "Un Thread obligatoire par clic"
     ],
     "correct": 0,
-    "explanation": "Le handler définit l’action à effectuer."
+    "explanation": "Le handler définit l’action à effectuer.",
+    "courseSection": "ch1",
+    "detail": "Le système distribue les événements aux gestionnaires enregistrés."
   },
   {
     "id": "r308-003",
@@ -36,7 +40,9 @@ window.QUESTIONS = [
       "Automatic Window Timer"
     ],
     "correct": 0,
-    "explanation": "AWT est une bibliothèque graphique historique de Java."
+    "explanation": "AWT est une bibliothèque graphique historique de Java.",
+    "courseSection": "ch1",
+    "detail": "AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme."
   },
   {
     "id": "r308-004",
@@ -49,7 +55,9 @@ window.QUESTIONS = [
       "SQLite"
     ],
     "correct": 0,
-    "explanation": "Swing offre des composants graphiques Java."
+    "explanation": "Swing offre des composants graphiques Java.",
+    "courseSection": "ch1",
+    "detail": "AWT (Abstract Window Toolkit) utilise historiquement des composants natifs de la plateforme. Swing introduit des composants majoritairement dessinés par Java."
   },
   {
     "id": "r308-005",
@@ -62,7 +70,9 @@ window.QUESTIONS = [
       "ObjectOutputStream"
     ],
     "correct": 0,
-    "explanation": "JavaFX est la technologie étudiée."
+    "explanation": "JavaFX est la technologie étudiée.",
+    "courseSection": "ch1",
+    "detail": "JavaFX offre un graphe de scène, des contrôles, CSS, FXML, animation et multimédia."
   },
   {
     "id": "r308-006",
@@ -75,7 +85,9 @@ window.QUESTIONS = [
       "Docker Swarm"
     ],
     "correct": 0,
-    "explanation": "Scene Builder est un éditeur d’interfaces FXML."
+    "explanation": "Scene Builder est un éditeur d’interfaces FXML.",
+    "courseSection": "ch1",
+    "detail": "Les interfaces peuvent être écrites en Java ou décrites en FXML, notamment via Scene Builder."
   },
   {
     "id": "r308-007",
@@ -88,7 +100,9 @@ window.QUESTIONS = [
       "Dans le constructeur de String"
     ],
     "correct": 0,
-    "explanation": "Le moteur d’événements appelle le gestionnaire."
+    "explanation": "Le moteur d’événements appelle le gestionnaire.",
+    "courseSection": "ch1",
+    "detail": "Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic."
   },
   {
     "id": "r308-008",
@@ -101,7 +115,9 @@ window.QUESTIONS = [
       "Elle crée un Stage supplémentaire"
     ],
     "correct": 0,
-    "explanation": "La boucle JavaFX doit rester libre de traiter les événements."
+    "explanation": "La boucle JavaFX doit rester libre de traiter les événements.",
+    "courseSection": "ch1",
+    "detail": "Dans le gestionnaire d’action du bouton, pas dans une boucle qui attend activement le clic. La boucle d’événements JavaFX gère elle-même l’attente."
   },
   {
     "id": "r308-009",
@@ -114,7 +130,9 @@ window.QUESTIONS = [
       "Une conversion automatique de String en int"
     ],
     "correct": 0,
-    "explanation": "L’interface peut réagir au changement de sélection."
+    "explanation": "L’interface peut réagir au changement de sélection.",
+    "courseSection": "ch1",
+    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau)."
   },
   {
     "id": "r308-010",
@@ -127,7 +145,9 @@ window.QUESTIONS = [
       "Oui, depuis CSS"
     ],
     "correct": 0,
-    "explanation": "On enregistre le handler, puis le runtime le déclenche."
+    "explanation": "On enregistre le handler, puis le runtime le déclenche.",
+    "courseSection": "ch1",
+    "detail": "Une application événementielle initialise ses composants puis attend les événements (clic, touche, changement de valeur, sélection, message réseau). Le système distribue les événements aux gestionnaires enregistrés."
   },
   {
     "id": "r308-011",
@@ -140,7 +160,9 @@ window.QUESTIONS = [
       "Une modification de sélection"
     ],
     "correct": 0,
-    "explanation": "La déclaration ne décrit pas une interaction."
+    "explanation": "La déclaration ne décrit pas une interaction.",
+    "courseSection": "ch1",
+    "detail": "Déclarer un attribut crée une variable dans le programme, sans interaction utilisateur. Un clic, un changement de sélection ou une frappe sont en revanche des événements transmis aux gestionnaires."
   },
   {
     "id": "r308-012",
@@ -153,7 +175,9 @@ window.QUESTIONS = [
       "Node"
     ],
     "correct": 0,
-    "explanation": "Application fournit le cycle de vie."
+    "explanation": "Application fournit le cycle de vie.",
+    "courseSection": "ch2",
+    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
   },
   {
     "id": "r308-013",
@@ -166,7 +190,9 @@ window.QUESTIONS = [
       "initialize(Stage)"
     ],
     "correct": 0,
-    "explanation": "start est appelée par le runtime."
+    "explanation": "start est appelée par le runtime.",
+    "courseSection": "ch2",
+    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
   },
   {
     "id": "r308-014",
@@ -179,7 +205,9 @@ window.QUESTIONS = [
       "start(args) directement"
     ],
     "correct": 0,
-    "explanation": "Application.launch lance JavaFX."
+    "explanation": "Application.launch lance JavaFX.",
+    "courseSection": "ch2",
+    "detail": "Une application JavaFX étend Application et redéfinit start(Stage primaryStage). launch démarre le runtime JavaFX."
   },
   {
     "id": "r308-015",
@@ -192,7 +220,9 @@ window.QUESTIONS = [
       "Un fichier FXML"
     ],
     "correct": 0,
-    "explanation": "Le Stage est le conteneur de fenêtre."
+    "explanation": "Le Stage est le conteneur de fenêtre.",
+    "courseSection": "ch2",
+    "detail": "Un nouveau Stage sert à ouvrir une fenêtre distincte."
   },
   {
     "id": "r308-016",
@@ -205,7 +235,9 @@ window.QUESTIONS = [
       "Un package"
     ],
     "correct": 0,
-    "explanation": "La Scene comporte un nœud racine."
+    "explanation": "La Scene comporte un nœud racine.",
+    "courseSection": "ch2",
+    "detail": "Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout. Les Node représentent contrôles, formes, images, conteneurs."
   },
   {
     "id": "r308-017",
@@ -218,7 +250,9 @@ window.QUESTIONS = [
       "Un ResultSet"
     ],
     "correct": 0,
-    "explanation": "Le Parent peut contenir des enfants."
+    "explanation": "Le Parent peut contenir des enfants.",
+    "courseSection": "ch2",
+    "detail": "Le Stage représente la fenêtre, la Scene contient le graphe affiché, et le nœud racine est un Parent, souvent un layout."
   },
   {
     "id": "r308-018",
@@ -231,7 +265,9 @@ window.QUESTIONS = [
       "stage.launch(scene)"
     ],
     "correct": 0,
-    "explanation": "setScene définit le contenu visible de la fenêtre."
+    "explanation": "setScene définit le contenu visible de la fenêtre.",
+    "courseSection": "ch2",
+    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible. La taille souhaitée peut être définie lors de la création de la scène, et les layouts adaptent leur contenu à l’espace disponible."
   },
   {
     "id": "r308-019",
@@ -244,7 +280,9 @@ window.QUESTIONS = [
       "setText()"
     ],
     "correct": 0,
-    "explanation": "show rend la fenêtre visible."
+    "explanation": "show rend la fenêtre visible.",
+    "courseSection": "ch2",
+    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible."
   },
   {
     "id": "r308-020",
@@ -257,7 +295,9 @@ window.QUESTIONS = [
       "Seulement avec deux CSS"
     ],
     "correct": 0,
-    "explanation": "Le graphe de scène impose un parent unique."
+    "explanation": "Le graphe de scène impose un parent unique.",
+    "courseSection": "ch2",
+    "detail": "Les Node représentent contrôles, formes, images, conteneurs. Une scène active présente une structure arborescente : un nœud ne peut pas appartenir simultanément à deux parents."
   },
   {
     "id": "r308-021",
@@ -270,7 +310,9 @@ window.QUESTIONS = [
       "Redémarrer la JVM"
     ],
     "correct": 0,
-    "explanation": "Une même fenêtre peut changer d’écran."
+    "explanation": "Une même fenêtre peut changer d’écran.",
+    "courseSection": "ch2",
+    "detail": "Garder le Stage et remplacer sa Scene ou la racine de la Scene existante avec setRoot. Un nouveau Stage sert à ouvrir une fenêtre distincte."
   },
   {
     "id": "r308-022",
@@ -283,7 +325,9 @@ window.QUESTIONS = [
       "N’importe quel executor uniquement"
     ],
     "correct": 0,
-    "explanation": "Le graphe visible est manipulé sur le thread JavaFX."
+    "explanation": "Le graphe visible est manipulé sur le thread JavaFX.",
+    "courseSection": "ch2",
+    "detail": "Les modifications du graphe visible doivent être effectuées sur le JavaFX Application Thread. setScene associe une Scene, setTitle modifie le titre et show rend la fenêtre visible."
   },
   {
     "id": "r308-023",
@@ -296,7 +340,9 @@ window.QUESTIONS = [
       "StackTrace"
     ],
     "correct": 0,
-    "explanation": "VBox organise une colonne."
+    "explanation": "VBox organise une colonne.",
+    "courseSection": "ch3",
+    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-024",
@@ -309,7 +355,9 @@ window.QUESTIONS = [
       "Scene"
     ],
     "correct": 0,
-    "explanation": "HBox organise une ligne."
+    "explanation": "HBox organise une ligne.",
+    "courseSection": "ch3",
+    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-025",
@@ -322,7 +370,9 @@ window.QUESTIONS = [
       "Alert"
     ],
     "correct": 0,
-    "explanation": "GridPane organise une grille."
+    "explanation": "GridPane organise une grille.",
+    "courseSection": "ch3",
+    "detail": "GridPane : labels colonne 0, champs colonne 1. Chaque ligne conserve un alignement naturel, la fenêtre peut être redimensionnée sans calculer des coordonnées en pixels."
   },
   {
     "id": "r308-026",
@@ -335,7 +385,9 @@ window.QUESTIONS = [
       "FlowPane"
     ],
     "correct": 0,
-    "explanation": "BorderPane organise cinq régions."
+    "explanation": "BorderPane organise cinq régions.",
+    "courseSection": "ch3",
+    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-027",
@@ -348,7 +400,9 @@ window.QUESTIONS = [
       "ListView"
     ],
     "correct": 0,
-    "explanation": "StackPane place les enfants empilés."
+    "explanation": "StackPane place les enfants empilés.",
+    "courseSection": "ch3",
+    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-028",
@@ -361,7 +415,9 @@ window.QUESTIONS = [
       "fitWidth"
     ],
     "correct": 0,
-    "explanation": "spacing ajoute un intervalle entre les enfants."
+    "explanation": "spacing ajoute un intervalle entre les enfants.",
+    "courseSection": "ch3",
+    "detail": "VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-029",
@@ -374,7 +430,9 @@ window.QUESTIONS = [
       "Le nombre de threads"
     ],
     "correct": 0,
-    "explanation": "Le padding sépare les enfants de la bordure."
+    "explanation": "Le padding sépare les enfants de la bordure.",
+    "courseSection": "ch3",
+    "detail": "Les layouts organisent les nœuds sans imposer leurs coordonnées absolues. VBox aligne verticalement, HBox horizontalement, BorderPane répartit cinq zones, GridPane organise une grille, StackPane superpose, FlowPane répartit selon l'espace, TilePane en tuiles. spacing règle les intervalles entre enfants, padding les marges internes, alignment l’alignement."
   },
   {
     "id": "r308-030",
@@ -387,7 +445,9 @@ window.QUESTIONS = [
       "MenuItem"
     ],
     "correct": 0,
-    "explanation": "TextArea est conçu pour du texte multilignes."
+    "explanation": "TextArea est conçu pour du texte multilignes.",
+    "courseSection": "ch3",
+    "detail": "TextArea autorise des retours à la ligne et convient à des commentaires longs. TextField est prévu pour une seule ligne et PasswordField masque la saisie."
   },
   {
     "id": "r308-031",
@@ -400,7 +460,9 @@ window.QUESTIONS = [
       "TextArea"
     ],
     "correct": 0,
-    "explanation": "Label présente du texte."
+    "explanation": "Label présente du texte.",
+    "courseSection": "ch3",
+    "detail": "Label affiche une information telle qu'un titre ou un nom de champ, sans zone de saisie modifiable. TextField et TextArea sont conçus pour saisir du texte."
   },
   {
     "id": "r308-032",
@@ -413,7 +475,9 @@ window.QUESTIONS = [
       "Timeline"
     ],
     "correct": 0,
-    "explanation": "Le ToggleGroup gère un choix exclusif."
+    "explanation": "Le ToggleGroup gère un choix exclusif.",
+    "courseSection": "ch3",
+    "detail": "CheckBox, RadioButton → Choix booléen ou exclusif avec ToggleGroup"
   },
   {
     "id": "r308-033",
@@ -426,7 +490,9 @@ window.QUESTIONS = [
       "isSelected()"
     ],
     "correct": 0,
-    "explanation": "getText renvoie le texte du champ."
+    "explanation": "getText renvoie le texte du champ.",
+    "courseSection": "ch3",
+    "detail": "Pour lire une entrée, utiliser getText(), pour la modifier setText()."
   },
   {
     "id": "r308-034",
@@ -439,7 +505,9 @@ window.QUESTIONS = [
       "Une image binaire"
     ],
     "correct": 0,
-    "explanation": "FXML décrit les objets de la scène."
+    "explanation": "FXML décrit les objets de la scène.",
+    "courseSection": "ch4",
+    "detail": "FXML est une description XML des objets JavaFX. Le fichier contient les imports, l’arbre de composants et les propriétés."
   },
   {
     "id": "r308-035",
@@ -452,7 +520,9 @@ window.QUESTIONS = [
       "Task"
     ],
     "correct": 0,
-    "explanation": "FXMLLoader construit le graphe et le contrôleur."
+    "explanation": "FXMLLoader construit le graphe et le contrôleur.",
+    "courseSection": "ch4",
+    "detail": "FXMLLoader charge le FXML et construit le graphe ainsi que le contrôleur indiqué par fx:controller."
   },
   {
     "id": "r308-036",
@@ -465,7 +535,9 @@ window.QUESTIONS = [
       "styleClass"
     ],
     "correct": 0,
-    "explanation": "fx:controller désigne la classe de contrôleur."
+    "explanation": "fx:controller désigne la classe de contrôleur.",
+    "courseSection": "ch4",
+    "detail": "Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur)."
   },
   {
     "id": "r308-037",
@@ -478,7 +550,9 @@ window.QUESTIONS = [
       "font-size"
     ],
     "correct": 0,
-    "explanation": "fx:id correspond au nom de champ."
+    "explanation": "fx:id correspond au nom de champ.",
+    "courseSection": "ch4",
+    "detail": "L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public. L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
   },
   {
     "id": "r308-038",
@@ -491,7 +565,9 @@ window.QUESTIONS = [
       "@Serializable"
     ],
     "correct": 0,
-    "explanation": "FXMLLoader est autorisé à accéder au membre annoté."
+    "explanation": "FXMLLoader est autorisé à accéder au membre annoté.",
+    "courseSection": "ch4",
+    "detail": "Vérifier fx:controller, fx:id, nom et type du champ, @FXML, chargement avec FXMLLoader, et phase d’accès (initialize, pas constructeur)."
   },
   {
     "id": "r308-039",
@@ -504,7 +580,9 @@ window.QUESTIONS = [
       "private Label autre;"
     ],
     "correct": 0,
-    "explanation": "Le nom et le type doivent correspondre."
+    "explanation": "Le nom et le type doivent correspondre.",
+    "courseSection": "ch4",
+    "detail": "L’attribut fx:id doit correspondre exactement au nom de l’attribut Java, typé et marqué @FXML s’il n’est pas public."
   },
   {
     "id": "r308-040",
@@ -517,7 +595,9 @@ window.QUESTIONS = [
       "À chaque clic sur tout bouton"
     ],
     "correct": 0,
-    "explanation": "L’initialisation peut utiliser les nœuds injectés."
+    "explanation": "L’initialisation peut utiliser les nœuds injectés.",
+    "courseSection": "ch4",
+    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
   },
   {
     "id": "r308-041",
@@ -530,7 +610,9 @@ window.QUESTIONS = [
       "JavaFX utilise uniquement static"
     ],
     "correct": 0,
-    "explanation": "L’injection intervient lors du chargement après construction."
+    "explanation": "L’injection intervient lors du chargement après construction.",
+    "courseSection": "ch4",
+    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt."
   },
   {
     "id": "r308-042",
@@ -543,7 +625,9 @@ window.QUESTIONS = [
       "getSource()"
     ],
     "correct": 0,
-    "explanation": "Après load, getController retourne le contrôleur associé."
+    "explanation": "Après load, getController retourne le contrôleur associé.",
+    "courseSection": "ch4",
+    "detail": "L’attribut onAction=\"#convertir\" désigne une méthode du contrôleur. initialize() est appelée après l'injection ; utiliser les champs @FXML dans le constructeur du contrôleur est trop tôt. Pour transmettre l’objet App, charger, récupérer loader.getController(), puis appeler une méthode init(App)."
   },
   {
     "id": "r308-043",
@@ -556,7 +640,9 @@ window.QUESTIONS = [
       "Interdire les FXML"
     ],
     "correct": 0,
-    "explanation": "Les contrôleurs peuvent recevoir une référence App."
+    "explanation": "Les contrôleurs peuvent recevoir une référence App.",
+    "courseSection": "ch4",
+    "detail": "Le TD demande de supprimer des static superflus sur scene et les méthodes d’App : chaque instance dispose de son état. Les contrôleurs reçoivent une référence vers l’instance au lieu de passer par des variables globales."
   },
   {
     "id": "r308-044",
@@ -569,7 +655,9 @@ window.QUESTIONS = [
       ".git"
     ],
     "correct": 0,
-    "explanation": "Les ressources sont empaquetées sur le classpath."
+    "explanation": "Les ressources sont empaquetées sur le classpath.",
+    "courseSection": "ch4",
+    "detail": "Dans un projet Maven, les fichiers Java sont sous src/main/java ; FXML, images et CSS sous src/main/resources."
   },
   {
     "id": "r308-045",
@@ -582,7 +670,9 @@ window.QUESTIONS = [
       "setOnScroll uniquement"
     ],
     "correct": 0,
-    "explanation": "OnAction répond à l’activation logique."
+    "explanation": "OnAction répond à l’activation logique.",
+    "courseSection": "ch5",
+    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
   },
   {
     "id": "r308-046",
@@ -595,7 +685,9 @@ window.QUESTIONS = [
       "setOnSucceeded"
     ],
     "correct": 0,
-    "explanation": "Elle reçoit un MouseEvent."
+    "explanation": "Elle reçoit un MouseEvent.",
+    "courseSection": "ch5",
+    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
   },
   {
     "id": "r308-047",
@@ -608,7 +700,9 @@ window.QUESTIONS = [
       "handler(event) = clic"
     ],
     "correct": 0,
-    "explanation": "La syntaxe Java d’une lambda utilise ->."
+    "explanation": "La syntaxe Java d’une lambda utilise ->.",
+    "courseSection": "ch5",
+    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible. Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation."
   },
   {
     "id": "r308-048",
@@ -621,7 +715,9 @@ window.QUESTIONS = [
       "Scene"
     ],
     "correct": 0,
-    "explanation": "ActionEvent contient le contexte d’action."
+    "explanation": "ActionEvent contient le contexte d’action.",
+    "courseSection": "ch5",
+    "detail": "Un événement représente une action du système ou de l’utilisateur. Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount()."
   },
   {
     "id": "r308-049",
@@ -634,7 +730,9 @@ window.QUESTIONS = [
       "Node uniquement"
     ],
     "correct": 0,
-    "explanation": "MouseEvent correspond à une action de souris."
+    "explanation": "MouseEvent correspond à une action de souris.",
+    "courseSection": "ch5",
+    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris."
   },
   {
     "id": "r308-050",
@@ -647,7 +745,9 @@ window.QUESTIONS = [
       "getCount()"
     ],
     "correct": 0,
-    "explanation": "getClickCount permet de distinguer simple et double clic."
+    "explanation": "getClickCount permet de distinguer simple et double clic.",
+    "courseSection": "ch5",
+    "detail": "getClickCount() appartient à MouseEvent et permet par exemple de distinguer un clic d'un double-clic. Il ne renvoie ni la position du pointeur ni l'objet source."
   },
   {
     "id": "r308-051",
@@ -660,7 +760,9 @@ window.QUESTIONS = [
       "getText() obligatoirement"
     ],
     "correct": 0,
-    "explanation": "getSource retourne la source de l’événement."
+    "explanation": "getSource retourne la source de l’événement.",
+    "courseSection": "ch5",
+    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible."
   },
   {
     "id": "r308-052",
@@ -673,7 +775,9 @@ window.QUESTIONS = [
       "getItems()"
     ],
     "correct": 0,
-    "explanation": "isSelected représente l’état coché."
+    "explanation": "isSelected représente l’état coché.",
+    "courseSection": "ch5",
+    "detail": "Un CheckMenuItem indique son état via isSelected()."
   },
   {
     "id": "r308-053",
@@ -686,7 +790,9 @@ window.QUESTIONS = [
       "Le nouveau est ignoré"
     ],
     "correct": 0,
-    "explanation": "Une méthode set définit une seule valeur de propriété."
+    "explanation": "Une méthode set définit une seule valeur de propriété.",
+    "courseSection": "ch5",
+    "detail": "Le code event -> { ... } est une lambda implémentant une interface fonctionnelle EventHandler. setOnAction remplace le gestionnaire de cette propriété, tandis que addEventHandler peut en enregistrer plusieurs. getSource() permet d’identifier la source d’événement, getTarget() la cible."
   },
   {
     "id": "r308-054",
@@ -699,7 +805,9 @@ window.QUESTIONS = [
       "Il est réservé à ListView"
     ],
     "correct": 0,
-    "explanation": "L’action logique est accessible par différents moyens."
+    "explanation": "L’action logique est accessible par différents moyens.",
+    "courseSection": "ch5",
+    "detail": "Le gestionnaire reçoit un objet contenant le contexte, par exemple ActionEvent et MouseEvent. setOnAction réagit à l’activation logique d’un bouton (clavier ou souris) ou MenuItem ; setOnMouseClicked répond à un clic de souris sur un Node et permet getClickCount(). Une action clavier n’est pas forcément un clic de souris."
   },
   {
     "id": "r308-055",
@@ -712,7 +820,9 @@ window.QUESTIONS = [
       "remove()"
     ],
     "correct": 0,
-    "explanation": "consume marque l’événement comme consommé."
+    "explanation": "consume marque l’événement comme consommé.",
+    "courseSection": "ch5",
+    "detail": "Un événement peut passer par la phase de capture (event filters) puis remonter aux parents (handlers) ; consume() interrompt sa propagation."
   },
   {
     "id": "r308-056",
@@ -725,7 +835,9 @@ window.QUESTIONS = [
       "Appeler FXMLLoader sans Stage"
     ],
     "correct": 0,
-    "explanation": "Un Stage correspond à une fenêtre."
+    "explanation": "Un Stage correspond à une fenêtre.",
+    "courseSection": "ch6",
+    "detail": "Un Stage secondaire crée une fenêtre distincte. On peut lui définir un propriétaire et une modalité. La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs."
   },
   {
     "id": "r308-057",
@@ -738,7 +850,9 @@ window.QUESTIONS = [
       "AlertType.OK"
     ],
     "correct": 0,
-    "explanation": "ERROR signale un problème."
+    "explanation": "ERROR signale un problème.",
+    "courseSection": "ch6",
+    "detail": "ERROR adapte le dialogue à une situation d'échec, par exemple une valeur impossible à interpréter. WARNING signale un avertissement et CONFIRMATION demande une décision."
   },
   {
     "id": "r308-058",
@@ -751,7 +865,9 @@ window.QUESTIONS = [
       "AlertType.INPUT"
     ],
     "correct": 0,
-    "explanation": "CONFIRMATION demande typiquement OK ou Cancel."
+    "explanation": "CONFIRMATION demande typiquement OK ou Cancel.",
+    "courseSection": "ch6",
+    "detail": "Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
   },
   {
     "id": "r308-059",
@@ -764,7 +880,9 @@ window.QUESTIONS = [
       "setOnAction()"
     ],
     "correct": 0,
-    "explanation": "HeaderText correspond à la zone d’en-tête."
+    "explanation": "HeaderText correspond à la zone d’en-tête.",
+    "courseSection": "ch6",
+    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
   },
   {
     "id": "r308-060",
@@ -777,7 +895,9 @@ window.QUESTIONS = [
       "setGraphicText()"
     ],
     "correct": 0,
-    "explanation": "ContentText est le corps du message."
+    "explanation": "ContentText est le corps du message.",
+    "courseSection": "ch6",
+    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
   },
   {
     "id": "r308-061",
@@ -790,7 +910,9 @@ window.QUESTIONS = [
       "showAndWait crée un Thread"
     ],
     "correct": 0,
-    "explanation": "show affiche sans attendre le résultat."
+    "explanation": "show affiche sans attendre le résultat.",
+    "courseSection": "ch6",
+    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
   },
   {
     "id": "r308-062",
@@ -803,7 +925,9 @@ window.QUESTIONS = [
       "Stage"
     ],
     "correct": 0,
-    "explanation": "Optional représente un résultat pouvant être absent."
+    "explanation": "Optional représente un résultat pouvant être absent.",
+    "courseSection": "ch6",
+    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface)."
   },
   {
     "id": "r308-063",
@@ -816,7 +940,9 @@ window.QUESTIONS = [
       "int"
     ],
     "correct": 0,
-    "explanation": "La réponse est une chaîne facultative."
+    "explanation": "La réponse est une chaîne facultative.",
+    "courseSection": "ch6",
+    "detail": "TextInputDialog retourne Optional<String> ; traiter l’annulation sans appeler directement get()."
   },
   {
     "id": "r308-064",
@@ -829,7 +955,9 @@ window.QUESTIONS = [
       "SQLException"
     ],
     "correct": 0,
-    "explanation": "Il faut contrôler la présence."
+    "explanation": "Il faut contrôler la présence.",
+    "courseSection": "ch6",
+    "detail": "Un Optional vide n'a aucune valeur : appeler get() lève NoSuchElementException. Pour un dialogue fermé sans choix, utiliser isPresent(), ifPresent ou orElse selon le cas."
   },
   {
     "id": "r308-065",
@@ -842,7 +970,9 @@ window.QUESTIONS = [
       "STAGE_MODAL"
     ],
     "correct": 0,
-    "explanation": "WINDOW_MODAL concerne la fenêtre propriétaire."
+    "explanation": "WINDOW_MODAL concerne la fenêtre propriétaire.",
+    "courseSection": "ch6",
+    "detail": "La modalité WINDOW_MODAL bloque les interactions avec sa fenêtre propriétaire, APPLICATION_MODAL avec les autres fenêtres de l’application, tandis qu'une fenêtre non modale laisse l’utilisateur interagir ailleurs."
   },
   {
     "id": "r308-066",
@@ -855,7 +985,9 @@ window.QUESTIONS = [
       "result.isEmpty()"
     ],
     "correct": 0,
-    "explanation": "L’Optional est testé sans accès dangereux."
+    "explanation": "L’Optional est testé sans accès dangereux.",
+    "courseSection": "ch6",
+    "detail": "Alert utilise un type INFORMATION, WARNING, ERROR, CONFIRMATION ou NONE. setTitle modifie le titre ; setHeaderText et setContentText contrôlent les textes. show affiche sans attendre ; showAndWait attend une réponse et retourne un Optional<ButtonType> (une boucle événementielle imbriquée continue de gérer l’interface). Dans une confirmation, vérifier que le résultat correspond à ButtonType.OK avant d’effectuer l’action."
   },
   {
     "id": "r308-067",
@@ -868,7 +1000,9 @@ window.QUESTIONS = [
       "ArrayList<Stage>"
     ],
     "correct": 0,
-    "explanation": "ListView est un contrôle générique."
+    "explanation": "ListView est un contrôle générique.",
+    "courseSection": "ch7",
+    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
   },
   {
     "id": "r308-068",
@@ -881,7 +1015,9 @@ window.QUESTIONS = [
       "films.getSelectionModel().add(f)"
     ],
     "correct": 0,
-    "explanation": "getItems donne l’ObservableList."
+    "explanation": "getItems donne l’ObservableList.",
+    "courseSection": "ch7",
+    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
   },
   {
     "id": "r308-069",
@@ -894,7 +1030,9 @@ window.QUESTIONS = [
       "getClickCount()"
     ],
     "correct": 0,
-    "explanation": "Le modèle de sélection fournit la valeur."
+    "explanation": "Le modèle de sélection fournit la valeur.",
+    "courseSection": "ch7",
+    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
   },
   {
     "id": "r308-070",
@@ -907,7 +1045,9 @@ window.QUESTIONS = [
       "Integer.MAX_VALUE"
     ],
     "correct": 0,
-    "explanation": "Le premier indice valide est 0."
+    "explanation": "Le premier indice valide est 0.",
+    "courseSection": "ch7",
+    "detail": "JavaFX utilise -1 pour indiquer qu'aucune position n'est sélectionnée. L'indice 0 est celui du premier élément et ne veut pas dire que la liste n'a pas de sélection."
   },
   {
     "id": "r308-071",
@@ -920,7 +1060,9 @@ window.QUESTIONS = [
       "Une exception toujours"
     ],
     "correct": 0,
-    "explanation": "Il faut vérifier l’absence de sélection."
+    "explanation": "Il faut vérifier l’absence de sélection.",
+    "courseSection": "ch7",
+    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
   },
   {
     "id": "r308-072",
@@ -933,7 +1075,9 @@ window.QUESTIONS = [
       "setSelectedItem(2)"
     ],
     "correct": 0,
-    "explanation": "Les indices commencent à 0."
+    "explanation": "Les indices commencent à 0.",
+    "courseSection": "ch7",
+    "detail": "Les indices commencent à 0 : select(0) choisit le premier élément, select(1) le deuxième. Vérifier que la liste contient au moins deux éléments."
   },
   {
     "id": "r308-073",
@@ -946,7 +1090,9 @@ window.QUESTIONS = [
       "valueOf()"
     ],
     "correct": 0,
-    "explanation": "Le modèle de sélection expose la propriété."
+    "explanation": "Le modèle de sélection expose la propriété.",
+    "courseSection": "ch7",
+    "detail": "ListView<T> affiche des objets d'une ObservableList. getItems() renvoie la liste modifiable, items.add() ajoute un élément. getSelectionModel() gère sélection et désélection ; getSelectedItem() renvoie l'objet sélectionné ou null, getSelectedIndex() retourne -1 lorsqu'il n’y a pas de sélection. select(index) ou select(objet) modifie la sélection. selectedItemProperty().addListener(...) réagit à un changement de sélection et fournit ancienne/nouvelle valeurs."
   },
   {
     "id": "r308-074",
@@ -959,7 +1105,9 @@ window.QUESTIONS = [
       "Le code du modèle Film"
     ],
     "correct": 0,
-    "explanation": "La fabrique crée des ListCell adaptées."
+    "explanation": "La fabrique crée des ListCell adaptées.",
+    "courseSection": "ch7",
+    "detail": "Par défaut, une cellule peut utiliser toString() pour le rendu. Une cellFactory personnalise l'apparence avec une ListCell<Film>."
   },
   {
     "id": "r308-075",
@@ -972,7 +1120,9 @@ window.QUESTIONS = [
       "call() uniquement"
     ],
     "correct": 0,
-    "explanation": "updateItem met à jour le contenu associé."
+    "explanation": "updateItem met à jour le contenu associé.",
+    "courseSection": "ch7",
+    "detail": "Une cellFactory personnalise l'apparence avec une ListCell<Film>. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
   },
   {
     "id": "r308-076",
@@ -985,7 +1135,9 @@ window.QUESTIONS = [
       "Appeler showAndWait systématiquement"
     ],
     "correct": 0,
-    "explanation": "Les cellules sont réutilisées."
+    "explanation": "Les cellules sont réutilisées.",
+    "courseSection": "ch7",
+    "detail": "Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
   },
   {
     "id": "r308-077",
@@ -998,7 +1150,9 @@ window.QUESTIONS = [
       "Annuler l’événement"
     ],
     "correct": 0,
-    "explanation": "L’appel parent met à jour la cellule de base."
+    "explanation": "L’appel parent met à jour la cellule de base.",
+    "courseSection": "ch7",
+    "detail": "Une cellFactory personnalise l'apparence avec une ListCell<Film>. Les cellules sont réutilisées lors du défilement : updateItem doit appeler super.updateItem puis vider texte et graphic quand empty est vrai ou item null."
   },
   {
     "id": "r308-078",
@@ -1011,7 +1165,9 @@ window.QUESTIONS = [
       "FileWriter"
     ],
     "correct": 0,
-    "explanation": "Image contient les données."
+    "explanation": "Image contient les données.",
+    "courseSection": "ch8",
+    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
   },
   {
     "id": "r308-079",
@@ -1024,7 +1180,9 @@ window.QUESTIONS = [
       "TextArea"
     ],
     "correct": 0,
-    "explanation": "ImageView est le Node d’affichage."
+    "explanation": "ImageView est le Node d’affichage.",
+    "courseSection": "ch8",
+    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
   },
   {
     "id": "r308-080",
@@ -1037,7 +1195,9 @@ window.QUESTIONS = [
       "setManaged(true)"
     ],
     "correct": 0,
-    "explanation": "La conservation du ratio évite la déformation."
+    "explanation": "La conservation du ratio évite la déformation.",
+    "courseSection": "ch8",
+    "detail": "Image contient les pixels d’une ressource ; ImageView est le nœud qui affiche cette image dans le graphe. setFitWidth, setFitHeight et setPreserveRatio(true) contrôlent le rendu."
   },
   {
     "id": "r308-081",
@@ -1050,7 +1210,9 @@ window.QUESTIONS = [
       "Une IOException systématiquement"
     ],
     "correct": 0,
-    "explanation": "Il faut vérifier avant toExternalForm."
+    "explanation": "Il faut vérifier avant toExternalForm.",
+    "courseSection": "ch8",
+    "detail": "Tester null avant toExternalForm pour diagnostiquer une ressource introuvable."
   },
   {
     "id": "r308-082",
@@ -1063,7 +1225,9 @@ window.QUESTIONS = [
       "Un package Java nommé icons.png"
     ],
     "correct": 0,
-    "explanation": "Le slash initial vise la racine."
+    "explanation": "Le slash initial vise la racine.",
+    "courseSection": "ch8",
+    "detail": "Un chemin sans / est relatif au package de la classe ; un chemin commençant par / vise la racine du classpath. getResource retourne null si le chemin est erroné, d’où une vérification utile."
   },
   {
     "id": "r308-083",
@@ -1076,7 +1240,9 @@ window.QUESTIONS = [
       "stage.setCSS(url)"
     ],
     "correct": 0,
-    "explanation": "getStylesheets fournit la liste des styles."
+    "explanation": "getStylesheets fournit la liste des styles.",
+    "courseSection": "ch8",
+    "detail": "Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets()."
   },
   {
     "id": "r308-084",
@@ -1089,7 +1255,9 @@ window.QUESTIONS = [
       "@button"
     ],
     "correct": 0,
-    "explanation": "Un point indique une classe CSS."
+    "explanation": "Un point indique une classe CSS.",
+    "courseSection": "ch8",
+    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
   },
   {
     "id": "r308-085",
@@ -1102,7 +1270,9 @@ window.QUESTIONS = [
       "@valider"
     ],
     "correct": 0,
-    "explanation": "Le dièse indique un identifiant."
+    "explanation": "Le dièse indique un identifiant.",
+    "courseSection": "ch8",
+    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
   },
   {
     "id": "r308-086",
@@ -1115,7 +1285,9 @@ window.QUESTIONS = [
       "textProperty: white;"
     ],
     "correct": 0,
-    "explanation": "Les styles JavaFX utilisent notamment -fx-text-fill."
+    "explanation": "Les styles JavaFX utilisent notamment -fx-text-fill.",
+    "courseSection": "ch8",
+    "detail": "Une feuille CSS JavaFX peut être ajoutée à scene.getStylesheets(). Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
   },
   {
     "id": "r308-087",
@@ -1128,7 +1300,9 @@ window.QUESTIONS = [
       "Le texte des boutons uniquement"
     ],
     "correct": 0,
-    "explanation": "> est un combinator d’enfant direct."
+    "explanation": "> est un combinator d’enfant direct.",
+    "courseSection": "ch8",
+    "detail": "Le style utilise notamment des propriétés -fx- (par ex. -fx-background-color, -fx-font-size). .button cible les éléments de classe CSS button, #valider cible un identifiant CSS défini avec setId, et .sidebar > .button les boutons enfants directs de sidebar."
   },
   {
     "id": "r308-088",
@@ -1141,7 +1315,9 @@ window.QUESTIONS = [
       "@FXML"
     ],
     "correct": 0,
-    "explanation": "hover désigne une pseudo-classe."
+    "explanation": "hover désigne une pseudo-classe.",
+    "courseSection": "ch8",
+    "detail": "La pseudo-classe :hover s’applique au survol. getStyleClass().add permet d'ajouter une classe. fx:id sert à l’injection FXML et id au ciblage CSS, même si FXMLLoader peut synchroniser l’id d’un Node dans certains cas."
   },
   {
     "id": "r308-089",
@@ -1154,7 +1330,9 @@ window.QUESTIONS = [
       "setHgap(40)"
     ],
     "correct": 0,
-    "explanation": "translate déplace le rendu."
+    "explanation": "translate déplace le rendu.",
+    "courseSection": "ch9",
+    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
   },
   {
     "id": "r308-090",
@@ -1167,7 +1345,9 @@ window.QUESTIONS = [
       "setTitle()"
     ],
     "correct": 0,
-    "explanation": "setRotate est une propriété angulaire."
+    "explanation": "setRotate est une propriété angulaire.",
+    "courseSection": "ch9",
+    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
   },
   {
     "id": "r308-091",
@@ -1180,7 +1360,9 @@ window.QUESTIONS = [
       "Fixe la largeur à 2 pixels"
     ],
     "correct": 0,
-    "explanation": "scale change l’échelle."
+    "explanation": "scale change l’échelle.",
+    "courseSection": "ch9",
+    "detail": "Un Node a des propriétés de translation (setTranslateX/Y), rotation (setRotate) et échelle (setScaleX/Y)."
   },
   {
     "id": "r308-092",
@@ -1193,7 +1375,9 @@ window.QUESTIONS = [
       "getSelectionModel()"
     ],
     "correct": 0,
-    "explanation": "La liste de transformations permet d’ajouter Rotate, Scale, etc."
+    "explanation": "La liste de transformations permet d’ajouter Rotate, Scale, etc.",
+    "courseSection": "ch9",
+    "detail": "Les transformations plus personnalisées peuvent être ajoutées à getTransforms() : Translate, Rotate, Scale, Shear, Affine, etc."
   },
   {
     "id": "r308-093",
@@ -1206,7 +1390,9 @@ window.QUESTIONS = [
       "Un conteneur de nœuds"
     ],
     "correct": 0,
-    "explanation": "Timeline coordonne des animations dans le temps."
+    "explanation": "Timeline coordonne des animations dans le temps.",
+    "courseSection": "ch9",
+    "detail": "Timeline et Transition sont conçues pour faire progresser l'animation avec le runtime."
   },
   {
     "id": "r308-094",
@@ -1219,7 +1405,9 @@ window.QUESTIONS = [
       "Un fichier image"
     ],
     "correct": 0,
-    "explanation": "Le keyframe définit un point temporel."
+    "explanation": "Le keyframe définit un point temporel.",
+    "courseSection": "ch9",
+    "detail": "Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens."
   },
   {
     "id": "r308-095",
@@ -1232,7 +1420,9 @@ window.QUESTIONS = [
       "Un port réseau"
     ],
     "correct": 0,
-    "explanation": "Elle associe propriété et valeur finale."
+    "explanation": "Elle associe propriété et valeur finale.",
+    "courseSection": "ch9",
+    "detail": "Une Timeline organise des KeyFrame à des instants donnés, et KeyValue associe une propriété animable à une valeur. play() démarre, pause() suspend, stop() arrête. setCycleCount(Animation.INDEFINITE) peut répéter sans fin, setAutoReverse(true) alterne le sens."
   },
   {
     "id": "r308-096",
@@ -1245,7 +1435,9 @@ window.QUESTIONS = [
       "runTask()"
     ],
     "correct": 0,
-    "explanation": "play démarre l’animation."
+    "explanation": "play démarre l’animation.",
+    "courseSection": "ch9",
+    "detail": "play() lance ou reprend l'animation selon son état. Une Timeline définit les instants et valeurs des propriétés, mais sa création ne démarre pas seule son exécution."
   },
   {
     "id": "r308-097",
@@ -1258,7 +1450,9 @@ window.QUESTIONS = [
       "setOpacity(1)"
     ],
     "correct": 0,
-    "explanation": "INDEFINITE indique une répétition sans fin."
+    "explanation": "INDEFINITE indique une répétition sans fin.",
+    "courseSection": "ch9",
+    "detail": "setCycleCount(Animation.INDEFINITE) fait répéter les cycles jusqu'à ce que le programme arrête l'animation. Un nombre entier fixe limite le nombre de cycles."
   },
   {
     "id": "r308-098",
@@ -1271,7 +1465,9 @@ window.QUESTIONS = [
       "Inverser le thread"
     ],
     "correct": 0,
-    "explanation": "Les cycles successifs alternent le sens."
+    "explanation": "Les cycles successifs alternent le sens.",
+    "courseSection": "ch9",
+    "detail": "Avec autoReverse, le deuxième cycle parcourt les valeurs dans le sens inverse du premier. Pour observer cet aller-retour, prévoir plusieurs cycles, le cas échéant indéfiniment."
   },
   {
     "id": "r308-099",
@@ -1284,7 +1480,9 @@ window.QUESTIONS = [
       "TextInputDialog"
     ],
     "correct": 0,
-    "explanation": "FadeTransition anime l’opacité."
+    "explanation": "FadeTransition anime l’opacité.",
+    "courseSection": "ch9",
+    "detail": "JavaFX fournit aussi des transitions spécialisées (TranslateTransition, RotateTransition, FadeTransition)."
   },
   {
     "id": "r308-100",
@@ -1297,7 +1495,9 @@ window.QUESTIONS = [
       "Un executor JDBC obligatoire"
     ],
     "correct": 0,
-    "explanation": "Le thread graphique gère événements et scène."
+    "explanation": "Le thread graphique gère événements et scène.",
+    "courseSection": "ch10",
+    "detail": "Le JavaFX Application Thread traite les interactions et modifications de la scène."
   },
   {
     "id": "r308-101",
@@ -1310,7 +1510,9 @@ window.QUESTIONS = [
       "Les CSS sont tous réinitialisés"
     ],
     "correct": 0,
-    "explanation": "Le gestionnaire monopolise le thread graphique."
+    "explanation": "Le gestionnaire monopolise le thread graphique.",
+    "courseSection": "ch10",
+    "detail": "Si un gestionnaire exécute un long téléchargement ou Thread.sleep, le thread ne peut plus traiter les événements et l'interface se fige."
   },
   {
     "id": "r308-102",
@@ -1323,7 +1525,9 @@ window.QUESTIONS = [
       "ListCell<V> uniquement"
     ],
     "correct": 0,
-    "explanation": "Task encapsule un traitement asynchrone."
+    "explanation": "Task encapsule un traitement asynchrone.",
+    "courseSection": "ch10",
+    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
   },
   {
     "id": "r308-103",
@@ -1336,7 +1540,9 @@ window.QUESTIONS = [
       "showAndWait()"
     ],
     "correct": 0,
-    "explanation": "call exécute la computation."
+    "explanation": "call exécute la computation.",
+    "courseSection": "ch10",
+    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
   },
   {
     "id": "r308-104",
@@ -1349,7 +1555,9 @@ window.QUESTIONS = [
       "Aucun"
     ],
     "correct": 0,
-    "explanation": "La Task effectue le travail lourd hors de l’UI."
+    "explanation": "La Task effectue le travail lourd hors de l’UI.",
+    "courseSection": "ch10",
+    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V."
   },
   {
     "id": "r308-105",
@@ -1362,7 +1570,9 @@ window.QUESTIONS = [
       "setCellFactory"
     ],
     "correct": 0,
-    "explanation": "onSucceeded indique l’état SUCCEEDED."
+    "explanation": "onSucceeded indique l’état SUCCEEDED.",
+    "courseSection": "ch10",
+    "detail": "setOnSucceeded enregistre le traitement exécuté lorsque la Task termine normalement. Le résultat est alors disponible via getValue() ; setOnFailed traite au contraire l'échec."
   },
   {
     "id": "r308-106",
@@ -1375,7 +1585,9 @@ window.QUESTIONS = [
       "getHeaderText()"
     ],
     "correct": 0,
-    "explanation": "La valeur contient le résultat de call."
+    "explanation": "La valeur contient le résultat de call.",
+    "courseSection": "ch10",
+    "detail": "Task<V> représente un calcul asynchrone. call() s’exécute dans le thread de fond et retourne V. On peut utiliser updateProgress et updateMessage pour informer l’interface ; succeeded(), failed(), cancelled() et les gestionnaires onSucceeded/onFailed sont appelés sur le thread JavaFX. getValue() fournit le résultat en cas de réussite, getException() l'erreur."
   },
   {
     "id": "r308-107",
@@ -1388,7 +1600,9 @@ window.QUESTIONS = [
       "getStylesheets()"
     ],
     "correct": 0,
-    "explanation": "updateProgress publie les mises à jour de progression."
+    "explanation": "updateProgress publie les mises à jour de progression.",
+    "courseSection": "ch10",
+    "detail": "updateProgress(travailEffectue, travailTotal) communique la progression de la Task de manière adaptée à JavaFX. Une ProgressBar peut être liée à progressProperty() sans modifier directement le contrôle depuis call()."
   },
   {
     "id": "r308-108",
@@ -1401,7 +1615,9 @@ window.QUESTIONS = [
       "new Scene sans synchronisation systématiquement"
     ],
     "correct": 0,
-    "explanation": "runLater enfile le traitement sur le thread JavaFX."
+    "explanation": "runLater enfile le traitement sur le thread JavaFX.",
+    "courseSection": "ch10",
+    "detail": "Exécuter le travail lourd hors du thread graphique, puis remettre les changements de vue sur ce thread (Platform.runLater ou mécanismes de Task)."
   },
   {
     "id": "r308-109",
@@ -1414,7 +1630,9 @@ window.QUESTIONS = [
       "isVisible()"
     ],
     "correct": 0,
-    "explanation": "L’annulation est coopérative."
+    "explanation": "L’annulation est coopérative.",
+    "courseSection": "ch10",
+    "detail": "L’annulation est coopérative : vérifier isCancelled()."
   },
   {
     "id": "r308-110",
@@ -1427,7 +1645,9 @@ window.QUESTIONS = [
       "Oui uniquement après getValue()"
     ],
     "correct": 0,
-    "explanation": "Une Task est à usage unique ; créer une nouvelle Task."
+    "explanation": "Une Task est à usage unique ; créer une nouvelle Task.",
+    "courseSection": "ch10",
+    "detail": "L’annulation est coopérative : vérifier isCancelled(). Une Task n’est pas réutilisable après exécution."
   },
   {
     "id": "r308-111",
@@ -1440,7 +1660,9 @@ window.QUESTIONS = [
       "c*5.0/9+32"
     ],
     "correct": 0,
-    "explanation": "La pente est 9/5 et le décalage 32."
+    "explanation": "La pente est 9/5 et le décalage 32.",
+    "courseSection": "ch11",
+    "detail": "Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9."
   },
   {
     "id": "r308-112",
@@ -1453,7 +1675,9 @@ window.QUESTIONS = [
       "f*5.0/9+32"
     ],
     "correct": 0,
-    "explanation": "On inverse la transformation."
+    "explanation": "On inverse la transformation.",
+    "courseSection": "ch11",
+    "detail": "Le convertisseur Celsius/Fahrenheit illustre App, FXML, injection des champs, événements, validation et ImageView. La formule C → F est C×9/5+32 ; F → C est (F−32)×5/9."
   },
   {
     "id": "r308-113",
@@ -1466,7 +1690,9 @@ window.QUESTIONS = [
       "-32 °F"
     ],
     "correct": 0,
-    "explanation": "0×9/5+32=32."
+    "explanation": "0×9/5+32=32.",
+    "courseSection": "ch11",
+    "detail": "La formule est F = C × 9/5 + 32. Pour 0 °C, le premier terme vaut 0 ; on obtient donc 32 °F, le point de congélation de l'eau à pression normale."
   },
   {
     "id": "r308-114",
@@ -1479,7 +1705,9 @@ window.QUESTIONS = [
       "180 °C"
     ],
     "correct": 0,
-    "explanation": "(212−32)×5/9=100."
+    "explanation": "(212−32)×5/9=100.",
+    "courseSection": "ch11",
+    "detail": "La conversion inverse est C = (F − 32) × 5/9. Pour 212 °F : (212 − 32) × 5/9 = 180 × 5/9 = 100 °C."
   },
   {
     "id": "r308-115",
@@ -1492,7 +1720,9 @@ window.QUESTIONS = [
       "InterruptedException"
     ],
     "correct": 0,
-    "explanation": "Une chaîne vide ne représente pas un nombre."
+    "explanation": "Une chaîne vide ne représente pas un nombre.",
+    "courseSection": "ch11",
+    "detail": "Double.parseDouble attend une chaîne représentant un nombre. La chaîne vide n'en est pas un ; il faut valider la saisie et intercepter NumberFormatException pour afficher un message compréhensible."
   },
   {
     "id": "r308-116",
@@ -1505,7 +1735,9 @@ window.QUESTIONS = [
       "Le FXML ne permet qu'un seul onAction"
     ],
     "correct": 0,
-    "explanation": "getSource permet de distinguer leur action."
+    "explanation": "getSource permet de distinguer leur action.",
+    "courseSection": "ch11",
+    "detail": "L’action unique du contrôleur peut distinguer les boutons avec ActionEvent.getSource()."
   },
   {
     "id": "r308-117",
@@ -1518,7 +1750,9 @@ window.QUESTIONS = [
       "Uniquement dans une CSS"
     ],
     "correct": 0,
-    "explanation": "Le modèle conserve les données."
+    "explanation": "Le modèle conserve les données.",
+    "courseSection": "ch11",
+    "detail": "Le gestionnaire de films illustre le modèle (Film avec titre et avis), la vue (TextField, TextArea, ListView), et le contrôleur."
   },
   {
     "id": "r308-118",
@@ -1531,7 +1765,9 @@ window.QUESTIONS = [
       "Dans la CSS"
     ],
     "correct": 0,
-    "explanation": "initialize dispose des composants construits."
+    "explanation": "initialize dispose des composants construits.",
+    "courseSection": "ch11",
+    "detail": "Installer les gestionnaires utilisant des champs injectés dans initialize()."
   },
   {
     "id": "r308-119",
@@ -1544,7 +1780,9 @@ window.QUESTIONS = [
       "Tester seulement la largeur"
     ],
     "correct": 0,
-    "explanation": "Sans sélection, aucun Film n’est disponible."
+    "explanation": "Sans sélection, aucun Film n’est disponible.",
+    "courseSection": "ch11",
+    "detail": "À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte."
   },
   {
     "id": "r308-120",
@@ -1557,7 +1795,9 @@ window.QUESTIONS = [
       "titre.startsWith(\"-\")"
     ],
     "correct": 0,
-    "explanation": "Le signe initial de l’avis détermine le rendu."
+    "explanation": "Le signe initial de l’avis détermine le rendu.",
+    "courseSection": "ch11",
+    "detail": "Le TD représente un avis positif par un signe + au début de la chaîne. startsWith(\"+\") vérifie précisément ce préfixe et évite de considérer un + présent au milieu du commentaire."
   },
   {
     "id": "r308-121",
@@ -1570,6 +1810,8 @@ window.QUESTIONS = [
       "Ignorer le champ de titre"
     ],
     "correct": 0,
-    "explanation": "La validation protège la cohérence du modèle."
+    "explanation": "La validation protège la cohérence du modèle.",
+    "courseSection": "ch11",
+    "detail": "À l’ajout, valider titre et avis, instancier Film puis l'ajouter à getItems(). Lors du double clic, vérifier getSelectedItem() avant de créer une alerte."
   }
 ];

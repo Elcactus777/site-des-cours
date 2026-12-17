@@ -10,7 +10,9 @@ window.QUESTIONS = [
       "Il interdit les connexions"
     ],
     "correct": 0,
-    "explanation": "Il écoute et répond aux demandes autorisées."
+    "explanation": "Il écoute et répond aux demandes autorisées.",
+    "courseSection": "ch1",
+    "detail": "Un client demande un service ; le serveur attend, traite et répond. Windows Server fournit ces services sous forme de rôles (AD DS, DNS, DHCP, fichiers, IIS, impression)."
   },
   {
     "id": "r303-002",
@@ -23,7 +25,9 @@ window.QUESTIONS = [
       "SMB"
     ],
     "correct": 0,
-    "explanation": "AD DS fournit le service d'annuaire du domaine."
+    "explanation": "AD DS fournit le service d'annuaire du domaine.",
+    "courseSection": "ch1",
+    "detail": "Windows Server fournit ces services sous forme de rôles (AD DS, DNS, DHCP, fichiers, IIS, impression)."
   },
   {
     "id": "r303-003",
@@ -36,7 +40,9 @@ window.QUESTIONS = [
       "LDAP"
     ],
     "correct": 0,
-    "explanation": "DHCP fournit notamment adresse, masque et options."
+    "explanation": "DHCP fournit notamment adresse, masque et options.",
+    "courseSection": "ch1",
+    "detail": "Le DNS résout des noms ; DHCP attribue des paramètres IP ; AD DS fournit identités et authentification ; SMB partage des fichiers ; IIS sert des applications web."
   },
   {
     "id": "r303-004",
@@ -49,7 +55,9 @@ window.QUESTIONS = [
       "DNS uniquement"
     ],
     "correct": 0,
-    "explanation": "IIS est le serveur web Microsoft."
+    "explanation": "IIS est le serveur web Microsoft.",
+    "courseSection": "ch1",
+    "detail": "Windows Server fournit ces services sous forme de rôles (AD DS, DNS, DHCP, fichiers, IIS, impression)."
   },
   {
     "id": "r303-005",
@@ -62,7 +70,9 @@ window.QUESTIONS = [
       "Le DNS devient inutile"
     ],
     "correct": 0,
-    "explanation": "Le matériel est un point de défaillance commun."
+    "explanation": "Le matériel est un point de défaillance commun.",
+    "courseSection": "ch1",
+    "detail": "Un physique, tous les rôles → Économique mais panne commune, concurrence CPU/RAM/disque."
   },
   {
     "id": "r303-006",
@@ -75,7 +85,9 @@ window.QUESTIONS = [
       "Interdiction de déplacer une VM"
     ],
     "correct": 0,
-    "explanation": "La disponibilité dépend de la configuration du cluster."
+    "explanation": "La disponibilité dépend de la configuration du cluster.",
+    "courseSection": "ch1",
+    "detail": "Plusieurs hyperviseurs, VM séparées → Isolation logique et possibilité de redémarrage/basculement si l'infrastructure le prévoit."
   },
   {
     "id": "r303-007",
@@ -88,7 +100,9 @@ window.QUESTIONS = [
       "Obligation d'utiliser Windows 10"
     ],
     "correct": 0,
-    "explanation": "Core réduit les composants graphiques et facilite l'administration à distance."
+    "explanation": "Core réduit les composants graphiques et facilite l'administration à distance.",
+    "courseSection": "ch1",
+    "detail": "Un serveur Core est une option d'installation sans bureau graphique classique, plus légère et administrable en console ou à distance."
   },
   {
     "id": "r303-008",
@@ -101,7 +115,9 @@ window.QUESTIONS = [
       "Oui, si elles sont dans deux OU"
     ],
     "correct": 0,
-    "explanation": "Les deux VM dépendent encore de la même machine physique."
+    "explanation": "Les deux VM dépendent encore de la même machine physique.",
+    "courseSection": "ch1",
+    "detail": "Les deux machines virtuelles partagent le matériel physique : si l'alimentation ou l'hyperviseur tombe, les deux VM s'arrêtent. La redondance nécessite un autre hôte et un mécanisme de reprise configuré."
   },
   {
     "id": "r303-009",
@@ -114,7 +130,9 @@ window.QUESTIONS = [
       "Compte local"
     ],
     "correct": 0,
-    "explanation": "Une fonctionnalité complète les capacités du serveur."
+    "explanation": "Une fonctionnalité complète les capacités du serveur.",
+    "courseSection": "ch1",
+    "detail": "Une fonctionnalité complète un rôle ou facilite l'administration ; Windows Server Backup et les outils d'administration en sont des exemples."
   },
   {
     "id": "r303-010",
@@ -127,7 +145,9 @@ window.QUESTIONS = [
       "Désactiver le DNS"
     ],
     "correct": 0,
-    "explanation": "Le besoin est l'accès distant, avec authentification et contrôle."
+    "explanation": "Le besoin est l'accès distant, avec authentification et contrôle.",
+    "courseSection": "ch1",
+    "detail": "L'application reste sur le site central ; le salarié y accède au moyen d'un service d'accès distant sécurisé, avec authentification et autorisations adaptées. Lui donner un compte administrateur ou exposer directement le serveur serait disproportionné."
   },
   {
     "id": "r303-011",
@@ -140,7 +160,9 @@ window.QUESTIONS = [
       "Light Directory Authentication Password"
     ],
     "correct": 0,
-    "explanation": "LDAP est un protocole d'accès à un annuaire."
+    "explanation": "LDAP est un protocole d'accès à un annuaire.",
+    "courseSection": "ch2",
+    "detail": "Active Directory Domain Services (AD DS) centralise l'identité, l'authentification, les comptes et les stratégies. LDAP est un protocole de consultation et modification d'annuaire ; Kerberos est le mécanisme d'authentification privilégié du domaine lorsque les conditions sont réunies."
   },
   {
     "id": "r303-012",
@@ -153,7 +175,9 @@ window.QUESTIONS = [
       "L'authentification choisit le dossier"
     ],
     "correct": 0,
-    "explanation": "On vérifie qui agit avant de vérifier ce qu'il peut faire."
+    "explanation": "On vérifie qui agit avant de vérifier ce qu'il peut faire.",
+    "courseSection": "ch2",
+    "detail": "Une personne peut prouver son identité avec son compte AD sans avoir le droit de consulter la paie. Les groupes et ACL déterminent ensuite les opérations autorisées sur chaque ressource."
   },
   {
     "id": "r303-013",
@@ -166,7 +190,9 @@ window.QUESTIONS = [
       "Profil local"
     ],
     "correct": 0,
-    "explanation": "Le schéma définit le modèle de données."
+    "explanation": "Le schéma définit le modèle de données.",
+    "courseSection": "ch2",
+    "detail": "Trois partitions majeures : schéma (classes et attributs possibles), configuration (topologie, sites, services), domaine (objets propres au domaine)."
   },
   {
     "id": "r303-014",
@@ -179,7 +205,9 @@ window.QUESTIONS = [
       "Les images d'installation"
     ],
     "correct": 0,
-    "explanation": "Elle décrit notamment sites et services."
+    "explanation": "Elle décrit notamment sites et services.",
+    "courseSection": "ch2",
+    "detail": "Trois partitions majeures : schéma (classes et attributs possibles), configuration (topologie, sites, services), domaine (objets propres au domaine). Le schéma et la configuration sont communs à la forêt ; les données de domaine sont répliquées entre les DC de ce domaine."
   },
   {
     "id": "r303-015",
@@ -192,7 +220,9 @@ window.QUESTIONS = [
       "OU=exemple,DC=Equipe"
     ],
     "correct": 0,
-    "explanation": "Le DN part de la feuille vers la racine."
+    "explanation": "Le DN part de la feuille vers la racine.",
+    "courseSection": "ch2",
+    "detail": "Pour une recherche LDAP dans une OU, on écrit d'abord son RDN (OU=Equipe), puis les composants du domaine dans l'ordre : DC=exemple, DC=test. Un CN serait utilisé pour un objet nommé, pas pour l'OU elle-même."
   },
   {
     "id": "r303-016",
@@ -205,7 +235,9 @@ window.QUESTIONS = [
       "DC=test,DC=exemple,OU=Compta,CN=Alice"
     ],
     "correct": 0,
-    "explanation": "Chaque composant représente le conteneur parent dans l'ordre correct."
+    "explanation": "Chaque composant représente le conteneur parent dans l'ordre correct.",
+    "courseSection": "ch2",
+    "detail": "Le DN commence par l'objet Alice (CN), puis remonte de l'OU Compta vers Personnel et les composants DNS exemple et test. Ne pas inverser les DC et ne pas remplacer CN=Alice par OU=Alice."
   },
   {
     "id": "r303-017",
@@ -218,7 +250,9 @@ window.QUESTIONS = [
       "profilePath"
     ],
     "correct": 0,
-    "explanation": "Il contient par exemple amartin."
+    "explanation": "Il contient par exemple amartin.",
+    "courseSection": "ch2",
+    "detail": "Le sAMAccountName est le nom de connexion historique (amartin) ; le UPN est généralement de forme utilisateur@domaine. homeDirectory désigne un dossier personnel, profilePath un profil itinérant."
   },
   {
     "id": "r303-018",
@@ -231,7 +265,9 @@ window.QUESTIONS = [
       "Une adresse IP"
     ],
     "correct": 0,
-    "explanation": "Les ACL font référence au SID."
+    "explanation": "Les ACL font référence au SID.",
+    "courseSection": "ch2",
+    "detail": "Lorsqu'une ACL accorde un droit à Alice, Windows enregistre son SID plutôt que le texte « Alice ». Supprimer puis recréer Alice donne un autre SID : les anciens droits ne sont donc pas automatiquement récupérés."
   },
   {
     "id": "r303-019",
@@ -244,7 +280,9 @@ window.QUESTIONS = [
       "Oui, si le profil est local"
     ],
     "correct": 0,
-    "explanation": "Le SID distingue les identités même de même nom."
+    "explanation": "Le SID distingue les identités même de même nom.",
+    "courseSection": "ch2",
+    "detail": "Le SID n'est ni le login ni le DN. Un ancien SID peut rester visible sous forme numérique dans une ACL après suppression du compte ; un nouvel utilisateur de même nom est une autre identité."
   },
   {
     "id": "r303-020",
@@ -257,7 +295,9 @@ window.QUESTIONS = [
       "Non, elle est un poste client"
     ],
     "correct": 0,
-    "explanation": "La forêt regroupe des arbres partageant le schéma."
+    "explanation": "La forêt regroupe des arbres partageant le schéma.",
+    "courseSection": "ch2",
+    "detail": "Un arbre regroupe des domaines d'un espace de noms contigu ; une forêt peut contenir plusieurs arbres."
   },
   {
     "id": "r303-021",
@@ -270,7 +310,9 @@ window.QUESTIONS = [
       "Créer seulement un groupe local"
     ],
     "correct": 0,
-    "explanation": "Installer le rôle ne suffit pas à créer un domaine."
+    "explanation": "Installer le rôle ne suffit pas à créer un domaine.",
+    "courseSection": "ch3",
+    "detail": "Configurer d'abord le serveur et son réseau, installer le rôle AD DS, puis promouvoir le serveur comme contrôleur d'une nouvelle forêt ou d'un domaine existant."
   },
   {
     "id": "r303-022",
@@ -283,7 +325,9 @@ window.QUESTIONS = [
       "Un serveur DHCP sans DNS"
     ],
     "correct": 0,
-    "explanation": "Les enregistrements SRV localisent les services AD."
+    "explanation": "Les enregistrements SRV localisent les services AD.",
+    "courseSection": "ch3",
+    "detail": "DNS fournit les enregistrements SRV utilisés pour trouver les services de domaine."
   },
   {
     "id": "r303-023",
@@ -296,7 +340,9 @@ window.QUESTIONS = [
       "PTR uniquement"
     ],
     "correct": 0,
-    "explanation": "Les services LDAP/Kerberos sont annoncés avec des SRV."
+    "explanation": "Les services LDAP/Kerberos sont annoncés avec des SRV.",
+    "courseSection": "ch3",
+    "detail": "DNS fournit les enregistrements SRV utilisés pour trouver les services de domaine."
   },
   {
     "id": "r303-024",
@@ -309,7 +355,9 @@ window.QUESTIONS = [
       "net use"
     ],
     "correct": 0,
-    "explanation": "Il affiche adresses, DNS et passerelle."
+    "explanation": "Il affiche adresses, DNS et passerelle.",
+    "courseSection": "ch3",
+    "detail": "ipconfig /all donne notamment l'adresse IPv4, le masque, la passerelle, les DNS et la configuration DHCP de chaque carte. C'est un premier contrôle en cas d'échec de jonction au domaine."
   },
   {
     "id": "r303-025",
@@ -322,7 +370,9 @@ window.QUESTIONS = [
       "Installer le DNS"
     ],
     "correct": 0,
-    "explanation": "Une MAC dupliquée peut perturber le réseau."
+    "explanation": "Une MAC dupliquée peut perturber le réseau.",
+    "courseSection": "ch3",
+    "detail": "Attribuer noms uniques et adresses réseau cohérentes ; éviter les adresses MAC dupliquées lors de clonage."
   },
   {
     "id": "r303-026",
@@ -335,7 +385,9 @@ window.QUESTIONS = [
       "Explorateur"
     ],
     "correct": 0,
-    "explanation": "Les sites décrivent la topologie réseau physique."
+    "explanation": "Les sites décrivent la topologie réseau physique.",
+    "courseSection": "ch3",
+    "detail": "Sites et services AD décrit les sous-réseaux et liens ; Utilisateurs et ordinateurs AD permet de vérifier les objets DC dans l'OU Domain Controllers."
   },
   {
     "id": "r303-027",
@@ -348,7 +400,9 @@ window.QUESTIONS = [
       "Un seul compte partagé"
     ],
     "correct": 0,
-    "explanation": "Les OU permettent d'organiser et cibler des stratégies."
+    "explanation": "Les OU permettent d'organiser et cibler des stratégies.",
+    "courseSection": "ch3",
+    "detail": "Une petite entreprise à un bureau peut utiliser un domaine, une OU adaptée et un site AD. Deux services avec des politiques différentes justifient des OU distinctes, pas forcément deux domaines."
   },
   {
     "id": "r303-028",
@@ -361,7 +415,9 @@ window.QUESTIONS = [
       "Désactiver le DNS"
     ],
     "correct": 0,
-    "explanation": "La proximité d'un DC réduit la dépendance au WAN."
+    "explanation": "La proximité d'un DC réduit la dépendance au WAN.",
+    "courseSection": "ch3",
+    "detail": "Un site distant relié par un lien WAN médiocre peut justifier un site AD et un DC local, éventuellement en lecture seule selon les besoins et la sécurité."
   },
   {
     "id": "r303-029",
@@ -374,7 +430,9 @@ window.QUESTIONS = [
       "gpupdate"
     ],
     "correct": 0,
-    "explanation": "La cmdlet interroge AD."
+    "explanation": "La cmdlet interroge AD.",
+    "courseSection": "ch3",
+    "detail": "Get-ADDomainController -Filter * interroge le domaine et retourne les DC connus. Dans l'interface graphique, on peut aussi vérifier l'OU Domain Controllers et Sites et services AD."
   },
   {
     "id": "r303-030",
@@ -387,7 +445,9 @@ window.QUESTIONS = [
       "Changer la couleur du bureau"
     ],
     "correct": 0,
-    "explanation": "Internet ne garantit pas la résolution des services AD."
+    "explanation": "Internet ne garantit pas la résolution des services AD.",
+    "courseSection": "ch3",
+    "detail": "Vérifier l'IP, le DNS configuré et sa résolution des SRV du domaine, la connectivité au DC, l'heure, les droits de jonction et le nom de domaine saisi. Le simple accès Internet ne prouve pas qu'AD est joignable."
   },
   {
     "id": "r303-031",
@@ -400,7 +460,9 @@ window.QUESTIONS = [
       "Fichier MSI"
     ],
     "correct": 0,
-    "explanation": "Une OU organise les objets hiérarchiquement."
+    "explanation": "Une OU organise les objets hiérarchiquement.",
+    "courseSection": "ch4",
+    "detail": "Une OU contient des objets et constitue une portée possible pour des GPO. Un groupe rassemble les identités pour attribuer des droits : les deux mécanismes sont complémentaires, mais non interchangeables."
   },
   {
     "id": "r303-032",
@@ -413,7 +475,9 @@ window.QUESTIONS = [
       "Un namespace uniquement"
     ],
     "correct": 0,
-    "explanation": "Les ACL attribuent des droits à des identités et groupes."
+    "explanation": "Les ACL attribuent des droits à des identités et groupes.",
+    "courseSection": "ch4",
+    "detail": "Il doit lire un partage de son service. Créer le compte dans l'OU prévue, l'ajouter au groupe de sécurité de logistique, vérifier les ACL et tester avec son compte."
   },
   {
     "id": "r303-033",
@@ -426,7 +490,9 @@ window.QUESTIONS = [
       "Groupe de sécurité universel"
     ],
     "correct": 0,
-    "explanation": "Les groupes de distribution servent à la messagerie."
+    "explanation": "Les groupes de distribution servent à la messagerie.",
+    "courseSection": "ch4",
+    "detail": "Groupe de distribution → Distribution de messages, pas ACL de sécurité."
   },
   {
     "id": "r303-034",
@@ -439,7 +505,9 @@ window.QUESTIONS = [
       "SRV"
     ],
     "correct": 0,
-    "explanation": "Un groupe global regroupe notamment des comptes du même domaine."
+    "explanation": "Un groupe global regroupe notamment des comptes du même domaine.",
+    "courseSection": "ch4",
+    "detail": "Global → Rassemble principalement comptes et groupes globaux du même domaine."
   },
   {
     "id": "r303-035",
@@ -452,7 +520,9 @@ window.QUESTIONS = [
       "Héberger un serveur DNS"
     ],
     "correct": 0,
-    "explanation": "On imbrique les groupes globaux dans le groupe qui reçoit les droits."
+    "explanation": "On imbrique les groupes globaux dans le groupe qui reçoit les droits.",
+    "courseSection": "ch4",
+    "detail": "Domaine local → Attribue des permissions aux ressources du domaine."
   },
   {
     "id": "r303-036",
@@ -465,7 +535,9 @@ window.QUESTIONS = [
       "Contrôleurs de domaine"
     ],
     "correct": 0,
-    "explanation": "Le groupe principal courant est Domain Users."
+    "explanation": "Le groupe principal courant est Domain Users.",
+    "courseSection": "ch4",
+    "detail": "Un utilisateur créé dans le domaine appartient normalement au groupe Utilisateurs du domaine."
   },
   {
     "id": "r303-037",
@@ -478,7 +550,9 @@ window.QUESTIONS = [
       "Seulement avec deux profils"
     ],
     "correct": 0,
-    "explanation": "Les groupes représentent les appartenances."
+    "explanation": "Les groupes représentent les appartenances.",
+    "courseSection": "ch4",
+    "detail": "Un utilisateur peut être membre de plusieurs groupes, mais son objet occupe un seul emplacement dans l'arbre."
   },
   {
     "id": "r303-038",
@@ -491,7 +565,9 @@ window.QUESTIONS = [
       "Oui si le poste est Core"
     ],
     "correct": 0,
-    "explanation": "Une OU n'est pas un groupe de sécurité."
+    "explanation": "Une OU n'est pas un groupe de sécurité.",
+    "courseSection": "ch4",
+    "detail": "Créer le compte dans l'OU prévue, l'ajouter au groupe de sécurité de logistique, vérifier les ACL et tester avec son compte. Déplacer le compte dans une OU ne lui accorde pas en soi l'accès au dossier."
   },
   {
     "id": "r303-039",
@@ -504,7 +580,9 @@ window.QUESTIONS = [
       "Get-DfsnFolder Compta"
     ],
     "correct": 0,
-    "explanation": "Elle énumère les membres du groupe AD."
+    "explanation": "Elle énumère les membres du groupe AD.",
+    "courseSection": "ch4",
+    "detail": "Get-ADGroupMember Compta liste les membres directs du groupe Compta ; le paramètre -Recursive permet de développer des groupes imbriqués. Cela aide à vérifier les appartenances avant de tester des ACL."
   },
   {
     "id": "r303-040",
@@ -517,7 +595,9 @@ window.QUESTIONS = [
       "L'existence de WDS"
     ],
     "correct": 0,
-    "explanation": "Le jeton de la session peut ne pas inclure la nouvelle appartenance."
+    "explanation": "Le jeton de la session peut ne pas inclure la nouvelle appartenance.",
+    "courseSection": "ch4",
+    "detail": "Une nouvelle appartenance peut nécessiter un renouvellement de session/ticket pour être prise en compte dans le jeton d'accès."
   },
   {
     "id": "r303-041",
@@ -530,7 +610,9 @@ window.QUESTIONS = [
       "Un type de GPO"
     ],
     "correct": 0,
-    "explanation": "SMB permet l'accès aux ressources partagées."
+    "explanation": "SMB permet l'accès aux ressources partagées.",
+    "courseSection": "ch5",
+    "detail": "SMB est un protocole permettant d'accéder à une ressource partagée par le réseau. CIFS désigne historiquement une forme ancienne associée à SMB ; SMB 2/3 sont les générations modernes."
   },
   {
     "id": "r303-042",
@@ -543,7 +625,9 @@ window.QUESTIONS = [
       "Un serveur virtuel"
     ],
     "correct": 0,
-    "explanation": "NTFS gère fichiers, métadonnées et ACL."
+    "explanation": "NTFS gère fichiers, métadonnées et ACL.",
+    "courseSection": "ch5",
+    "detail": "NTFS est un système de fichiers qui conserve des métadonnées et des ACL sur les fichiers et dossiers."
   },
   {
     "id": "r303-043",
@@ -556,7 +640,9 @@ window.QUESTIONS = [
       "Versions précédentes uniquement"
     ],
     "correct": 0,
-    "explanation": "La couche de système de fichiers a ses propres ACL."
+    "explanation": "La couche de système de fichiers a ses propres ACL.",
+    "courseSection": "ch5",
+    "detail": "Sur le serveur, l'onglet Sécurité correspond à NTFS."
   },
   {
     "id": "r303-044",
@@ -569,7 +655,9 @@ window.QUESTIONS = [
       "Aucun accès dans tous les cas"
     ],
     "correct": 0,
-    "explanation": "Les deux couches doivent permettre l'opération."
+    "explanation": "Les deux couches doivent permettre l'opération.",
+    "courseSection": "ch5",
+    "detail": "SMB autorise toutes les opérations mais NTFS n'autorise que lire. Une écriture doit être autorisée par les deux couches, donc elle échoue ; le contrôle total du partage ne contourne pas NTFS."
   },
   {
     "id": "r303-045",
@@ -582,7 +670,9 @@ window.QUESTIONS = [
       "Contrôle total automatique"
     ],
     "correct": 0,
-    "explanation": "SMB n'intervient que pour un accès via le partage."
+    "explanation": "SMB n'intervient que pour un accès via le partage.",
+    "courseSection": "ch5",
+    "detail": "L'accès local au dossier n'emprunte pas SMB. Les droits NTFS de Modification autorisent donc l'écriture locale ; à distance, la permission de partage Lecture limiterait cette même opération."
   },
   {
     "id": "r303-046",
@@ -595,7 +685,9 @@ window.QUESTIONS = [
       "Contrôle total automatique"
     ],
     "correct": 0,
-    "explanation": "Les autorisations Allow se cumulent dans les ACL applicables."
+    "explanation": "Les autorisations Allow se cumulent dans les ACL applicables.",
+    "courseSection": "ch5",
+    "detail": "En l'absence de refus applicable, le jeton de l'utilisateur obtient l'ensemble des droits accordés par les groupes. L'intersection ne concerne que les deux couches SMB et NTFS lors d'un accès réseau."
   },
   {
     "id": "r303-047",
@@ -608,7 +700,9 @@ window.QUESTIONS = [
       "Le refus devient un groupe"
     ],
     "correct": 0,
-    "explanation": "La couche NTFS bloque cette opération."
+    "explanation": "La couche NTFS bloque cette opération.",
+    "courseSection": "ch5",
+    "detail": "Même avec l'autorisation d'écrire au niveau partage, le refus NTFS applicable empêche cette écriture. Il faut analyser les ACE explicites et héritées de chaque identité du jeton."
   },
   {
     "id": "r303-048",
@@ -621,7 +715,9 @@ window.QUESTIONS = [
       "Modifier le DNS"
     ],
     "correct": 0,
-    "explanation": "La conversion conserve les entrées comme ACL explicites."
+    "explanation": "La conversion conserve les entrées comme ACL explicites.",
+    "courseSection": "ch5",
+    "detail": "Convertir crée des ACE explicites équivalentes aux ACE jusque-là héritées. Si l'on choisit de les supprimer, elles disparaissent et les droits effectifs peuvent changer immédiatement."
   },
   {
     "id": "r303-049",
@@ -634,7 +730,9 @@ window.QUESTIONS = [
       "OU=Partage,DC=serveur"
     ],
     "correct": 0,
-    "explanation": "UNC commence par deux antislashs et un nom de partage."
+    "explanation": "UNC commence par deux antislashs et un nom de partage.",
+    "courseSection": "ch5",
+    "detail": "UNC signifie Universal Naming Convention : deux antislashs, nom du serveur, nom du partage, puis éventuellement le chemin relatif du fichier. Ce n'est pas le chemin local du disque du serveur."
   },
   {
     "id": "r303-050",
@@ -647,7 +745,9 @@ window.QUESTIONS = [
       "Get-ADUser V:"
     ],
     "correct": 0,
-    "explanation": "net use associe une lettre à un chemin UNC."
+    "explanation": "net use associe une lettre à un chemin UNC.",
+    "courseSection": "ch5",
+    "detail": "net use associe V: à un partage réseau ; les fichiers restent sur le serveur et l'accès dépend toujours de SMB et des ACL NTFS. /persistent:no évite de conserver ce montage pour les futures connexions."
   },
   {
     "id": "r303-051",
@@ -660,7 +760,9 @@ window.QUESTIONS = [
       "Le serveur DNS du domaine"
     ],
     "correct": 0,
-    "explanation": "Le Home est souvent un dossier réseau monté par lettre."
+    "explanation": "Le Home est souvent un dossier réseau monté par lettre.",
+    "courseSection": "ch6",
+    "detail": "Le Home est un espace de données personnel, souvent monté avec une lettre de lecteur ; il n'est pas automatiquement la totalité du profil."
   },
   {
     "id": "r303-052",
@@ -673,7 +775,9 @@ window.QUESTIONS = [
       "givenName"
     ],
     "correct": 0,
-    "explanation": "Il indique où stocker le profil sur le réseau."
+    "explanation": "Il indique où stocker le profil sur le réseau.",
+    "courseSection": "ch6",
+    "detail": "L'attribut homeDirectory peut cibler un UNC et homeDrive la lettre. profilePath désigne le profil itinérant ; %username% permet de personnaliser le chemin."
   },
   {
     "id": "r303-053",
@@ -686,7 +790,9 @@ window.QUESTIONS = [
       "distinguishedName"
     ],
     "correct": 0,
-    "explanation": "homeDirectory configure le dossier Home."
+    "explanation": "homeDirectory configure le dossier Home.",
+    "courseSection": "ch6",
+    "detail": "L'attribut homeDirectory peut cibler un UNC et homeDrive la lettre. profilePath désigne le profil itinérant ; %username% permet de personnaliser le chemin. Les ACL doivent isoler chaque dossier utilisateur et garantir les accès administratifs/système nécessaires."
   },
   {
     "id": "r303-054",
@@ -699,7 +805,9 @@ window.QUESTIONS = [
       "Changer le domaine DNS"
     ],
     "correct": 0,
-    "explanation": "La variable permet un chemin propre à l'utilisateur."
+    "explanation": "La variable permet un chemin propre à l'utilisateur.",
+    "courseSection": "ch6",
+    "detail": "Dans un chemin de Home tel que \\\\fichiers\\Homes\\%username%, chaque utilisateur obtient son propre sous-dossier. L'expression doit être interprétée dans le contexte utilisateur, et les ACL assurent l'isolation."
   },
   {
     "id": "r303-055",
@@ -712,7 +820,9 @@ window.QUESTIONS = [
       "Oui si SMB est installé sur un autre serveur"
     ],
     "correct": 0,
-    "explanation": "Le profil local est propre à chaque machine."
+    "explanation": "Le profil local est propre à chaque machine.",
+    "courseSection": "ch6",
+    "detail": "Si le profil est local et le bureau non redirigé, le raccourci reste sur A. Si le profil est itinérant, vérifier la fin de session sur A, la synchronisation et l'accessibilité du serveur."
   },
   {
     "id": "r303-056",
@@ -725,7 +835,9 @@ window.QUESTIONS = [
       "Suppression du DNS"
     ],
     "correct": 0,
-    "explanation": "La synchronisation des données prend du temps."
+    "explanation": "La synchronisation des données prend du temps.",
+    "courseSection": "ch6",
+    "detail": "Avec le profil local, chaque ordinateur possède sa copie propre sous C:\\Users ; avec un profil itinérant, une copie sur serveur permet de retrouver cet environnement sur d'autres postes compatibles du domaine. Le chargement et la synchronisation peuvent allonger l'ouverture ou fermeture de session si les données sont volumineuses."
   },
   {
     "id": "r303-057",
@@ -738,7 +850,9 @@ window.QUESTIONS = [
       "Supprimer le profil local"
     ],
     "correct": 0,
-    "explanation": "La redirection stocke ces dossiers au réseau."
+    "explanation": "La redirection stocke ces dossiers au réseau.",
+    "courseSection": "ch6",
+    "detail": "La redirection de dossiers déplace certains chemins connus (Bureau, Documents) vers un partage réseau ; elle réduit la masse de données à synchroniser avec un profil itinérant et facilite la sauvegarde."
   },
   {
     "id": "r303-058",
@@ -751,7 +865,9 @@ window.QUESTIONS = [
       "Oui, si l'OU est nommée Users"
     ],
     "correct": 0,
-    "explanation": "Seul le dossier ciblé est redirigé."
+    "explanation": "Seul le dossier ciblé est redirigé.",
+    "courseSection": "ch6",
+    "detail": "Si le profil est local et le bureau non redirigé, le raccourci reste sur A. Si le profil est itinérant, vérifier la fin de session sur A, la synchronisation et l'accessibilité du serveur."
   },
   {
     "id": "r303-059",
@@ -764,7 +880,9 @@ window.QUESTIONS = [
       "Le cluster d'hyperviseurs entier"
     ],
     "correct": 0,
-    "explanation": "La copie serveur pourrait recréer le cache local."
+    "explanation": "La copie serveur pourrait recréer le cache local.",
+    "courseSection": "ch6",
+    "detail": "Supprimer le cache local seulement ne suffit pas : la prochaine connexion peut recopier le profil serveur. Traiter les deux exemplaires après s'être assuré que les données utiles sont sauvegardées."
   },
   {
     "id": "r303-060",
@@ -777,7 +895,9 @@ window.QUESTIONS = [
       "Le schéma de couleur"
     ],
     "correct": 0,
-    "explanation": "Les droits doivent isoler leurs données."
+    "explanation": "Les droits doivent isoler leurs données.",
+    "courseSection": "ch6",
+    "detail": "Les ACL doivent isoler chaque dossier utilisateur et garantir les accès administratifs/système nécessaires."
   },
   {
     "id": "r303-061",
@@ -790,7 +910,9 @@ window.QUESTIONS = [
       "3389"
     ],
     "correct": 0,
-    "explanation": "389 est le port LDAP standard."
+    "explanation": "389 est le port LDAP standard.",
+    "courseSection": "ch7",
+    "detail": "LDAP classique utilise généralement TCP 389 ; LDAPS utilise TCP 636 avec TLS dès l'établissement de la connexion."
   },
   {
     "id": "r303-062",
@@ -803,7 +925,9 @@ window.QUESTIONS = [
       "67"
     ],
     "correct": 0,
-    "explanation": "636 établit une connexion TLS."
+    "explanation": "636 établit une connexion TLS.",
+    "courseSection": "ch7",
+    "detail": "LDAP peut utiliser le port 389 avec StartTLS ; dans le cas LDAPS du TP, TLS est établi directement sur 636. Une connexion réussie à 389 ne démontre pas que 636 est correctement configuré."
   },
   {
     "id": "r303-063",
@@ -816,7 +940,9 @@ window.QUESTIONS = [
       "Pour désactiver la réplication"
     ],
     "correct": 0,
-    "explanation": "TLS doit authentifier le serveur."
+    "explanation": "TLS doit authentifier le serveur.",
+    "courseSection": "ch7",
+    "detail": "Un port ouvert est un indicateur réseau, pas une preuve de confiance TLS ni de succès de l'authentification. Contrôler le nom, les dates, la chaîne de confiance, les usages du certificat et les logs."
   },
   {
     "id": "r303-064",
@@ -829,7 +955,9 @@ window.QUESTIONS = [
       "Une lettre de lecteur inutilisée"
     ],
     "correct": 0,
-    "explanation": "Une connexion TCP ne valide pas TLS."
+    "explanation": "Une connexion TCP ne valide pas TLS.",
+    "courseSection": "ch7",
+    "detail": "Pour que LDAPS fonctionne, le DC doit présenter un certificat adapté à l'authentification serveur, titulaire d'une clé privée, non expiré, dont le nom correspond au serveur contacté."
   },
   {
     "id": "r303-065",
@@ -842,7 +970,9 @@ window.QUESTIONS = [
       "MSI"
     ],
     "correct": 0,
-    "explanation": "Le PFX doit être protégé."
+    "explanation": "Le PFX doit être protégé.",
+    "courseSection": "ch7",
+    "detail": "Le format CER/DER contient le certificat public ; PFX peut transporter la clé privée et doit rester protégé."
   },
   {
     "id": "r303-066",
@@ -855,7 +985,9 @@ window.QUESTIONS = [
       "Un fichier NTFS complet"
     ],
     "correct": 0,
-    "explanation": "Le client valide la chaîne publique."
+    "explanation": "Le client valide la chaîne publique.",
+    "courseSection": "ch7",
+    "detail": "Le client doit faire confiance à la chaîne de certification."
   },
   {
     "id": "r303-067",
@@ -868,7 +1000,9 @@ window.QUESTIONS = [
       "oscdimg"
     ],
     "correct": 0,
-    "explanation": "LDP teste la connexion, la liaison et des recherches."
+    "explanation": "LDP teste la connexion, la liaison et des recherches.",
+    "courseSection": "ch7",
+    "detail": "LDP permet de tester une connexion et une liaison LDAP/LDAPS."
   },
   {
     "id": "r303-068",
@@ -881,7 +1015,9 @@ window.QUESTIONS = [
       "IIS Manager"
     ],
     "correct": 0,
-    "explanation": "Il permet d'inspecter l'annuaire."
+    "explanation": "Il permet d'inspecter l'annuaire.",
+    "courseSection": "ch7",
+    "detail": "RSAT fournit ces outils d'administration à distance ; ADSI Edit affiche attributs et partitions de bas niveau (prudence en écriture)."
   },
   {
     "id": "r303-069",
@@ -894,7 +1030,9 @@ window.QUESTIONS = [
       "Synchroniser les profils"
     ],
     "correct": 0,
-    "explanation": "MMC héberge différents snap-ins."
+    "explanation": "MMC héberge différents snap-ins.",
+    "courseSection": "ch7",
+    "detail": "MMC regroupe des composants enfichables, par exemple Utilisateurs et ordinateurs AD, Sites et services AD, DNS, dossiers partagés et GPMC. RSAT fournit ces outils d'administration à distance ; ADSI Edit affiche attributs et partitions de bas niveau (prudence en écriture)."
   },
   {
     "id": "r303-070",
@@ -907,7 +1045,9 @@ window.QUESTIONS = [
       "net use 636"
     ],
     "correct": 0,
-    "explanation": "Il vérifie la connectivité au port, pas la validité du certificat."
+    "explanation": "Il vérifie la connectivité au port, pas la validité du certificat.",
+    "courseSection": "ch7",
+    "detail": "LDAP classique utilise généralement TCP 389 ; LDAPS utilise TCP 636 avec TLS dès l'établissement de la connexion."
   },
   {
     "id": "r303-071",
@@ -920,7 +1060,9 @@ window.QUESTIONS = [
       "General Protocol Option"
     ],
     "correct": 0,
-    "explanation": "Une stratégie de groupe contient des paramètres centralisés."
+    "explanation": "Une stratégie de groupe contient des paramètres centralisés.",
+    "courseSection": "ch8",
+    "detail": "Un Group Policy Object contient des paramètres centralisés. Il existe dans le domaine indépendamment de ses liens."
   },
   {
     "id": "r303-072",
@@ -933,7 +1075,9 @@ window.QUESTIONS = [
       "Le disque du client uniquement"
     ],
     "correct": 0,
-    "explanation": "GPT contient des fichiers de stratégie."
+    "explanation": "GPT contient des fichiers de stratégie.",
+    "courseSection": "ch8",
+    "detail": "Le GUID identifie la stratégie ; Group Policy Container (GPC) est dans AD, Group Policy Template (GPT) dans SYSVOL."
   },
   {
     "id": "r303-073",
@@ -946,7 +1090,9 @@ window.QUESTIONS = [
       "Le serveur DHCP uniquement"
     ],
     "correct": 0,
-    "explanation": "Le GPC est l'objet d'annuaire."
+    "explanation": "Le GPC est l'objet d'annuaire.",
+    "courseSection": "ch8",
+    "detail": "Le GUID identifie la stratégie ; Group Policy Container (GPC) est dans AD, Group Policy Template (GPT) dans SYSVOL."
   },
   {
     "id": "r303-074",
@@ -959,7 +1105,9 @@ window.QUESTIONS = [
       "Lettre du Home"
     ],
     "correct": 0,
-    "explanation": "Un GUID identifie la stratégie."
+    "explanation": "Un GUID identifie la stratégie.",
+    "courseSection": "ch8",
+    "detail": "Le GUID identifie la stratégie ; Group Policy Container (GPC) est dans AD, Group Policy Template (GPT) dans SYSVOL."
   },
   {
     "id": "r303-075",
@@ -972,7 +1120,9 @@ window.QUESTIONS = [
       "JPG"
     ],
     "correct": 0,
-    "explanation": "ADMX définit les paramètres administratifs."
+    "explanation": "ADMX définit les paramètres administratifs.",
+    "courseSection": "ch8",
+    "detail": "Les modèles ADMX/ADML définissent des réglages et leurs libellés, généralement dans PolicyDefinitions ; le Central Store est sous le dossier Policies de SYSVOL."
   },
   {
     "id": "r303-076",
@@ -985,7 +1135,9 @@ window.QUESTIONS = [
       "Oui si le compte est local"
     ],
     "correct": 0,
-    "explanation": "Les paramètres utilisateur suivent la portée de l'objet utilisateur."
+    "explanation": "Les paramètres utilisateur suivent la portée de l'objet utilisateur.",
+    "courseSection": "ch8",
+    "detail": "La configuration utilisateur suit normalement l'objet utilisateur dans l'annuaire. Lier cette stratégie à une OU ne contenant que les ordinateurs n'atteint pas ces utilisateurs, sauf si l'on configure correctement la boucle de rappel."
   },
   {
     "id": "r303-077",
@@ -998,7 +1150,9 @@ window.QUESTIONS = [
       "Changer les enregistrements MX"
     ],
     "correct": 0,
-    "explanation": "La boucle de rappel cible une population de machines."
+    "explanation": "La boucle de rappel cible une population de machines.",
+    "courseSection": "ch8",
+    "detail": "Une salle informatique doit parfois imposer des paramètres utilisateur indépendants du compte qui s'y connecte. La boucle de rappel fait dépendre leur application de la localisation AD du poste."
   },
   {
     "id": "r303-078",
@@ -1011,7 +1165,9 @@ window.QUESTIONS = [
       "Backup"
     ],
     "correct": 0,
-    "explanation": "Merge fusionne les deux ensembles."
+    "explanation": "Merge fusionne les deux ensembles.",
+    "courseSection": "ch8",
+    "detail": "Merge conserve d'abord les stratégies utilisateur habituelles, puis ajoute celles déterminées par le poste. Si elles contiennent le même paramètre contradictoire, les secondes ont généralement priorité."
   },
   {
     "id": "r303-079",
@@ -1024,7 +1180,9 @@ window.QUESTIONS = [
       "Allow"
     ],
     "correct": 0,
-    "explanation": "Replace utilise les GPO utilisateur déterminées par le poste."
+    "explanation": "Replace utilise les GPO utilisateur déterminées par le poste.",
+    "courseSection": "ch8",
+    "detail": "Replace ignore le jeu habituel de stratégies utilisateur et prend les paramètres utilisateur trouvés dans la portée du poste. C'est utile pour un environnement dédié dont on veut maîtriser strictement la configuration."
   },
   {
     "id": "r303-080",
@@ -1037,7 +1195,9 @@ window.QUESTIONS = [
       "Utilisateur, SID, OU, domaine"
     ],
     "correct": 0,
-    "explanation": "LSDOU est la règle générale avec exceptions."
+    "explanation": "LSDOU est la règle générale avec exceptions.",
+    "courseSection": "ch8",
+    "detail": "Ordre usuel Local → Site → Domaine → OU par profondeur ; en cas de conflit, un réglage traité plus tard l'emporte généralement, sous réserve d'Enforced, blocage d'héritage et règles spécifiques."
   },
   {
     "id": "r303-081",
@@ -1050,7 +1210,9 @@ window.QUESTIONS = [
       "Profil itinérant uniquement"
     ],
     "correct": 0,
-    "explanation": "Startup appartient à la configuration ordinateur."
+    "explanation": "Startup appartient à la configuration ordinateur.",
+    "courseSection": "ch9",
+    "detail": "Un script startup s'exécute au démarrage dans un contexte machine ; un script logon lors de la connexion dans le contexte utilisateur."
   },
   {
     "id": "r303-082",
@@ -1063,7 +1225,9 @@ window.QUESTIONS = [
       "EFI"
     ],
     "correct": 0,
-    "explanation": "Le script s'exécute quand l'utilisateur ouvre la session."
+    "explanation": "Le script s'exécute quand l'utilisateur ouvre la session.",
+    "courseSection": "ch9",
+    "detail": "Un script startup s'exécute au démarrage dans un contexte machine ; un script logon lors de la connexion dans le contexte utilisateur."
   },
   {
     "id": "r303-083",
@@ -1076,7 +1240,9 @@ window.QUESTIONS = [
       "WindowsImage"
     ],
     "correct": 0,
-    "explanation": "NETLOGON expose le dossier de scripts du domaine."
+    "explanation": "NETLOGON expose le dossier de scripts du domaine.",
+    "courseSection": "ch9",
+    "detail": "Le partage NETLOGON héberge les scripts de connexion ; SYSVOL contient aussi les templates de GPO."
   },
   {
     "id": "r303-084",
@@ -1089,7 +1255,9 @@ window.QUESTIONS = [
       "TXT"
     ],
     "correct": 0,
-    "explanation": "MSI est un package Windows Installer."
+    "explanation": "MSI est un package Windows Installer.",
+    "courseSection": "ch9",
+    "detail": "Un package MSI est un package Windows Installer : déploiement par GPO via Software Installation, chemin UNC et installation attribuée aux ordinateurs ou utilisateurs selon le scénario."
   },
   {
     "id": "r303-085",
@@ -1102,7 +1270,9 @@ window.QUESTIONS = [
       "Il supprime la GPO"
     ],
     "correct": 0,
-    "explanation": "Le client doit trouver le package à installer."
+    "explanation": "Le client doit trouver le package à installer.",
+    "courseSection": "ch9",
+    "detail": "Vérifier que la GPO est dans ordinateur et liée à l'OU contenant le poste, que le package est accessible via UNC au compte machine, qu'il est adapté à l'architecture et que le journal ne signale pas d'erreur."
   },
   {
     "id": "r303-086",
@@ -1115,7 +1285,9 @@ window.QUESTIONS = [
       "gpresult /h"
     ],
     "correct": 0,
-    "explanation": "Test-Path renvoie si le chemin existe."
+    "explanation": "Test-Path renvoie si le chemin existe.",
+    "courseSection": "ch9",
+    "detail": "Test-Path renvoie True si le chemin existe. Un script peut vérifier cette condition avant de lancer un installateur silencieux, afin de ne pas réinstaller inutilement à chaque démarrage."
   },
   {
     "id": "r303-087",
@@ -1128,7 +1300,9 @@ window.QUESTIONS = [
       "ipconfig /all"
     ],
     "correct": 0,
-    "explanation": "gpupdate actualise les stratégies."
+    "explanation": "gpupdate actualise les stratégies.",
+    "courseSection": "ch9",
+    "detail": "gpupdate demande une actualisation ; certains paramètres exigent néanmoins redémarrage ou reconnexion. gpresult montre les stratégies appliquées et les refusées (selon rapport/élévation) ; consulter les événements GroupPolicy."
   },
   {
     "id": "r303-088",
@@ -1141,7 +1315,9 @@ window.QUESTIONS = [
       "nslookup /h"
     ],
     "correct": 0,
-    "explanation": "gpresult permet de diagnostiquer l'application."
+    "explanation": "gpresult permet de diagnostiquer l'application.",
+    "courseSection": "ch9",
+    "detail": "gpresult /h génère un rapport HTML avec les stratégies appliquées et leur résultat. Exécuté avec les droits nécessaires, il aide à diagnostiquer aussi bien la portée utilisateur que celle de l'ordinateur."
   },
   {
     "id": "r303-089",
@@ -1154,7 +1330,9 @@ window.QUESTIONS = [
       "Le nom de l'OU Users uniquement"
     ],
     "correct": 0,
-    "explanation": "Service, pare-feu et droit utilisateur sont des conditions distinctes."
+    "explanation": "Service, pare-feu et droit utilisateur sont des conditions distinctes.",
+    "courseSection": "ch9",
+    "detail": "RDP permet un bureau distant ; le service doit être autorisé, le pare-feu adapté au réseau de confiance et le compte habilité (groupe Utilisateurs du Bureau à distance et droits de connexion)."
   },
   {
     "id": "r303-090",
@@ -1167,7 +1345,9 @@ window.QUESTIONS = [
       "Réinstaller la forêt"
     ],
     "correct": 0,
-    "explanation": "Les ressources UNC peuvent être indisponibles trop tôt."
+    "explanation": "Les ressources UNC peuvent être indisponibles trop tôt.",
+    "courseSection": "ch9",
+    "detail": "Ce contrôle évite de réinstaller à chaque démarrage ; écrire un journal et vérifier le code de retour. Pour les scripts machine, un redémarrage et un réseau disponible sont souvent requis."
   },
   {
     "id": "r303-091",
@@ -1180,7 +1360,9 @@ window.QUESTIONS = [
       "Un système de fichiers local"
     ],
     "correct": 0,
-    "explanation": "Les chemins logiques orientent vers les cibles."
+    "explanation": "Les chemins logiques orientent vers les cibles.",
+    "courseSection": "ch10",
+    "detail": "Distributed File System (DFS) regroupe deux fonctions : DFS Namespaces (DFSN) offre une arborescence logique stable ; DFS Replication (DFSR) synchronise des répertoires entre serveurs."
   },
   {
     "id": "r303-092",
@@ -1193,7 +1375,9 @@ window.QUESTIONS = [
       "Attribution d'adresses IP"
     ],
     "correct": 0,
-    "explanation": "DFSR réplique des données."
+    "explanation": "DFSR réplique des données.",
+    "courseSection": "ch10",
+    "detail": "Distributed File System (DFS) regroupe deux fonctions : DFS Namespaces (DFSN) offre une arborescence logique stable ; DFS Replication (DFSR) synchronise des répertoires entre serveurs."
   },
   {
     "id": "r303-093",
@@ -1206,7 +1390,9 @@ window.QUESTIONS = [
       "https://exemple.test/EFI"
     ],
     "correct": 0,
-    "explanation": "Le domaine et la racine DFS forment le chemin."
+    "explanation": "Le domaine et la racine DFS forment le chemin.",
+    "courseSection": "ch10",
+    "detail": "Créer un namespace de domaine shares avec deux serveurs de namespace. Ajouter P1 et P5 vers F1, P3 et P4 vers F2, P2 vers F3 et P6 vers F4. Un client accède à \\\\exemple.test\\shares\\P3 ; DFS lui renvoie la cible \\\\F2\\P3. Pour rendre P3 résilient à une panne de F2, ajouter une cible appropriée et configurer/résoudre les questions de réplication."
   },
   {
     "id": "r303-094",
@@ -1219,7 +1405,9 @@ window.QUESTIONS = [
       "Non car il faut zéro serveur namespace"
     ],
     "correct": 0,
-    "explanation": "La cible peut être sur un autre serveur."
+    "explanation": "La cible peut être sur un autre serveur.",
+    "courseSection": "ch10",
+    "detail": "Distributed File System (DFS) regroupe deux fonctions : DFS Namespaces (DFSN) offre une arborescence logique stable ; DFS Replication (DFSR) synchronise des répertoires entre serveurs. L'espace de noms peut être basé sur le domaine. Un serveur d'espace de noms répond au client par une référence (referral) pointant vers le ou les serveurs cibles. Les données résident sur les cibles, pas nécessairement sur les serveurs de namespace."
   },
   {
     "id": "r303-095",
@@ -1232,7 +1420,9 @@ window.QUESTIONS = [
       "Les GPO disparaissent forcément"
     ],
     "correct": 0,
-    "explanation": "La redondance des références ne réplique pas les données."
+    "explanation": "La redondance des références ne réplique pas les données.",
+    "courseSection": "ch10",
+    "detail": "L'espace de noms peut toujours renvoyer une référence vers une cible indisponible. Il ne contient pas automatiquement une copie des fichiers ; une deuxième cible et un mécanisme de redondance sont nécessaires."
   },
   {
     "id": "r303-096",
@@ -1245,7 +1435,9 @@ window.QUESTIONS = [
       "IIS"
     ],
     "correct": 0,
-    "explanation": "DFSR synchronise SYSVOL."
+    "explanation": "DFSR synchronise SYSVOL.",
+    "courseSection": "ch10",
+    "detail": "DFSR réplique le contenu de SYSVOL, notamment les fichiers de GPO et les scripts. Les objets d'annuaire AD, eux, passent par le mécanisme de réplication AD DS : ne pas confondre les deux."
   },
   {
     "id": "r303-097",
@@ -1258,7 +1450,9 @@ window.QUESTIONS = [
       "Oui si l'OU est correcte"
     ],
     "correct": 0,
-    "explanation": "La propagation peut prendre du temps."
+    "explanation": "La propagation peut prendre du temps.",
+    "courseSection": "ch10",
+    "detail": "Pour les données, configurer plusieurs cibles et une réplication adaptée. DFSR est asynchrone : un fichier récent peut ne pas être présent partout, et les écritures concurrentes peuvent créer des conflits."
   },
   {
     "id": "r303-098",
@@ -1271,7 +1465,9 @@ window.QUESTIONS = [
       "Un enregistrement DNS"
     ],
     "correct": 0,
-    "explanation": "La réplication n'est pas une sauvegarde."
+    "explanation": "La réplication n'est pas une sauvegarde.",
+    "courseSection": "ch10",
+    "detail": "Une suppression et une corruption peuvent se propager aux répliques DFSR. Une sauvegarde antérieure, protégée et restaurable permet de retrouver la version précédant l'incident."
   },
   {
     "id": "r303-099",
@@ -1284,7 +1480,9 @@ window.QUESTIONS = [
       "Un package MSI"
     ],
     "correct": 0,
-    "explanation": "Le referral indique le serveur de données."
+    "explanation": "Le referral indique le serveur de données.",
+    "courseSection": "ch10",
+    "detail": "Un serveur d'espace de noms répond au client par une référence (referral) pointant vers le ou les serveurs cibles. Les données résident sur les cibles, pas nécessairement sur les serveurs de namespace."
   },
   {
     "id": "r303-100",
@@ -1297,7 +1495,9 @@ window.QUESTIONS = [
       "Supprimer l'ancienne cible systématiquement"
     ],
     "correct": 0,
-    "explanation": "Des cibles multiples ne garantissent pas la cohérence ni les droits."
+    "explanation": "Des cibles multiples ne garantissent pas la cohérence ni les droits.",
+    "courseSection": "ch10",
+    "detail": "Si Compta n'a qu'une cible et que celle-ci tombe, le dossier DFS peut rester visible mais inaccessible. Pour les données, configurer plusieurs cibles et une réplication adaptée."
   },
   {
     "id": "r303-101",
@@ -1310,7 +1510,9 @@ window.QUESTIONS = [
       "Des images WIM obligatoires"
     ],
     "correct": 0,
-    "explanation": "Les cmdlets peuvent traiter les propriétés des objets."
+    "explanation": "Les cmdlets peuvent traiter les propriétés des objets.",
+    "courseSection": "ch11",
+    "detail": "PowerShell manipule des objets et des propriétés plutôt que du texte uniquement. Les cmdlets suivent généralement Verbe-Nom ; le pipeline transmet des objets."
   },
   {
     "id": "r303-102",
@@ -1323,7 +1525,9 @@ window.QUESTIONS = [
       "gpresult"
     ],
     "correct": 0,
-    "explanation": "Get-SmbShare retourne les partages configurés."
+    "explanation": "Get-SmbShare retourne les partages configurés.",
+    "courseSection": "ch11",
+    "detail": "Get-SmbShare retourne les noms et chemins des partages, notamment ceux créés pour Homes ou Workgroup. Get-Acl inspecte les ACL NTFS d'un chemin, et non la liste des partages."
   },
   {
     "id": "r303-103",
@@ -1336,7 +1540,9 @@ window.QUESTIONS = [
       "oscdimg"
     ],
     "correct": 0,
-    "explanation": "Enter-PSSession ouvre une session de remoting."
+    "explanation": "Enter-PSSession ouvre une session de remoting.",
+    "courseSection": "ch11",
+    "detail": "En mode Core, sconfig facilite la configuration initiale ; PowerShell Remoting permet une administration à distance autorisée, avec authentification, autorisations et pare-feu maîtrisés."
   },
   {
     "id": "r303-104",
@@ -1349,7 +1555,9 @@ window.QUESTIONS = [
       "WDS"
     ],
     "correct": 0,
-    "explanation": "sconfig fournit les réglages système courants."
+    "explanation": "sconfig fournit les réglages système courants.",
+    "courseSection": "ch11",
+    "detail": "En mode Core, sconfig facilite la configuration initiale ; PowerShell Remoting permet une administration à distance autorisée, avec authentification, autorisations et pare-feu maîtrisés."
   },
   {
     "id": "r303-105",
@@ -1362,7 +1570,9 @@ window.QUESTIONS = [
       "Le numéro de port"
     ],
     "correct": 0,
-    "explanation": "Le pipeline enchaîne les objets."
+    "explanation": "Le pipeline enchaîne les objets.",
+    "courseSection": "ch11",
+    "detail": "Le pipeline transmet les objets retournés par la première cmdlet à la suivante. Exemple : Get-SmbShare | Select-Object Name, Path conserve les deux propriétés sans analyser un texte brut."
   },
   {
     "id": "r303-106",
@@ -1375,7 +1585,9 @@ window.QUESTIONS = [
       "Get-ADUser"
     ],
     "correct": 0,
-    "explanation": "Format-Table produit une représentation destinée à l'affichage."
+    "explanation": "Format-Table produit une représentation destinée à l'affichage.",
+    "courseSection": "ch11",
+    "detail": "Format-Table est pour l'affichage final, pas pour préparer des données à traiter. Les modules ActiveDirectory et SmbShare exposent des cmdlets spécialisées."
   },
   {
     "id": "r303-107",
@@ -1388,7 +1600,9 @@ window.QUESTIONS = [
       "Ne jamais tester la restauration"
     ],
     "correct": 0,
-    "explanation": "Elle réduit le volume à transférer selon le mécanisme utilisé."
+    "explanation": "Elle réduit le volume à transférer selon le mécanisme utilisé.",
+    "courseSection": "ch11",
+    "detail": "La sauvegarde crée un point de récupération indépendant. Une sauvegarde complète couvre tout le périmètre ; une incrémentielle conserve les modifications depuis la sauvegarde précédente, selon l'outil, économisant stockage et trafic mais nécessitant une chaîne valide pour la restauration."
   },
   {
     "id": "r303-108",
@@ -1401,7 +1615,9 @@ window.QUESTIONS = [
       "Taille de la partition EFI"
     ],
     "correct": 0,
-    "explanation": "Le RPO fixe l'objectif de point de récupération."
+    "explanation": "Le RPO fixe l'objectif de point de récupération.",
+    "courseSection": "ch11",
+    "detail": "RPO = perte de données maximale acceptable exprimée en temps ; RTO = durée d'interruption maximale visée."
   },
   {
     "id": "r303-109",
@@ -1414,7 +1630,9 @@ window.QUESTIONS = [
       "Vitesse de copie d'un fichier"
     ],
     "correct": 0,
-    "explanation": "Le RTO concerne le délai de reprise."
+    "explanation": "Le RTO concerne le délai de reprise.",
+    "courseSection": "ch11",
+    "detail": "RPO = perte de données maximale acceptable exprimée en temps ; RTO = durée d'interruption maximale visée."
   },
   {
     "id": "r303-110",
@@ -1427,7 +1645,9 @@ window.QUESTIONS = [
       "Uniquement la lettre du lecteur"
     ],
     "correct": 0,
-    "explanation": "La restauration doit préserver ou rétablir les permissions."
+    "explanation": "La restauration doit préserver ou rétablir les permissions.",
+    "courseSection": "ch11",
+    "detail": "Une restauration doit vérifier le contenu, les dates/attributs et surtout les ACL, propriétaires et héritages, selon le mode de récupération."
   },
   {
     "id": "r303-111",
@@ -1440,7 +1660,9 @@ window.QUESTIONS = [
       "GPMC"
     ],
     "correct": 0,
-    "explanation": "Windows Deployment Services fournit le déploiement réseau."
+    "explanation": "Windows Deployment Services fournit le déploiement réseau.",
+    "courseSection": "ch12",
+    "detail": "WDS (Windows Deployment Services) s'appuie sur le démarrage réseau PXE et des images."
   },
   {
     "id": "r303-112",
@@ -1453,7 +1675,9 @@ window.QUESTIONS = [
       "Système de fichiers"
     ],
     "correct": 0,
-    "explanation": "PXE permet l'amorçage réseau."
+    "explanation": "PXE permet l'amorçage réseau.",
+    "courseSection": "ch12",
+    "detail": "WDS (Windows Deployment Services) s'appuie sur le démarrage réseau PXE et des images."
   },
   {
     "id": "r303-113",
@@ -1466,7 +1690,9 @@ window.QUESTIONS = [
       "gpo.html"
     ],
     "correct": 0,
-    "explanation": "boot.wim contient l'environnement de démarrage et d'installation."
+    "explanation": "boot.wim contient l'environnement de démarrage et d'installation.",
+    "courseSection": "ch12",
+    "detail": "boot.wim contient l'environnement de démarrage/installation, install.wim l'image du système à déployer (généralement plus volumineuse)."
   },
   {
     "id": "r303-114",
@@ -1479,7 +1705,9 @@ window.QUESTIONS = [
       "cert.cer"
     ],
     "correct": 0,
-    "explanation": "install.wim contient les données du système."
+    "explanation": "install.wim contient les données du système.",
+    "courseSection": "ch12",
+    "detail": "boot.wim contient l'environnement de démarrage/installation, install.wim l'image du système à déployer (généralement plus volumineuse). Le fichier autounattend.xml répond automatiquement aux étapes appropriées ; valider avec Windows SIM."
   },
   {
     "id": "r303-115",
@@ -1492,7 +1720,9 @@ window.QUESTIONS = [
       "DHCP Manager"
     ],
     "correct": 0,
-    "explanation": "WSIM travaille à partir des composants de l'image."
+    "explanation": "WSIM travaille à partir des composants de l'image.",
+    "courseSection": "ch12",
+    "detail": "Les outils ADK et Windows System Image Manager (WSIM) servent à préparer un fichier de réponses cohérent avec les composants de l'image."
   },
   {
     "id": "r303-116",
@@ -1505,7 +1735,9 @@ window.QUESTIONS = [
       "sysvol.msi"
     ],
     "correct": 0,
-    "explanation": "Le fichier fournit des réponses au programme d'installation."
+    "explanation": "Le fichier fournit des réponses au programme d'installation.",
+    "courseSection": "ch12",
+    "detail": "Le fichier autounattend.xml répond automatiquement aux étapes appropriées ; valider avec Windows SIM."
   },
   {
     "id": "r303-117",
@@ -1518,7 +1750,9 @@ window.QUESTIONS = [
       "Offline OU Boot Entry"
     ],
     "correct": 0,
-    "explanation": "C'est la première configuration après installation."
+    "explanation": "C'est la première configuration après installation.",
+    "courseSection": "ch12",
+    "detail": "OOBE (Out Of Box Experience) correspond à l'expérience de première configuration."
   },
   {
     "id": "r303-118",
@@ -1531,7 +1765,9 @@ window.QUESTIONS = [
       "Elle contient les ACL de SMB"
     ],
     "correct": 0,
-    "explanation": "L'UEFI lit la partition système EFI."
+    "explanation": "L'UEFI lit la partition système EFI.",
+    "courseSection": "ch12",
+    "detail": "En UEFI, la partition EFI (FAT32) héberge les fichiers de démarrage, MSR réserve de l'espace de gestion, Windows utilise NTFS ; Extend permet à une partition d'utiliser l'espace restant."
   },
   {
     "id": "r303-119",
@@ -1544,7 +1780,9 @@ window.QUESTIONS = [
       "DFSN"
     ],
     "correct": 0,
-    "explanation": "WinRE prend en charge les opérations de récupération."
+    "explanation": "WinRE prend en charge les opérations de récupération.",
+    "courseSection": "ch12",
+    "detail": "WinRE (Windows Recovery Environment) sert à la récupération."
   },
   {
     "id": "r303-120",
@@ -1557,6 +1795,8 @@ window.QUESTIONS = [
       "Phase DHCP"
     ],
     "correct": 0,
-    "explanation": "Le fichier de réponses doit renseigner les composants de première configuration."
+    "explanation": "Le fichier de réponses doit renseigner les composants de première configuration.",
+    "courseSection": "ch12",
+    "detail": "Pour automatiser la première configuration après installation, compléter la phase OOBE, pas seulement windowsPE."
   }
 ];

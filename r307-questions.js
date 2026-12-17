@@ -10,7 +10,9 @@ window.QUESTIONS = [
       "Une adresse mémoire"
     ],
     "correct": 0,
-    "explanation": "Une classe définit les attributs et méthodes de ses instances."
+    "explanation": "Une classe définit les attributs et méthodes de ses instances.",
+    "courseSection": "ch1",
+    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
   },
   {
     "id": "r307-002",
@@ -23,7 +25,9 @@ window.QUESTIONS = [
       "Non, ils ont des méthodes différentes"
     ],
     "correct": 0,
-    "explanation": "Les attributs d’instance appartiennent à chaque objet."
+    "explanation": "Les attributs d’instance appartiennent à chaque objet.",
+    "courseSection": "ch1",
+    "detail": "La programmation orientée objet (POO) regroupe l’état et le comportement dans une classe. Un objet est une instance de cette classe : deux instances de Materiel peuvent avoir des numéros de série différents, mais les mêmes méthodes."
   },
   {
     "id": "r307-003",
@@ -36,7 +40,9 @@ window.QUESTIONS = [
       "Interdire la composition"
     ],
     "correct": 0,
-    "explanation": "L’interface publique contrôle les accès."
+    "explanation": "L’interface publique contrôle les accès.",
+    "courseSection": "ch1",
+    "detail": "Les objectifs sont la maintenance, la réutilisation et l'évolution. L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
   },
   {
     "id": "r307-004",
@@ -49,7 +55,9 @@ window.QUESTIONS = [
       "Singleton imposé"
     ],
     "correct": 0,
-    "explanation": "Le parc contient des matériels, il n’en est pas un."
+    "explanation": "Le parc contient des matériels, il n’en est pas un.",
+    "courseSection": "ch1",
+    "detail": "Un parc contient des matériels mais n'est pas lui-même un matériel. Il faut une collection. Le switch est une spécialisation de matériel et peut hériter de Materiel."
   },
   {
     "id": "r307-005",
@@ -62,7 +70,9 @@ window.QUESTIONS = [
       "Un fichier contient du texte"
     ],
     "correct": 0,
-    "explanation": "L’héritage exprime une spécialisation de type."
+    "explanation": "L’héritage exprime une spécialisation de type.",
+    "courseSection": "ch1",
+    "detail": "Une relation « est un » peut justifier l’héritage, alors qu'une relation « possède un » correspond plutôt à une composition."
   },
   {
     "id": "r307-006",
@@ -75,7 +85,9 @@ window.QUESTIONS = [
       "Un fichier Python"
     ],
     "correct": 0,
-    "explanation": "Le bytecode est exécuté par une JVM."
+    "explanation": "Le bytecode est exécuté par une JVM.",
+    "courseSection": "ch1",
+    "detail": "Le compilateur produit du bytecode exécuté par la JVM."
   },
   {
     "id": "r307-007",
@@ -88,7 +100,9 @@ window.QUESTIONS = [
       "Fournir le type statique d’une variable Python"
     ],
     "correct": 0,
-    "explanation": "Le runtime exécute le bytecode compilé."
+    "explanation": "Le runtime exécute le bytecode compilé.",
+    "courseSection": "ch1",
+    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM."
   },
   {
     "id": "r307-008",
@@ -101,7 +115,9 @@ window.QUESTIONS = [
       "Les méthodes sont forcément abstraites"
     ],
     "correct": 0,
-    "explanation": "Le compilateur vérifie les usages selon les types déclarés."
+    "explanation": "Le compilateur vérifie les usages selon les types déclarés.",
+    "courseSection": "ch1",
+    "detail": "Java est typé statiquement : chaque variable possède un type connu à la compilation. Le compilateur produit du bytecode exécuté par la JVM. Cela diffère de Python, où les noms ne possèdent pas de type statique fixé de la même façon."
   },
   {
     "id": "r307-009",
@@ -114,7 +130,9 @@ window.QUESTIONS = [
       "Créer une classe par instruction"
     ],
     "correct": 0,
-    "explanation": "La conception réduit les incohérences lors de l’implémentation."
+    "explanation": "La conception réduit les incohérences lors de l’implémentation.",
+    "courseSection": "ch1",
+    "detail": "Avant de coder, identifier les entités, les responsabilités, les attributs et signatures des méthodes."
   },
   {
     "id": "r307-010",
@@ -127,7 +145,9 @@ window.QUESTIONS = [
       "Compilation native"
     ],
     "correct": 0,
-    "explanation": "Les implémentations spécialisées partagent un contrat commun."
+    "explanation": "Les implémentations spécialisées partagent un contrat commun.",
+    "courseSection": "ch1",
+    "detail": "L’encapsulation protège l’état interne ; l’héritage spécialise un type ; le polymorphisme choisit le comportement adapté à l’objet réel."
   },
   {
     "id": "r307-011",
@@ -140,7 +160,9 @@ window.QUESTIONS = [
       "namespace parc;"
     ],
     "correct": 0,
-    "explanation": "package déclare le package de la classe."
+    "explanation": "package déclare le package de la classe.",
+    "courseSection": "ch2",
+    "detail": "La déclaration package précède les imports. Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
   },
   {
     "id": "r307-012",
@@ -153,7 +175,9 @@ window.QUESTIONS = [
       "Materiel.fxml"
     ],
     "correct": 0,
-    "explanation": "Le nom du fichier source doit correspondre à la classe publique."
+    "explanation": "Le nom du fichier source doit correspondre à la classe publique.",
+    "courseSection": "ch2",
+    "detail": "Une classe publique se place dans un fichier de même nom (Materiel.java pour public class Materiel)."
   },
   {
     "id": "r307-013",
@@ -166,7 +190,9 @@ window.QUESTIONS = [
       "static"
     ],
     "correct": 0,
-    "explanation": "private restreint l’accès au contexte de la classe."
+    "explanation": "private restreint l’accès au contexte de la classe.",
+    "courseSection": "ch2",
+    "detail": "private interdit l'accès direct au champ depuis les autres classes ; l'objet expose éventuellement des méthodes publiques qui contrôlent les modifications. Sans modificateur, le champ serait accessible dans le package."
   },
   {
     "id": "r307-014",
@@ -179,7 +205,9 @@ window.QUESTIONS = [
       "Uniquement dans main"
     ],
     "correct": 0,
-    "explanation": "La visibilité package-private s’applique au package."
+    "explanation": "La visibilité package-private s’applique au package.",
+    "courseSection": "ch2",
+    "detail": "Un package regroupe les classes et évite les collisions de noms. Il correspond normalement à une arborescence."
   },
   {
     "id": "r307-015",
@@ -192,7 +220,9 @@ window.QUESTIONS = [
       "abstract"
     ],
     "correct": 0,
-    "explanation": "protected autorise l’accès aux sous-classes et au package."
+    "explanation": "protected autorise l’accès aux sous-classes et au package.",
+    "courseSection": "ch2",
+    "detail": "protected → Même package et accès autorisé depuis les sous-classes"
   },
   {
     "id": "r307-016",
@@ -205,7 +235,9 @@ window.QUESTIONS = [
       "Méthode privée"
     ],
     "correct": 0,
-    "explanation": "Une méthode void peut effectuer des actions sans valeur de retour."
+    "explanation": "Une méthode void peut effectuer des actions sans valeur de retour.",
+    "courseSection": "ch2",
+    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
   },
   {
     "id": "r307-017",
@@ -218,7 +250,9 @@ window.QUESTIONS = [
       "static class main()"
     ],
     "correct": 0,
-    "explanation": "La JVM reconnaît cette forme de main."
+    "explanation": "La JVM reconnaît cette forme de main.",
+    "courseSection": "ch2",
+    "detail": "La méthode public static void main(String[] args) est le point d'entrée conventionnel d’un programme ; le tableau args contient les arguments de lancement."
   },
   {
     "id": "r307-018",
@@ -231,7 +265,9 @@ window.QUESTIONS = [
       "Supprimer le champ privé"
     ],
     "correct": 0,
-    "explanation": "Le getter contrôle l’interface de consultation."
+    "explanation": "Le getter contrôle l’interface de consultation.",
+    "courseSection": "ch2",
+    "detail": "Les attributs sont généralement privés ; un getter expose une lecture, et un setter valide une modification."
   },
   {
     "id": "r307-019",
@@ -244,7 +280,9 @@ window.QUESTIONS = [
       "Remplacer equals"
     ],
     "correct": 0,
-    "explanation": "Le setter centralise les invariants."
+    "explanation": "Le setter centralise les invariants.",
+    "courseSection": "ch2",
+    "detail": "Un setter centralise les contrôles et permet de modifier l’implémentation sans changer ses clients."
   },
   {
     "id": "r307-020",
@@ -257,7 +295,9 @@ window.QUESTIONS = [
       "numero-serie"
     ],
     "correct": 0,
-    "explanation": "Le nom de méthode utilise camelCase."
+    "explanation": "Le nom de méthode utilise camelCase.",
+    "courseSection": "ch2",
+    "detail": "Une méthode déclare un type de retour, un nom et des paramètres typés. void signifie que la méthode ne retourne pas de valeur."
   },
   {
     "id": "r307-021",
@@ -270,7 +310,9 @@ window.QUESTIONS = [
       "ArrayList"
     ],
     "correct": 0,
-    "explanation": "boolean est l’un des huit types primitifs Java."
+    "explanation": "boolean est l’un des huit types primitifs Java.",
+    "courseSection": "ch3",
+    "detail": "Java distingue huit types primitifs (byte, short, int, long, float, double, char, boolean) et les types références (classes, interfaces, tableaux)."
   },
   {
     "id": "r307-022",
@@ -283,7 +325,9 @@ window.QUESTIONS = [
       "Les valeurs sont aléatoires"
     ],
     "correct": 0,
-    "explanation": "Les composants int sont initialisés à zéro."
+    "explanation": "Les composants int sont initialisés à zéro.",
+    "courseSection": "ch3",
+    "detail": "Les éléments d’un tableau d’objets sont initialement null ; ceux d’un tableau d’int sont initialement 0."
   },
   {
     "id": "r307-023",
@@ -296,7 +340,9 @@ window.QUESTIONS = [
       "1"
     ],
     "correct": 0,
-    "explanation": "Les indices commencent à 0."
+    "explanation": "Les indices commencent à 0.",
+    "courseSection": "ch3",
+    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
   },
   {
     "id": "r307-024",
@@ -309,7 +355,9 @@ window.QUESTIONS = [
       "Un agrandissement du tableau"
     ],
     "correct": 0,
-    "explanation": "Cet indice se trouve en dehors du tableau."
+    "explanation": "Cet indice se trouve en dehors du tableau.",
+    "courseSection": "ch3",
+    "detail": "Un accès scores[scores.length] déclenche une exception : le dernier indice est length-1."
   },
   {
     "id": "r307-025",
@@ -322,7 +370,9 @@ window.QUESTIONS = [
       "1"
     ],
     "correct": 0,
-    "explanation": "La division entière tronque vers zéro."
+    "explanation": "La division entière tronque vers zéro.",
+    "courseSection": "ch3",
+    "detail": "Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
   },
   {
     "id": "r307-026",
@@ -335,7 +385,9 @@ window.QUESTIONS = [
       "0"
     ],
     "correct": 0,
-    "explanation": "% renvoie le reste de la division."
+    "explanation": "% renvoie le reste de la division.",
+    "courseSection": "ch3",
+    "detail": "7 = 3 × 2 + 1. L'opérateur % retourne le reste 1, alors que la division entière 7 / 2 retourne le quotient 3. Ce sont deux opérations différentes."
   },
   {
     "id": "r307-027",
@@ -348,7 +400,9 @@ window.QUESTIONS = [
       "Une conversion automatique en chaîne vide"
     ],
     "correct": 0,
-    "explanation": "Une référence null ne désigne aucun objet."
+    "explanation": "Une référence null ne désigne aucun objet.",
+    "courseSection": "ch3",
+    "detail": "La variable s ne contient aucune référence d'objet. Appeler length() exige une instance de String ; Java lève donc NullPointerException. Tester s != null avant l'appel évite ce cas."
   },
   {
     "id": "r307-028",
@@ -361,7 +415,9 @@ window.QUESTIONS = [
       "for (a : int n)"
     ],
     "correct": 0,
-    "explanation": "La boucle for-each parcourt directement les éléments."
+    "explanation": "La boucle for-each parcourt directement les éléments.",
+    "courseSection": "ch3",
+    "detail": "if/else sélectionne une branche, while répète tant que la condition est vraie, for contrôle généralement un indice, et for-each parcourt les éléments. && et || court-circuitent ; le reste d'une division entière est obtenu par %. Sur deux int, / produit une division entière. == compare des références par identité ; equals peut comparer leur contenu."
   },
   {
     "id": "r307-029",
@@ -374,7 +430,9 @@ window.QUESTIONS = [
       "Le compilateur alloue x"
     ],
     "correct": 0,
-    "explanation": "&& effectue un court-circuit."
+    "explanation": "&& effectue un court-circuit.",
+    "courseSection": "ch3",
+    "detail": "Avec &&, Java évalue d'abord x != null. Si c'est false, le résultat de toute la condition est déjà false et x.isBlank() n'est pas exécuté. L'opérateur & entre booléens ne court-circuite pas."
   },
   {
     "id": "r307-030",
@@ -387,7 +445,9 @@ window.QUESTIONS = [
       "Seulement pour String immuable"
     ],
     "correct": 0,
-    "explanation": "Les deux références désignent la même instance."
+    "explanation": "Les deux références désignent la même instance.",
+    "courseSection": "ch3",
+    "detail": "Une affectation entre références ne duplique pas l'objet ; les deux variables peuvent désigner la même instance."
   },
   {
     "id": "r307-031",
@@ -400,7 +460,9 @@ window.QUESTIONS = [
       "constructor Parc() {}"
     ],
     "correct": 0,
-    "explanation": "Un constructeur porte le nom de la classe et n’a pas de type de retour."
+    "explanation": "Un constructeur porte le nom de la classe et n’a pas de type de retour.",
+    "courseSection": "ch4",
+    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
   },
   {
     "id": "r307-032",
@@ -413,7 +475,9 @@ window.QUESTIONS = [
       "Détruit un parc"
     ],
     "correct": 0,
-    "explanation": "new alloue et initialise l’objet."
+    "explanation": "new alloue et initialise l’objet.",
+    "courseSection": "ch4",
+    "detail": "Un constructeur porte le nom de la classe et ne déclare aucun type de retour. new réserve un objet et appelle son constructeur."
   },
   {
     "id": "r307-033",
@@ -426,7 +490,9 @@ window.QUESTIONS = [
       "Seulement si main existe"
     ],
     "correct": 0,
-    "explanation": "Déclarer un constructeur supprime le constructeur par défaut implicite."
+    "explanation": "Déclarer un constructeur supprime le constructeur par défaut implicite.",
+    "courseSection": "ch4",
+    "detail": "Java fournit un constructeur sans paramètre implicite uniquement si aucun constructeur n’est écrit."
   },
   {
     "id": "r307-034",
@@ -439,7 +505,9 @@ window.QUESTIONS = [
       "Un package"
     ],
     "correct": 0,
-    "explanation": "this distingue le champ du paramètre."
+    "explanation": "this distingue le champ du paramètre.",
+    "courseSection": "ch4",
+    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
   },
   {
     "id": "r307-035",
@@ -452,7 +520,9 @@ window.QUESTIONS = [
       "Change le package"
     ],
     "correct": 0,
-    "explanation": "this(...) délègue à un autre constructeur."
+    "explanation": "this(...) délègue à un autre constructeur.",
+    "courseSection": "ch4",
+    "detail": "On peut surcharger plusieurs constructeurs, et this(...) appelle un autre constructeur de la même classe en première instruction. this désigne l’objet courant ; il distingue un attribut d’un paramètre de même nom."
   },
   {
     "id": "r307-036",
@@ -465,7 +535,9 @@ window.QUESTIONS = [
       "Dans chaque package"
     ],
     "correct": 0,
-    "explanation": "Le champ appartient à la classe."
+    "explanation": "Le champ appartient à la classe.",
+    "courseSection": "ch4",
+    "detail": "Un attribut d’instance existe séparément dans chaque objet. Un attribut static appartient à la classe et est partagé entre ses instances."
   },
   {
     "id": "r307-037",
@@ -478,7 +550,9 @@ window.QUESTIONS = [
       "Oui si final"
     ],
     "correct": 0,
-    "explanation": "Elle ne s’exécute pas sur un objet courant."
+    "explanation": "Elle ne s’exécute pas sur un objet courant.",
+    "courseSection": "ch4",
+    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
   },
   {
     "id": "r307-038",
@@ -491,7 +565,9 @@ window.QUESTIONS = [
       "null"
     ],
     "correct": 0,
-    "explanation": "Les deux champs d’instance sont distincts."
+    "explanation": "Les deux champs d’instance sont distincts.",
+    "courseSection": "ch4",
+    "detail": "nombre vaut 2 et il est partagé. Chaque parc possède sa propre liste, donc deux listes. Si machines était static, les deux instances partageraient une liste unique : ce serait une erreur de modélisation."
   },
   {
     "id": "r307-039",
@@ -504,7 +580,9 @@ window.QUESTIONS = [
       "Tout ajout provoque une erreur"
     ],
     "correct": 0,
-    "explanation": "final ne rend pas automatiquement l’objet immuable."
+    "explanation": "final ne rend pas automatiquement l’objet immuable.",
+    "courseSection": "ch4",
+    "detail": "Une méthode static n’a pas d’objet courant et ne peut pas accéder directement à un attribut non statique. final sur un attribut signifie qu’il ne peut être réaffecté après initialisation ; sur une référence, il n’empêche pas forcément la mutation de l’objet référencé."
   },
   {
     "id": "r307-040",
@@ -517,7 +595,9 @@ window.QUESTIONS = [
       "Le premier doit être static"
     ],
     "correct": 0,
-    "explanation": "Les signatures diffèrent par les paramètres."
+    "explanation": "Les signatures diffèrent par les paramètres.",
+    "courseSection": "ch4",
+    "detail": "Ces deux constructeurs ont le même nom mais des listes de paramètres différentes. Le compilateur choisit le constructeur correspondant aux arguments de new Parc(...), ce qui est une surcharge et non une redéfinition."
   },
   {
     "id": "r307-041",
@@ -530,7 +610,9 @@ window.QUESTIONS = [
       "superclass"
     ],
     "correct": 0,
-    "explanation": "extends définit une superclasse."
+    "explanation": "extends définit une superclasse.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
   },
   {
     "id": "r307-042",
@@ -543,7 +625,9 @@ window.QUESTIONS = [
       "Aucune"
     ],
     "correct": 0,
-    "explanation": "Java utilise l’héritage simple de classes."
+    "explanation": "Java utilise l’héritage simple de classes.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions. Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
   },
   {
     "id": "r307-043",
@@ -556,7 +640,9 @@ window.QUESTIONS = [
       "extends(...)"
     ],
     "correct": 0,
-    "explanation": "super appelle un constructeur de la superclasse."
+    "explanation": "super appelle un constructeur de la superclasse.",
+    "courseSection": "ch5",
+    "detail": "extends construit une spécialisation ; Java permet une seule superclasse directe. super(...) appelle un constructeur du parent et doit précéder les autres instructions."
   },
   {
     "id": "r307-044",
@@ -569,7 +655,9 @@ window.QUESTIONS = [
       "Oui sans constructeur"
     ],
     "correct": 0,
-    "explanation": "Une classe abstraite est destinée à être spécialisée."
+    "explanation": "Une classe abstraite est destinée à être spécialisée.",
+    "courseSection": "ch5",
+    "detail": "Une classe abstraite ne peut pas être instanciée directement mais peut posséder attributs, constructeurs et méthodes concrètes."
   },
   {
     "id": "r307-045",
@@ -582,7 +670,9 @@ window.QUESTIONS = [
       "Un autre package du même nom"
     ],
     "correct": 0,
-    "explanation": "La redéfinition remplace un comportement hérité."
+    "explanation": "La redéfinition remplace un comportement hérité.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent. La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
   },
   {
     "id": "r307-046",
@@ -595,7 +685,9 @@ window.QUESTIONS = [
       "Une méthode abstract non implémentée"
     ],
     "correct": 0,
-    "explanation": "Les listes de paramètres diffèrent."
+    "explanation": "Les listes de paramètres diffèrent.",
+    "courseSection": "ch5",
+    "detail": "La surcharge (overload) utilise le même nom mais des paramètres différents, sélectionnés selon les types connus à la compilation."
   },
   {
     "id": "r307-047",
@@ -608,7 +700,9 @@ window.QUESTIONS = [
       "Aucune à cause du type déclaré"
     ],
     "correct": 0,
-    "explanation": "La liaison dynamique utilise le type réel."
+    "explanation": "La liaison dynamique utilise le type réel.",
+    "courseSection": "ch5",
+    "detail": "Le polymorphisme dynamique sélectionne une méthode d’instance redéfinie selon le type véritable de l'objet. Une référence Materiel peut contenir un Switch ; l’inverse nécessite une conversion vérifiée."
   },
   {
     "id": "r307-048",
@@ -621,7 +715,9 @@ window.QUESTIONS = [
       "L’adresse mémoire réelle"
     ],
     "correct": 0,
-    "explanation": "Le compilateur utilise le type statique pour l’accès aux membres."
+    "explanation": "Le compilateur utilise le type statique pour l’accès aux membres.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
   },
   {
     "id": "r307-049",
@@ -634,7 +730,9 @@ window.QUESTIONS = [
       "== null"
     ],
     "correct": 0,
-    "explanation": "instanceof vérifie l’appartenance à un type et ses sous-types."
+    "explanation": "instanceof vérifie l’appartenance à un type et ses sous-types.",
+    "courseSection": "ch5",
+    "detail": "Le type déclaré détermine quelles méthodes sont accessibles au compilateur. instanceof vérifie la compatibilité avec un type ; getClass() fournit la classe concrète exacte."
   },
   {
     "id": "r307-050",
@@ -647,7 +745,9 @@ window.QUESTIONS = [
       "Transformer une méthode en constructeur"
     ],
     "correct": 0,
-    "explanation": "Le compilateur signale une annotation incorrecte."
+    "explanation": "Le compilateur signale une annotation incorrecte.",
+    "courseSection": "ch5",
+    "detail": "La redéfinition (override) donne une nouvelle implémentation d'une méthode héritée avec une signature compatible ; @Override permet au compilateur de vérifier l’intention. super.methode() appelle la version parent."
   },
   {
     "id": "r307-051",
@@ -660,7 +760,9 @@ window.QUESTIONS = [
       "instanceof"
     ],
     "correct": 0,
-    "explanation": "Une classe implémente le contrat d’une interface."
+    "explanation": "Une classe implémente le contrat d’une interface.",
+    "courseSection": "ch6",
+    "detail": "Une interface définit un contrat de méthodes. Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
   },
   {
     "id": "r307-052",
@@ -673,7 +775,9 @@ window.QUESTIONS = [
       "Seulement si elle n’a pas de méthode"
     ],
     "correct": 0,
-    "explanation": "Java autorise plusieurs interfaces."
+    "explanation": "Java autorise plusieurs interfaces.",
+    "courseSection": "ch6",
+    "detail": "Une classe peut implémenter plusieurs interfaces avec implements tout en étendant une seule classe."
   },
   {
     "id": "r307-053",
@@ -686,7 +790,9 @@ window.QUESTIONS = [
       "Elle rend le programme non typé"
     ],
     "correct": 0,
-    "explanation": "Le contrat permet une manipulation polymorphe."
+    "explanation": "Le contrat permet une manipulation polymorphe.",
+    "courseSection": "ch6",
+    "detail": "Le contrat Connectable définit les opérations. Chaque classe implémente son comportement propre."
   },
   {
     "id": "r307-054",
@@ -699,7 +805,9 @@ window.QUESTIONS = [
       "abstract volatile"
     ],
     "correct": 0,
-    "explanation": "Ils représentent des constantes."
+    "explanation": "Ils représentent des constantes.",
+    "courseSection": "ch6",
+    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
   },
   {
     "id": "r307-055",
@@ -712,7 +820,9 @@ window.QUESTIONS = [
       "List<boolean>"
     ],
     "correct": 0,
-    "explanation": "Les arguments génériques sont des types références."
+    "explanation": "Les arguments génériques sont des types références.",
+    "courseSection": "ch6",
+    "detail": "Les arguments génériques sont des types références : List<Integer> plutôt que List<int>. L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
   },
   {
     "id": "r307-056",
@@ -725,7 +835,9 @@ window.QUESTIONS = [
       "Un package"
     ],
     "correct": 0,
-    "explanation": "T représente un type fourni par l’utilisateur de la classe."
+    "explanation": "T représente un type fourni par l’utilisateur de la classe.",
+    "courseSection": "ch6",
+    "detail": "T est un paramètre générique : Boite<String> et Boite<Integer> utilisent la même définition de classe avec des types différents. Le compilateur peut vérifier les types avant l'exécution."
   },
   {
     "id": "r307-057",
@@ -738,7 +850,9 @@ window.QUESTIONS = [
       "Héritage multiple de classes"
     ],
     "correct": 0,
-    "explanation": "Ils évitent des conversions et ajouts incompatibles."
+    "explanation": "Ils évitent des conversions et ajouts incompatibles.",
+    "courseSection": "ch6",
+    "detail": "Les génériques assurent des contrôles à la compilation, évitant les conversions risquées."
   },
   {
     "id": "r307-058",
@@ -751,7 +865,9 @@ window.QUESTIONS = [
       "Uniquement si elles sont static"
     ],
     "correct": 0,
-    "explanation": "Les génériques Java sont invariants."
+    "explanation": "Les génériques Java sont invariants.",
+    "courseSection": "ch6",
+    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas. Une List<Switch> n’est pas une List<Materiel>, car on pourrait autrement y ajouter un autre matériel incompatible."
   },
   {
     "id": "r307-059",
@@ -764,7 +880,9 @@ window.QUESTIONS = [
       "Créer un tableau sans taille"
     ],
     "correct": 0,
-    "explanation": "Le compilateur effectue certaines conversions primitif-wrapper."
+    "explanation": "Le compilateur effectue certaines conversions primitif-wrapper.",
+    "courseSection": "ch6",
+    "detail": "L’autoboxing convertit int en Integer automatiquement dans de nombreux cas."
   },
   {
     "id": "r307-060",
@@ -777,7 +895,9 @@ window.QUESTIONS = [
       "Seulement si elle hérite d’une classe"
     ],
     "correct": 0,
-    "explanation": "Les interfaces peuvent fournir une implémentation par défaut."
+    "explanation": "Les interfaces peuvent fournir une implémentation par défaut.",
+    "courseSection": "ch6",
+    "detail": "Une interface peut déclarer des méthodes abstraites publiques et, dans Java moderne, des méthodes default, static et privées ; ses champs sont implicitement public static final."
   },
   {
     "id": "r307-061",
@@ -790,7 +910,9 @@ window.QUESTIONS = [
       "HashMap"
     ],
     "correct": 0,
-    "explanation": "Une opération sur String produit une nouvelle valeur."
+    "explanation": "Une opération sur String produit une nouvelle valeur.",
+    "courseSection": "ch7",
+    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
   },
   {
     "id": "r307-062",
@@ -803,7 +925,9 @@ window.QUESTIONS = [
       "ResultSet"
     ],
     "correct": 0,
-    "explanation": "StringBuilder est modifiable."
+    "explanation": "StringBuilder est modifiable.",
+    "courseSection": "ch7",
+    "detail": "StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
   },
   {
     "id": "r307-063",
@@ -816,7 +940,9 @@ window.QUESTIONS = [
       "instanceof"
     ],
     "correct": 0,
-    "explanation": "equals compare leur contenu."
+    "explanation": "equals compare leur contenu.",
+    "courseSection": "ch7",
+    "detail": "String est immuable : une modification apparente produit une nouvelle chaîne. StringBuilder est adapté à des concaténations successives. equals compare le contenu d’une chaîne ; == compare les références."
   },
   {
     "id": "r307-064",
@@ -829,7 +955,9 @@ window.QUESTIONS = [
       "int[]"
     ],
     "correct": 0,
-    "explanation": "ArrayList est une liste dynamique."
+    "explanation": "ArrayList est une liste dynamique.",
+    "courseSection": "ch7",
+    "detail": "ArrayList → Liste extensible et ordonnée → add, get, set, remove, size"
   },
   {
     "id": "r307-065",
@@ -842,7 +970,9 @@ window.QUESTIONS = [
       "StringBuilder"
     ],
     "correct": 0,
-    "explanation": "Set représente un ensemble."
+    "explanation": "Set représente un ensemble.",
+    "courseSection": "ch7",
+    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
   },
   {
     "id": "r307-066",
@@ -855,7 +985,9 @@ window.QUESTIONS = [
       "Scanner"
     ],
     "correct": 0,
-    "explanation": "Une Map associe des clés à des valeurs."
+    "explanation": "Une Map associe des clés à des valeurs.",
+    "courseSection": "ch7",
+    "detail": "Utiliser Map<String,Materiel> avec numéro de série pour clé. put peut écraser une valeur : tester containsKey ou utiliser putIfAbsent. Pour l’affichage ordonné, choisir éventuellement une structure conservant l’ordre d’insertion."
   },
   {
     "id": "r307-067",
@@ -868,7 +1000,9 @@ window.QUESTIONS = [
       "Supprime la clé"
     ],
     "correct": 0,
-    "explanation": "Une Map ne contient qu’une valeur par clé."
+    "explanation": "Une Map ne contient qu’une valeur par clé.",
+    "courseSection": "ch7",
+    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
   },
   {
     "id": "r307-068",
@@ -881,7 +1015,9 @@ window.QUESTIONS = [
       "La taille en octets"
     ],
     "correct": 0,
-    "explanation": "size mesure les éléments présents."
+    "explanation": "size mesure les éléments présents.",
+    "courseSection": "ch7",
+    "detail": "size() indique le nombre d'éléments actuellement contenus dans la liste. Une liste de trois objets a size() == 3 et ses indices accessibles sont 0, 1 et 2."
   },
   {
     "id": "r307-069",
@@ -894,7 +1030,9 @@ window.QUESTIONS = [
       "La taille du Set"
     ],
     "correct": 0,
-    "explanation": "Le set ne rajoute pas un élément déjà présent."
+    "explanation": "Le set ne rajoute pas un élément déjà présent.",
+    "courseSection": "ch7",
+    "detail": "Set / HashSet → Éléments uniques selon equals/hashCode → add, contains"
   },
   {
     "id": "r307-070",
@@ -907,7 +1045,9 @@ window.QUESTIONS = [
       "LinkedList sans index métier"
     ],
     "correct": 0,
-    "explanation": "Le hachage permet généralement un accès direct efficace."
+    "explanation": "Le hachage permet généralement un accès direct efficace.",
+    "courseSection": "ch7",
+    "detail": "Map / HashMap → Une valeur associée à une clé unique → put, get, containsKey, remove"
   },
   {
     "id": "r307-071",
@@ -920,7 +1060,9 @@ window.QUESTIONS = [
       "finally"
     ],
     "correct": 0,
-    "explanation": "throw déclenche l’exception."
+    "explanation": "throw déclenche l’exception.",
+    "courseSection": "ch8",
+    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
   },
   {
     "id": "r307-072",
@@ -933,7 +1075,9 @@ window.QUESTIONS = [
       "final"
     ],
     "correct": 0,
-    "explanation": "throws apparaît dans la signature."
+    "explanation": "throws apparaît dans la signature.",
+    "courseSection": "ch8",
+    "detail": "Une exception signale une situation anormale. throw lance un objet exception ; throws déclare qu’une méthode peut laisser remonter une exception."
   },
   {
     "id": "r307-073",
@@ -946,7 +1090,9 @@ window.QUESTIONS = [
       "static"
     ],
     "correct": 0,
-    "explanation": "try encadre le code protégé."
+    "explanation": "try encadre le code protégé.",
+    "courseSection": "ch8",
+    "detail": "try contient le code risqué, catch sélectionne un type d'exception compatible, finally sert au nettoyage normalement exécuté même à la sortie du try."
   },
   {
     "id": "r307-074",
@@ -959,7 +1105,9 @@ window.QUESTIONS = [
       "Aucun des deux"
     ],
     "correct": 0,
-    "explanation": "Le plus spécifique doit précéder le plus général."
+    "explanation": "Le plus spécifique doit précéder le plus général.",
+    "courseSection": "ch8",
+    "detail": "IOException) doivent être traitées ou déclarées. RuntimeException et ses sous-classes ne sont pas soumises à cette obligation de compilation."
   },
   {
     "id": "r307-075",
@@ -972,7 +1120,9 @@ window.QUESTIONS = [
       "static"
     ],
     "correct": 0,
-    "explanation": "Les ressources AutoCloseable sont fermées à la sortie."
+    "explanation": "Les ressources AutoCloseable sont fermées à la sortie.",
+    "courseSection": "ch8",
+    "detail": "Le try-with-resources ferme automatiquement les ressources AutoCloseable, même si une erreur survient."
   },
   {
     "id": "r307-076",
@@ -985,7 +1135,9 @@ window.QUESTIONS = [
       "ClassNotFoundException"
     ],
     "correct": 0,
-    "explanation": "Une référence null ne désigne pas d’objet."
+    "explanation": "Une référence null ne désigne pas d’objet.",
+    "courseSection": "ch8",
+    "detail": "Une référence null ne pointe vers aucun objet. Un appel de méthode ou un accès à un champ sur cette référence déclenche NullPointerException ; c'est différent d'un indice de tableau invalide."
   },
   {
     "id": "r307-077",
@@ -998,7 +1150,9 @@ window.QUESTIONS = [
       "Aucune"
     ],
     "correct": 0,
-    "explanation": "println termine la ligne."
+    "explanation": "println termine la ligne.",
+    "courseSection": "ch8",
+    "detail": "System.out.print affiche sans retour à la ligne, println en ajoute un."
   },
   {
     "id": "r307-078",
@@ -1011,7 +1165,9 @@ window.QUESTIONS = [
       "false"
     ],
     "correct": 0,
-    "explanation": "null indique la fin du flux."
+    "explanation": "null indique la fin du flux.",
+    "courseSection": "ch8",
+    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
   },
   {
     "id": "r307-079",
@@ -1024,7 +1180,9 @@ window.QUESTIONS = [
       "ResultSet"
     ],
     "correct": 0,
-    "explanation": "InputStream traite des octets."
+    "explanation": "InputStream traite des octets.",
+    "courseSection": "ch8",
+    "detail": "BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
   },
   {
     "id": "r307-080",
@@ -1037,7 +1195,9 @@ window.QUESTIONS = [
       "FXMLLoader"
     ],
     "correct": 0,
-    "explanation": "Scanner analyse un flux d’entrée."
+    "explanation": "Scanner analyse un flux d’entrée.",
+    "courseSection": "ch8",
+    "detail": "Scanner peut lire au clavier, dans un texte ou un fichier. BufferedReader lit des lignes via readLine() et retourne null en fin de flux ; Reader traite des caractères, InputStream des octets."
   },
   {
     "id": "r307-081",
@@ -1050,7 +1210,9 @@ window.QUESTIONS = [
       "<nom>RT</nom>"
     ],
     "correct": 0,
-    "explanation": "Un objet JSON est composé de paires clé-valeur."
+    "explanation": "Un objet JSON est composé de paires clé-valeur.",
+    "courseSection": "ch9",
+    "detail": "Les accolades délimitent un objet JSON et les guillemets entourent son nom de propriété et sa valeur chaîne. Les crochets désigneraient un tableau ; les clés d'un objet JSON doivent être des chaînes."
   },
   {
     "id": "r307-082",
@@ -1063,7 +1225,9 @@ window.QUESTIONS = [
       "<1,2,3>"
     ],
     "correct": 0,
-    "explanation": "Un tableau JSON est délimité par des crochets."
+    "explanation": "Un tableau JSON est délimité par des crochets.",
+    "courseSection": "ch9",
+    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux."
   },
   {
     "id": "r307-083",
@@ -1076,7 +1240,9 @@ window.QUESTIONS = [
       "BufferedReader"
     ],
     "correct": 0,
-    "explanation": "JSONObject représente des paires clé-valeur."
+    "explanation": "JSONObject représente des paires clé-valeur.",
+    "courseSection": "ch9",
+    "detail": "Le support utilise org.json, une bibliothèque externe à Java SE. JSONObject fournit put/get et JSONArray permet de construire une liste ; les clés sont des chaînes de caractères."
   },
   {
     "id": "r307-084",
@@ -1089,7 +1255,9 @@ window.QUESTIONS = [
       "Oui par java.sql"
     ],
     "correct": 0,
-    "explanation": "Il s’agit d’une bibliothèque externe."
+    "explanation": "Il s’agit d’une bibliothèque externe.",
+    "courseSection": "ch9",
+    "detail": "Ne pas désérialiser des données Java d’origine non fiable."
   },
   {
     "id": "r307-085",
@@ -1102,7 +1270,9 @@ window.QUESTIONS = [
       "Collection"
     ],
     "correct": 0,
-    "explanation": "Serializable est l’interface marqueur."
+    "explanation": "Serializable est l’interface marqueur.",
+    "courseSection": "ch9",
+    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
   },
   {
     "id": "r307-086",
@@ -1115,7 +1285,9 @@ window.QUESTIONS = [
       "executeUpdate"
     ],
     "correct": 0,
-    "explanation": "ObjectOutputStream.writeObject écrit un graphe sérialisable."
+    "explanation": "ObjectOutputStream.writeObject écrit un graphe sérialisable.",
+    "courseSection": "ch9",
+    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
   },
   {
     "id": "r307-087",
@@ -1128,7 +1300,9 @@ window.QUESTIONS = [
       "getObjectInput"
     ],
     "correct": 0,
-    "explanation": "ObjectInputStream.readObject renvoie une référence Object."
+    "explanation": "ObjectInputStream.readObject renvoie une référence Object.",
+    "courseSection": "ch9",
+    "detail": "ObjectOutputStream.writeObject écrit ; ObjectInputStream.readObject lit et retourne Object. serialVersionUID aide à vérifier la compatibilité."
   },
   {
     "id": "r307-088",
@@ -1141,7 +1315,9 @@ window.QUESTIONS = [
       "volatile"
     ],
     "correct": 0,
-    "explanation": "transient indique que le champ n’est pas sérialisé par défaut."
+    "explanation": "transient indique que le champ n’est pas sérialisé par défaut.",
+    "courseSection": "ch9",
+    "detail": "La sérialisation Java convertit un graphe d’objets en données binaires. Une classe doit implémenter Serializable et ses objets référencés doivent être sérialisables (sauf champs transient)."
   },
   {
     "id": "r307-089",
@@ -1154,7 +1330,9 @@ window.QUESTIONS = [
       "Protège cryptographiquement les fichiers"
     ],
     "correct": 0,
-    "explanation": "JSON échange des données plutôt que des instances Java vivantes."
+    "explanation": "JSON échange des données plutôt que des instances Java vivantes.",
+    "courseSection": "ch9",
+    "detail": "JSON est un format d’échange textuel : objet entre accolades avec clés et valeurs, tableau entre crochets, valeurs chaînes, nombres, booléens, null, objets et tableaux. Le support utilise org.json, une bibliothèque externe à Java SE."
   },
   {
     "id": "r307-090",
@@ -1167,7 +1345,9 @@ window.QUESTIONS = [
       "Serializable exige un mot de passe"
     ],
     "correct": 0,
-    "explanation": "La désérialisation de données non fiables pose un risque de sécurité."
+    "explanation": "La désérialisation de données non fiables pose un risque de sécurité.",
+    "courseSection": "ch9",
+    "detail": "Un flux d'objets Java peut entraîner l'exécution de logique de désérialisation avant même que l'application n'utilise l'objet. Ne désérialiser que des sources maîtrisées, avec validation et filtrage adaptés."
   },
   {
     "id": "r307-091",
@@ -1180,7 +1360,9 @@ window.QUESTIONS = [
       "get()"
     ],
     "correct": 0,
-    "explanation": "Runnable décrit une action sans résultat."
+    "explanation": "Runnable décrit une action sans résultat.",
+    "courseSection": "ch10",
+    "detail": "Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
   },
   {
     "id": "r307-092",
@@ -1193,7 +1375,9 @@ window.QUESTIONS = [
       "Iterable"
     ],
     "correct": 0,
-    "explanation": "Callable.call retourne V."
+    "explanation": "Callable.call retourne V.",
+    "courseSection": "ch10",
+    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
   },
   {
     "id": "r307-093",
@@ -1206,7 +1390,9 @@ window.QUESTIONS = [
       "newSingleThreadScheduler()"
     ],
     "correct": 0,
-    "explanation": "L'executor mono-thread traite les tâches séquentiellement."
+    "explanation": "L'executor mono-thread traite les tâches séquentiellement.",
+    "courseSection": "ch10",
+    "detail": "Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
   },
   {
     "id": "r307-094",
@@ -1219,7 +1405,9 @@ window.QUESTIONS = [
       "Crée un objet JSON"
     ],
     "correct": 0,
-    "explanation": "Future permet de récupérer ou suivre le résultat."
+    "explanation": "Future permet de récupérer ou suivre le résultat.",
+    "courseSection": "ch10",
+    "detail": "ExecutorService gère des threads et planifie les tâches. Executors.newSingleThreadExecutor() exécute les tâches une par une ; newFixedThreadPool(n) utilise un nombre borné de threads. execute convient à Runnable ; submit retourne un Future permettant de récupérer un résultat ou d’attendre la fin."
   },
   {
     "id": "r307-095",
@@ -1232,7 +1420,9 @@ window.QUESTIONS = [
       "Ignore le calcul"
     ],
     "correct": 0,
-    "explanation": "get attend le résultat si nécessaire."
+    "explanation": "get attend le résultat si nécessaire.",
+    "courseSection": "ch10",
+    "detail": "Une tâche lente ne doit pas nécessairement bloquer le fil principal. Runnable définit run() sans valeur de retour ; Callable<V> définit call() avec un résultat et peut lever une exception vérifiée."
   },
   {
     "id": "r307-096",
@@ -1245,7 +1435,9 @@ window.QUESTIONS = [
       "toString()"
     ],
     "correct": 0,
-    "explanation": "start démarre un nouveau thread d’exécution."
+    "explanation": "start démarre un nouveau thread d’exécution.",
+    "courseSection": "ch10",
+    "detail": "start() demande à la JVM de démarrer un nouveau thread qui exécutera run(). Appeler run() directement est un appel de méthode ordinaire : le code s'exécute dans le thread courant."
   },
   {
     "id": "r307-097",
@@ -1258,7 +1450,9 @@ window.QUESTIONS = [
       "notifyAll()"
     ],
     "correct": 0,
-    "explanation": "join bloque le thread appelant jusqu’à la fin."
+    "explanation": "join bloque le thread appelant jusqu’à la fin.",
+    "courseSection": "ch10",
+    "detail": "join() bloque le thread appelant jusqu'à la terminaison du thread visé (ou interruption/expiration selon la variante). start() lance le thread et ne signifie pas que son calcul est déjà fini."
   },
   {
     "id": "r307-098",
@@ -1271,7 +1465,9 @@ window.QUESTIONS = [
       "Annule automatiquement tous les Futures"
     ],
     "correct": 0,
-    "explanation": "Il engage un arrêt ordonné."
+    "explanation": "Il engage un arrêt ordonné.",
+    "courseSection": "ch10",
+    "detail": "Future.get() bloque si le résultat n’est pas encore disponible. shutdown refuse les nouvelles tâches mais laisse terminer les tâches soumises."
   },
   {
     "id": "r307-099",
@@ -1284,7 +1480,9 @@ window.QUESTIONS = [
       "Le compteur devient String"
     ],
     "correct": 0,
-    "explanation": "Une concurrence peut perdre une mise à jour."
+    "explanation": "Une concurrence peut perdre une mise à jour.",
+    "courseSection": "ch10",
+    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
   },
   {
     "id": "r307-100",
@@ -1297,7 +1495,9 @@ window.QUESTIONS = [
       "Scanner"
     ],
     "correct": 0,
-    "explanation": "AtomicInteger fournit des opérations atomiques."
+    "explanation": "AtomicInteger fournit des opérations atomiques.",
+    "courseSection": "ch10",
+    "detail": "Cette opération composée peut perdre une mise à jour. Utiliser une section synchronisée ou une structure atomique comme AtomicInteger selon le besoin."
   },
   {
     "id": "r307-101",
@@ -1310,7 +1510,9 @@ window.QUESTIONS = [
       "Java Docker Build Connection"
     ],
     "correct": 0,
-    "explanation": "JDBC fournit l’accès à des bases de données."
+    "explanation": "JDBC fournit l’accès à des bases de données.",
+    "courseSection": "ch11",
+    "detail": "JDBC signifie Java Database Connectivity. Le package java.sql fournit Connection, PreparedStatement et ResultSet."
   },
   {
     "id": "r307-102",
@@ -1323,7 +1525,9 @@ window.QUESTIONS = [
       "JSONObject"
     ],
     "correct": 0,
-    "explanation": "Connection permet de communiquer avec la base."
+    "explanation": "Connection permet de communiquer avec la base.",
+    "courseSection": "ch11",
+    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
   },
   {
     "id": "r307-103",
@@ -1336,7 +1540,9 @@ window.QUESTIONS = [
       "Thread"
     ],
     "correct": 0,
-    "explanation": "PreparedStatement associe SQL et paramètres."
+    "explanation": "PreparedStatement associe SQL et paramètres.",
+    "courseSection": "ch11",
+    "detail": "Connection représente la connexion avec la base, et PreparedStatement contient une requête paramétrée."
   },
   {
     "id": "r307-104",
@@ -1349,7 +1555,9 @@ window.QUESTIONS = [
       "2"
     ],
     "correct": 0,
-    "explanation": "JDBC numérote les paramètres à partir de 1."
+    "explanation": "JDBC numérote les paramètres à partir de 1.",
+    "courseSection": "ch11",
+    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
   },
   {
     "id": "r307-105",
@@ -1362,7 +1570,9 @@ window.QUESTIONS = [
       "next"
     ],
     "correct": 0,
-    "explanation": "executeUpdate renvoie le nombre de lignes affectées."
+    "explanation": "executeUpdate renvoie le nombre de lignes affectées.",
+    "courseSection": "ch11",
+    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
   },
   {
     "id": "r307-106",
@@ -1375,7 +1585,9 @@ window.QUESTIONS = [
       "setString"
     ],
     "correct": 0,
-    "explanation": "executeQuery retourne les lignes sélectionnées."
+    "explanation": "executeQuery retourne les lignes sélectionnées.",
+    "courseSection": "ch11",
+    "detail": "Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
   },
   {
     "id": "r307-107",
@@ -1388,7 +1600,9 @@ window.QUESTIONS = [
       "Sur la ligne zéro non lue"
     ],
     "correct": 0,
-    "explanation": "Il faut appeler next() avant de lire."
+    "explanation": "Il faut appeler next() avant de lire.",
+    "courseSection": "ch11",
+    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
   },
   {
     "id": "r307-108",
@@ -1401,7 +1615,9 @@ window.QUESTIONS = [
       "0"
     ],
     "correct": 0,
-    "explanation": "Le booléen indique si une ligne est disponible."
+    "explanation": "Le booléen indique si une ligne est disponible.",
+    "courseSection": "ch11",
+    "detail": "Le curseur est initialement avant la première ligne et next() avance, retourne false lorsqu’il n’y en a plus."
   },
   {
     "id": "r307-109",
@@ -1414,7 +1630,9 @@ window.QUESTIONS = [
       "Supprimer les contraintes relationnelles"
     ],
     "correct": 0,
-    "explanation": "La requête paramétrée traite les saisies comme des données."
+    "explanation": "La requête paramétrée traite les saisies comme des données.",
+    "courseSection": "ch11",
+    "detail": "Les indices de paramètres commencent à 1. Cette approche est préférable à la concaténation de chaînes de données dans SQL, notamment pour éviter les injections. executeUpdate exécute INSERT/UPDATE/DELETE et retourne le nombre de lignes affectées ; executeQuery produit un ResultSet pour SELECT."
   },
   {
     "id": "r307-110",
@@ -1427,7 +1645,9 @@ window.QUESTIONS = [
       "file:jdbc:"
     ],
     "correct": 0,
-    "explanation": "Le pilote SQLite JDBC interprète ce schéma."
+    "explanation": "Le pilote SQLite JDBC interprète ce schéma.",
+    "courseSection": "ch11",
+    "detail": "Pour SQLite, l’URL suit généralement la forme jdbc:sqlite:fichier.db."
   },
   {
     "id": "r307-111",
@@ -1440,7 +1660,9 @@ window.QUESTIONS = [
       "Adaptateur"
     ],
     "correct": 0,
-    "explanation": "Singleton contrôle la création de son instance."
+    "explanation": "Singleton contrôle la création de son instance.",
+    "courseSection": "ch12",
+    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r307-112",
@@ -1453,7 +1675,9 @@ window.QUESTIONS = [
       "abstract"
     ],
     "correct": 0,
-    "explanation": "private empêche l’instanciation directe extérieure."
+    "explanation": "private empêche l’instanciation directe extérieure.",
+    "courseSection": "ch12",
+    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r307-113",
@@ -1466,7 +1690,9 @@ window.QUESTIONS = [
       "Un attribut public mutable de chaque objet"
     ],
     "correct": 0,
-    "explanation": "La méthode retourne l’instance commune."
+    "explanation": "La méthode retourne l’instance commune.",
+    "courseSection": "ch12",
+    "detail": "Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r307-114",
@@ -1479,7 +1705,9 @@ window.QUESTIONS = [
       "Observer"
     ],
     "correct": 0,
-    "explanation": "La Fabrique centralise la création d’objets."
+    "explanation": "La Fabrique centralise la création d’objets.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite)."
   },
   {
     "id": "r307-115",
@@ -1492,7 +1720,9 @@ window.QUESTIONS = [
       "Une classe non instanciée systématiquement"
     ],
     "correct": 0,
-    "explanation": "Le client manipule l’abstraction."
+    "explanation": "Le client manipule l’abstraction.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
   },
   {
     "id": "r307-116",
@@ -1505,7 +1735,9 @@ window.QUESTIONS = [
       "Héritage simple exclusivement"
     ],
     "correct": 0,
-    "explanation": "Le décorateur délègue à l’objet enveloppé."
+    "explanation": "Le décorateur délègue à l’objet enveloppé.",
+    "courseSection": "ch12",
+    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
   },
   {
     "id": "r307-117",
@@ -1518,7 +1750,9 @@ window.QUESTIONS = [
       "Un constructeur static"
     ],
     "correct": 0,
-    "explanation": "Le décorateur est substituable au composant."
+    "explanation": "Le décorateur est substituable au composant.",
+    "courseSection": "ch12",
+    "detail": "Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat."
   },
   {
     "id": "r307-118",
@@ -1531,7 +1765,9 @@ window.QUESTIONS = [
       "Partager toutes les valeurs en static"
     ],
     "correct": 0,
-    "explanation": "On peut composer des comportements à l’exécution."
+    "explanation": "On peut composer des comportements à l’exécution.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets. Le Décorateur ajoute des comportements en enveloppant un objet qui respecte le même contrat. Plusieurs décorateurs sont combinables dynamiquement ; cela évite la prolifération de sous-classes pour chaque combinaison."
   },
   {
     "id": "r307-119",
@@ -1544,7 +1780,9 @@ window.QUESTIONS = [
       "Toujours si elle possède un constructeur"
     ],
     "correct": 0,
-    "explanation": "Il faut utiliser le pattern lorsqu’une instance unique est un besoin réel."
+    "explanation": "Il faut utiliser le pattern lorsqu’une instance unique est un besoin réel.",
+    "courseSection": "ch12",
+    "detail": "Un design pattern est une solution réutilisable de conception. Le Singleton vise une seule instance accessible via une méthode statique ; constructeur privé et instance statique."
   },
   {
     "id": "r307-120",
@@ -1557,7 +1795,9 @@ window.QUESTIONS = [
       "Non, elle n’est qu’une collection"
     ],
     "correct": 0,
-    "explanation": "La fabrique encapsule la décision de création."
+    "explanation": "La fabrique encapsule la décision de création.",
+    "courseSection": "ch12",
+    "detail": "Une Fabrique centralise la création d’objets selon un paramètre et retourne souvent un type commun (interface ou classe abstraite). Elle évite que le code client connaisse les constructeurs concrets."
   },
   {
     "id": "r307-121",
@@ -1570,7 +1810,9 @@ window.QUESTIONS = [
       "Quantité de RAM"
     ],
     "correct": 0,
-    "explanation": "Le numéro de série distingue les équipements."
+    "explanation": "Le numéro de série distingue les équipements.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
   },
   {
     "id": "r307-122",
@@ -1583,7 +1825,9 @@ window.QUESTIONS = [
       "État d’emprunt"
     ],
     "correct": 0,
-    "explanation": "Il s’agit du caractère propre du switch dans le TD."
+    "explanation": "Il s’agit du caractère propre du switch dans le TD.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
   },
   {
     "id": "r307-123",
@@ -1596,7 +1840,9 @@ window.QUESTIONS = [
       "Titre"
     ],
     "correct": 0,
-    "explanation": "Le portable ajoute une batterie."
+    "explanation": "Le portable ajoute une batterie.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
   },
   {
     "id": "r307-124",
@@ -1609,7 +1855,9 @@ window.QUESTIONS = [
       "Garantir un seul matériel"
     ],
     "correct": 0,
-    "explanation": "Le type commun reste utilisable comme référence."
+    "explanation": "Le type commun reste utilisable comme référence.",
+    "courseSection": "ch13",
+    "detail": "Une classe abstraite Materiel contient le numéro de série et la marque ; Switch ajoute le nombre de ports ; Ordinateur ajoute RAM, CPU et stockage ; Portable spécialise Ordinateur avec batterie."
   },
   {
     "id": "r307-125",
@@ -1622,7 +1870,9 @@ window.QUESTIONS = [
       "Une classe par exemplaire imprimé"
     ],
     "correct": 0,
-    "explanation": "L’exemplaire porte l’état et l’emplacement."
+    "explanation": "L’exemplaire porte l’état et l’emplacement.",
+    "courseSection": "ch13",
+    "detail": "Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
   },
   {
     "id": "r307-126",
@@ -1635,7 +1885,9 @@ window.QUESTIONS = [
       "Dans la classe Auteur"
     ],
     "correct": 0,
-    "explanation": "Chaque copie peut avoir son état propre."
+    "explanation": "Chaque copie peut avoir son état propre.",
+    "courseSection": "ch13",
+    "detail": "Le TD bibliothèque demande des types de livres (roman, BD, journal), possibilité de prêt, plusieurs exemplaires par livre et persistance JSON/sérialisation. Livre représente les informations communes ; Exemplaire représente une copie physique, son emplacement et son état de prêt."
   },
   {
     "id": "r307-127",
@@ -1648,7 +1900,9 @@ window.QUESTIONS = [
       "toString obligatoirement"
     ],
     "correct": 0,
-    "explanation": "getClass renvoie la classe d’exécution exacte."
+    "explanation": "getClass renvoie la classe d’exécution exacte.",
+    "courseSection": "ch13",
+    "detail": "getClass() retourne la classe réelle à l'exécution. Pour vérifier exactement Switch, on peut comparer m.getClass() == Switch.class ; instanceof accepte aussi les sous-classes compatibles."
   },
   {
     "id": "r307-128",
@@ -1661,7 +1915,9 @@ window.QUESTIONS = [
       "Rendre les classes statiques"
     ],
     "correct": 0,
-    "explanation": "Un graphe peut comporter des cycles."
+    "explanation": "Un graphe peut comporter des cycles.",
+    "courseSection": "ch13",
+    "detail": "Pour gérer des machines connectées, un graphe représente les relations ; un parcours récursif doit mémoriser les nœuds déjà visités pour éviter les cycles."
   },
   {
     "id": "r307-129",
@@ -1674,7 +1930,9 @@ window.QUESTIONS = [
       "Un nombre de ports sans référence"
     ],
     "correct": 0,
-    "explanation": "Les relations sont représentées explicitement."
+    "explanation": "Les relations sont représentées explicitement.",
+    "courseSection": "ch13",
+    "detail": "Une collection de voisins représente la relation entre les équipements sans imposer que l'un hérite de l'autre. On peut ajouter plusieurs liens, parcourir les voisins et contrôler les doublons."
   },
   {
     "id": "r307-130",
@@ -1687,6 +1945,8 @@ window.QUESTIONS = [
       "Afficher une chaîne vide"
     ],
     "correct": 0,
-    "explanation": "Un aller-retour vérifie la persistance."
+    "explanation": "Un aller-retour vérifie la persistance.",
+    "courseSection": "ch13",
+    "detail": "Le test aller-retour vérifie que les informations sauvegardées suffisent à reconstruire les objets et leur état. Vérifier notamment marques, numéros de série, types et associations après le chargement."
   }
 ];
