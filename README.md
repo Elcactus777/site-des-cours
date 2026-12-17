@@ -15,6 +15,6 @@ Hub statique de révision, compatible GitHub Pages et téléphone, sans installa
 
 ## Contribuer
 
-Consulter CONTRIBUTING.md et AGENTS.md. R307 (Java) et R308 (JavaFX) sont en préparation. R319 est fondé sur le PDF original.
+Consulter CONTRIBUTING.md et AGENTS.md. R307 (Java) : 13 chapitres, 130 questions, 4 PDF. R308 (JavaFX) : 11 chapitres, 121 questions, 3 PDF. R319 : 10 chapitres, 124 questions, 1 PDF. Les trois matières sont fondées sur leurs supports originaux.
 
 GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root).

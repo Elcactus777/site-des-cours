@@ -16,3 +16,6 @@ window.QUESTIONS = [
 correct est l'index de la bonne réponse (commence à 0). Les options sont mélangées par le moteur. Explication pédagogique obligatoire. Éviter les doublons, ambiguïtés et questions hors programme. Ne pas publier des documents propriétaires ou personnels sans autorisation. Passer status à ready uniquement quand le cours, les sources et 120 questions sont prêts.
 
 7. Vérifier les liens et tester sur téléphone. Garder les chemins relatifs. Ne modifier le moteur commun que si nécessaire.
+
+## Niveau de détail des cours
+Chaque matière doit être un véritable cours de révision, pas une simple fiche : définitions, raisonnement explicite, exemples concrets commentés, comparaisons, schémas si utiles, pièges fréquents et exercices résolus à déplier. Organiser par chapitres avec sommaire cliquable, références aux pages d’origine, exemples de code ou commandes lorsque pertinent, et fiche synthèse. Ne pas intégrer les QCM dans les pages de cours. Adapter les détails au programme fourni.

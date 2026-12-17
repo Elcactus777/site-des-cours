@@ -11,7 +11,7 @@ function start(){clear();root.append(el("h2","Choisis ton entraînement"),el("p"
  if(bank.length<120){root.append(el("p","QCM en préparation : les questions seront ajoutées et vérifiées lorsque les documents seront disponibles.","notice"));return;}
  const bar=el("div",undefined,"toolbar"), chapter=el("select"), amount=el("select"), l1=el("label","Chapitre"),l2=el("label","Nombre de questions");
  function option(select,text,value){const o=el("option",text);o.value=value;select.append(o)}
- option(chapter,"Tous les chapitres","");[...new Set(bank.map(q=>q.chapter))].sort().forEach(x=>option(chapter,x,x));
+ option(chapter,"Tous les chapitres","");[...new Set(bank.map(q=>q.chapter))].forEach(x=>option(chapter,x,x));
  [[10,"10 questions"],[20,"20 questions"],[40,"40 questions"],[0,"Toutes les questions"]].forEach(([v,t])=>option(amount,t,v));
  l1.append(chapter);l2.append(amount);bar.append(l1,l2);root.append(bar,el("p","Meilleur résultat sur cet appareil : "+best+" %","muted"),button("Commencer",()=>{const pool=bank.filter(q=>!chapter.value||q.chapter===chapter.value);queue=shuffled(pool).slice(0,Number(amount.value)||pool.length);i=score=0;misses=[];show()}));}
 function show(){if(i>=queue.length){result();return}clear();locked=false;const q=queue[i];const prog=el("progress");prog.max=queue.length;prog.value=i;root.append(el("p",q.chapter+" · Question "+(i+1)+"/"+queue.length+" · Score "+score,"muted"),prog,el("p",q.question,"question"));const opts=el("div",undefined,"options");const feedback=el("p");feedback.setAttribute("aria-live","polite");const next=button(i+1===queue.length?"Voir le résultat":"Suivante",()=>{i++;show()});next.hidden=true;
