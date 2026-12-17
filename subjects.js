@@ -73,5 +73,12 @@ window.SUBJECTS = [
     "description": "Première année : IOS, modèles OSI/TCP-IP, Ethernet, IPv4/IPv6, subnetting VLSM, ARP/NDP, routage, sécurité et dépannage.",
     "status": "ready",
     "sources": []
+  },
+  {
+    "id": "ccna2",
+    "title": "CCNA2 — Commutation, routage et Wi-Fi",
+    "description": "SRWE : VLAN, trunks, routage inter-VLAN, STP, EtherChannel, DHCPv4/v6, HSRP, sécurité LAN, WLAN et routes statiques.",
+    "status": "ready",
+    "sources": []
   }
 ];

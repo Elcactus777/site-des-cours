@@ -19,4 +19,6 @@ Consulter CONTRIBUTING.md et AGENTS.md. R303 (Windows Server) : 12 chapitres, 12
 
 CCNA1 : 17 chapitres, 148 questions, 7 travaux pratiques, calculateurs binaire et IPv4 CIDR. Support indépendant basé sur le programme public Cisco ITN ; références externes dans ccna1-sources.html, aucun PDF original fourni.
 
+CCNA2 : 16 chapitres, 144 questions, 12 travaux pratiques, simulateurs STP et sélection de route IPv4. Support indépendant basé sur le programme public Cisco SRWE ; références externes dans ccna2-sources.html, aucun PDF original fourni.
+
 GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root).
