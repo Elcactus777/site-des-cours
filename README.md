@@ -17,4 +17,6 @@ Hub statique de révision, compatible GitHub Pages et téléphone, sans installa
 
 Consulter CONTRIBUTING.md et AGENTS.md. R303 (Windows Server) : 12 chapitres, 120 questions, 3 PDF. R306 (Télécommunications optiques) : 10 chapitres, 120 questions, 1 PDF. R307 (Réseaux d’accès — MPLS/VPN) : 12 chapitres, 120 questions, 4 PDF dont le prérequis R302, 4 animations HTML. R308 (Java) : 13 chapitres, 130 questions, 4 PDF. R309 (JavaFX) : 11 chapitres, 121 questions, 3 PDF. R319 : 10 chapitres, 124 questions, 1 PDF. Le PDF R306 regroupe les pages filmées des deux supports de cours.
 
+CCNA1 : 17 chapitres, 148 questions, 7 travaux pratiques, calculateurs binaire et IPv4 CIDR. Support indépendant basé sur le programme public Cisco ITN ; références externes dans ccna1-sources.html, aucun PDF original fourni.
+
 GitHub Pages : Settings → Pages → Deploy from a branch → main → / (root).

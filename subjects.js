@@ -66,5 +66,12 @@ window.SUBJECTS = [
     "sources": [
       "R319.pdf"
     ]
+  },
+  {
+    "id": "ccna1",
+    "title": "CCNA1 — Équipements Cisco et réseaux",
+    "description": "Première année : IOS, modèles OSI/TCP-IP, Ethernet, IPv4/IPv6, subnetting VLSM, ARP/NDP, routage, sécurité et dépannage.",
+    "status": "ready",
+    "sources": []
   }
 ];
