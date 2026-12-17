@@ -1,5 +1,16 @@
 window.SUBJECTS = [
   {
+    "id": "r303",
+    "title": "R303 — Administration Windows Server",
+    "description": "Active Directory, DNS, GPO, droits NTFS/SMB, profils, DFS, PowerShell et sauvegardes.",
+    "status": "ready",
+    "sources": [
+      "BUT2_Windows_Server_2026.pdf",
+      "Tp_Windows_2026.pdf",
+      "4DDBEF89-8AEB-4201-A544-DF6E36561034.pdf"
+    ]
+  },
+  {
     "id": "r307",
     "title": "R307 — Java",
     "description": "Programmation Java et orientée objet.",
